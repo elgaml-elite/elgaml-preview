@@ -1,0 +1,145 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الطبقات — اتجاه أ</title>
+<style>
+@font-face{font-family:Amiri;src:url('amiri400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url('amiri700.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#221A2B;--bg2:#2B2136;--ink:#F4EFE6;--mut:#A79BB4;--amber:#E0A24A;--sage:#8FB39A;--line:rgba(244,239,230,.13)}
+html,body{height:100%}
+body{font-family:Amiri,serif;background:#151019;display:grid;place-items:center;color:var(--ink)}
+.phone{width:390px;height:844px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+/* stacked layer tabs at the top */
+.layers{display:flex;align-items:flex-end;gap:4px;padding:10px 12px 0;background:var(--bg2)}
+.layers .lt{flex:1;height:30px;border-radius:8px 8px 0 0;background:#3A2E48;color:var(--mut);font-size:11.5px;display:grid;place-items:center;cursor:pointer;border:1px solid transparent;border-bottom:0}
+.layers .lt.on{background:var(--bg);color:var(--ink);height:38px;font-weight:700;border-color:var(--line)}
+.stack{height:6px;background:linear-gradient(90deg,rgba(224,162,74,.7),rgba(143,179,154,.5));border-radius:0 0 6px 6px;margin:0 12px}
+.head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px}
+.head .h{font-size:26px;font-weight:700;letter-spacing:.2px}
+.head .sub{font-size:11.5px;color:var(--mut);margin-top:2px}
+.who{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--amber)}
+.body{flex:1;overflow:auto;padding:6px 18px 88px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#2C2238;border:1px solid var(--line);border-radius:4px;padding:14px 14px 16px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;overflow:hidden}
+.tile:after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--amber);opacity:.65}
+.tile.s2:after{background:var(--sage)}
+.tile.s3:after{background:#C98B8B}
+.tile.s4:after{background:#8FA6D6}
+.tile .g{font-size:22px;color:var(--amber)}
+.tile b{display:block;font-size:17px;margin-top:auto}
+.tile span{font-size:11px;color:var(--mut)}
+.wide{margin-top:10px;background:#2C2238;border:1px solid var(--line);border-radius:4px;padding:14px;display:flex;align-items:center;gap:12px}
+.wide .n{font-size:34px;color:var(--amber);line-height:1}
+.wide .t b{display:block;font-size:15px}
+.wide .t span{font-size:11px;color:var(--mut)}
+.wide .go{margin-right:auto;border:1px solid var(--amber);color:var(--amber);border-radius:3px;padding:6px 12px;font-size:12px;background:transparent;font-family:inherit}
+.strip{display:flex;gap:8px;margin-top:14px;overflow:auto;padding-bottom:4px}
+.chip{white-space:nowrap;border:1px solid var(--line);border-radius:3px;padding:6px 11px;font-size:12px;color:var(--mut)}
+.chip.on{background:var(--amber);color:#2A1E08;border-color:var(--amber);font-weight:700}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}
+.sec b{font-size:16px}
+.sec span{font-size:11px;color:var(--mut)}
+.line{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.line .num{font-size:11px;color:var(--amber);width:20px}
+.line .t{flex:1;min-width:0}
+.line .t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line .t span{font-size:11px;color:var(--mut)}
+.line .k{font-size:10.5px;color:var(--mut);border:1px solid var(--line);border-radius:3px;padding:2px 6px}
+.dock{position:absolute;bottom:0;right:0;left:0;height:64px;background:var(--bg2);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.dock .mini{display:flex;gap:14px;align-items:center;font-size:11px;color:var(--mut)}
+.dock .fab{width:48px;height:48px;border-radius:50%;background:var(--amber);color:#2A1E08;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 20px rgba(224,162,74,.35)}
+.scr{display:none}.scr.on{display:block}
+.card-big{background:#2C2238;border:1px solid var(--line);border-radius:4px;padding:16px;margin-bottom:10px}
+.card-big h3{font-size:20px;margin-bottom:6px}
+.card-big p{font-size:13px;line-height:1.8;color:#D9D0C4}
+.kv{display:flex;gap:18px;margin-top:12px;font-size:11px;color:var(--mut)}
+.kv b{display:block;color:var(--ink);font-size:15px}
+</style></head>
+<body><div class="phone">
+<div class="layers">
+  <div class="lt on" data-s="home">الرئيسية</div>
+  <div class="lt" data-s="sub">المادة</div>
+  <div class="lt" data-s="room">الروم</div>
+  <div class="lt" data-s="me">أنا</div>
+</div>
+<div class="stack"></div>
+
+<div class="scr on" id="home">
+  <div class="head"><div><div class="h">الطبقات</div><div class="sub">٦٨ محاضرة · ١٢ كتاب · ٥٢ ملف</div></div><div class="who">إ.ج</div></div>
+  <div class="body">
+    <div class="tiles">
+      <div class="tile" data-s="sub"><div class="g">▤</div><b>المكتبة</b><span>٥٢ ملف</span></div>
+      <div class="tile s2"><div class="g">▷</div><b>شروحات</b><span>١٨ فيديو</span></div>
+      <div class="tile s3"><div class="g">✓</div><b>اختبارات</b><span>٥ مجلدات</span></div>
+      <div class="tile s4"><div class="g">◷</div><b>الجداول</b><span>٣ جداول</span></div>
+    </div>
+    <div class="wide">
+      <div class="n">١</div>
+      <div class="t"><b>فاضل يوم على الاقتصاد</b><span>الأحد ٢٠ ديسمبر · ٢:٣٠ م</span></div>
+      <button class="go">افتح</button>
+    </div>
+    <div class="strip">
+      <div class="chip on">الكل</div><div class="chip">إثبات</div><div class="chip">مدني</div><div class="chip">اقتصاد</div><div class="chip">شريعة</div>
+    </div>
+    <div class="sec"><b>آخر ما فتحت</b><span>٣ ملفات</span></div>
+    <div class="line"><div class="num">٠١</div><div class="t"><b>ملخص الإثبات — الإجرائي</b><span>د. رضوى · ٣٤ صفحة · ٣٥٪</span></div><span class="k">PDF</span></div>
+    <div class="line"><div class="num">٠٢</div><div class="t"><b>اقتصاد — محاضرة ١٠</b><span>١٤ دقيقة · نقود وبنوك</span></div><span class="k">فيديو</span></div>
+    <div class="line"><div class="num">٠٣</div><div class="t"><b>أهم أسئلة كوم والإثبات</b><span>١٧ صفحة</span></div><span class="k">PDF</span></div>
+  </div>
+</div>
+
+<div class="scr" id="sub">
+  <div class="head"><div><div class="h">قانون الإثبات</div><div class="sub">د. رضوى · ١٨٦ ملف · امتحان ٢٣ ديسمبر</div></div><div class="who">‹</div></div>
+  <div class="body">
+    <div class="strip"><div class="chip on">محاضرات</div><div class="chip">ملخصات</div><div class="chip">امتحانات</div><div class="chip">أهم الموضوعات</div></div>
+    <div class="line"><div class="num">٠١</div><div class="t"><b>محاضرة ١١ — القواعد العامة</b><span>ص ٢٠٤ – ٢١٨</span></div><span class="k">PDF</span></div>
+    <div class="line"><div class="num">٠٢</div><div class="t"><b>محاضرة ١٠ — الإقرار</b><span>مسجّلة · ٣٨ دقيقة</span></div><span class="k">فيديو</span></div>
+    <div class="line"><div class="num">٠٣</div><div class="t"><b>ملخص الإثبات — الإجرائي</b><span>٣٤ صفحة · ٣٥٪</span></div><span class="k">PDF</span></div>
+    <div class="line"><div class="num">٠٤</div><div class="t"><b>الملغي في الإثبات</b><span>صفحات مش داخلة الامتحان</span></div><span class="k">تنبيه</span></div>
+    <div class="sec"><b>تقدّم المادة</b><span>٦٨٪</span></div>
+    <div class="card-big"><div class="kv"><div><b>١١</b>محاضرة</div><div><b>٤</b>ملخصات</div><div><b>٦</b>امتحانات سابقة</div><div><b>٢٣</b>ديسمبر</div></div></div>
+  </div>
+</div>
+
+<div class="scr" id="room">
+  <div class="head"><div><div class="h">الروم</div><div class="sub">مراجعة الإثبات · ١٢ طالب</div></div><div class="who">✕</div></div>
+  <div class="body">
+    <div class="card-big" style="padding:0;overflow:hidden">
+      <div style="height:300px;background:#EFEDE7;color:#241A2E;display:grid;place-items:center;font-size:15px">سبورة الروم</div>
+      <div style="display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)">
+        <div class="chip on">قلم</div><div class="chip">ممحاة</div><div class="chip">ملف</div><div class="chip">مايك</div>
+      </div>
+    </div>
+    <div class="sec"><b>الشات</b><span>١٢ طالب</span></div>
+    <div class="line"><div class="num">رض</div><div class="t"><b>د. رضوى</b><span>نبدأ بالمعاينة والخبرة</span></div><span class="k">٨:٠٢</span></div>
+    <div class="line"><div class="num">مح</div><div class="t"><b>محمود</b><span>ممكن تعيدي المثال التاني؟</span></div><span class="k">٨:٠٥</span></div>
+  </div>
+</div>
+
+<div class="scr" id="me">
+  <div class="head"><div><div class="h">إسماعيل</div><div class="sub">الفرقة التانية · حقوق القاهرة</div></div><div class="who">إ.ج</div></div>
+  <div class="body">
+    <div class="line"><div class="num">◐</div><div class="t"><b>المظهر</b><span>داكن</span></div><span class="k">تبديل</span></div>
+    <div class="line"><div class="num">◔</div><div class="t"><b>الإشعارات</b><span>مفتوحة</span></div><span class="k">تبديل</span></div>
+    <div class="line"><div class="num">▦</div><div class="t"><b>حساب النتيجة</b><span>المعدل التراكمي</span></div><span class="k">٣.٤٢</span></div>
+    <div class="line"><div class="num">▤</div><div class="t"><b>التقارير الأسبوعية</b><span>الأسبوع الرابع</span></div><span class="k">٥ مواد</span></div>
+    <div class="line"><div class="num">↩</div><div class="t"><b>تسجيل الخروج</b><span>الحساب</span></div><span class="k">خروج</span></div>
+  </div>
+</div>
+
+<div class="dock">
+  <div class="mini"><span>◧ الطبقات</span><span>٤</span></div>
+  <div class="fab">＋</div>
+</div>
+</div>
+<script>
+function go(id){
+  [].slice.call(document.querySelectorAll('.scr')).forEach(function(s){s.classList.toggle('on',s.id===id)});
+  [].slice.call(document.querySelectorAll('.lt')).forEach(function(t){t.classList.toggle('on',t.getAttribute('data-s')===id)});
+  var b=document.querySelector('.scr.on .body'); if(b) b.scrollTop=0;
+}
+[].slice.call(document.querySelectorAll('[data-s]')).forEach(function(t){
+  t.addEventListener('click',function(){ go(t.getAttribute('data-s')); });
+});
+</script>
+</body></html>

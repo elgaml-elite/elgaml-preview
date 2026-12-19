@@ -1,0 +1,126 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الترمينال — اتجاه ب</title>
+<style>
+@font-face{font-family:Amiri;src:url('amiri400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url('amiri700.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0B0B0D;--panel:#111114;--ink:#EDEDE6;--mut:#7E7E88;--lime:#B9F26B;--line:#1F1F24}
+html,body{height:100%}
+body{font-family:Amiri,serif;background:#000;display:grid;place-items:center;color:var(--ink)}
+.phone{width:390px;height:844px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+.status{display:flex;justify-content:space-between;padding:8px 14px;font-size:10.5px;color:var(--mut);border-bottom:1px solid var(--line)}
+.prompt{padding:14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.prompt .q{display:flex;align-items:center;gap:9px;border:1px solid #2A2A31;border-radius:8px;padding:11px 12px;background:#0E0E11}
+.prompt .q span{color:var(--lime);font-size:15px}
+.prompt .q input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font-family:inherit;font-size:14px}
+.prompt .q kbd{font-size:10px;color:var(--mut);border:1px solid #2A2A31;border-radius:4px;padding:2px 5px;font-family:inherit}
+.hint{margin-top:8px;font-size:10.5px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap}
+.hint b{color:var(--lime);font-weight:400}
+.body{flex:1;overflow:auto;padding-bottom:120px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover{background:#131318}
+.row .idx{width:22px;font-size:10.5px;color:var(--mut)}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:13.5px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t span{font-size:10.5px;color:var(--mut)}
+.row .ty{font-size:10px;color:var(--lime);border:1px solid #2F3A22;border-radius:3px;padding:1px 5px}
+.row .ty.p{color:#9EC5FF;border-color:#22303F}
+.row .ty.v{color:#F3C08A;border-color:#3F3322}
+.grp{padding:9px 14px 5px;font-size:10px;color:var(--mut);letter-spacing:1px;border-bottom:1px solid var(--line);background:#0E0E11}
+.bar{position:absolute;bottom:0;right:0;left:0;background:var(--panel);border-top:1px solid var(--line)}
+.cmds{display:flex;gap:6px;padding:10px 12px;overflow:auto;border-bottom:1px solid var(--line)}
+.cmd{white-space:nowrap;font-size:11px;color:var(--ink);border:1px solid #2A2A31;border-radius:5px;padding:5px 9px;background:#15151A}
+.cmd b{color:var(--lime);font-weight:400}
+.keys{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:8px 10px 14px}
+.keys div{height:34px;border-radius:5px;background:#181820;display:grid;place-items:center;font-size:12px;color:#C9C9D2;border:1px solid #232330}
+.keys div.g{background:#20281A;color:var(--lime);border-color:#2F3A22}
+.mode{display:flex;justify-content:space-between;padding:6px 14px;font-size:10px;color:var(--mut);border-top:1px solid var(--line)}
+.scr{display:none}.scr.on{display:block}
+.doc{padding:14px}
+.doc h2{font-size:19px;margin-bottom:4px}
+.doc .meta{font-size:10.5px;color:var(--mut);margin-bottom:12px}
+.doc p{font-size:13.5px;line-height:1.95;color:#D6D6CC;margin-bottom:10px}
+.doc .src{font-size:10.5px;color:var(--lime);border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+.answer{border:1px solid #2F3A22;background:#12160F;border-radius:8px;padding:12px;margin:0 14px 12px}
+.answer .who{font-size:10.5px;color:var(--lime);margin-bottom:6px}
+.answer p{font-size:13.5px;line-height:1.9;color:#E4E4D8}
+</style></head>
+<body><div class="phone">
+<div class="status"><span>الترمينال · إسماعيل</span><span>٦٨ محاضرة · ٧ لايف</span></div>
+
+<div class="prompt">
+  <div class="q"><span>›</span><input id="q" value="" placeholder="اكتب اسم مادة أو ملف، أو اسأل الجمل…"><kbd>/</kbd></div>
+  <div class="hint"><span><b>⌘K</b> الأوامر</span><span><b>م</b> مكتبة</span><span><b>ر</b> رومات</span><span><b>؟</b> اسأل</span></div>
+</div>
+
+<div class="body">
+ <div class="scr on" id="home">
+  <div class="grp">مقترح — قريب منك</div>
+  <div class="row" data-s="doc"><div class="idx">٠١</div><div class="t"><b>ملخص الإثبات — الإجرائي</b><span>د. رضوى · ٣٤ صفحة · وقفت عند ص ١٢</span></div><span class="ty">PDF</span></div>
+  <div class="row" data-s="doc"><div class="idx">٠٢</div><div class="t"><b>اقتصاد — محاضرة ١٠</b><span>١٤ دقيقة · نقود وبنوك</span></div><span class="ty v">فيديو</span></div>
+  <div class="row" data-s="doc"><div class="idx">٠٣</div><div class="t"><b>أهم أسئلة كوم والإثبات</b><span>١٧ صفحة · محدّث</span></div><span class="ty">PDF</span></div>
+  <div class="grp">الحالة</div>
+  <div class="row"><div class="idx">◦</div><div class="t"><b>فاضل يوم على الاقتصاد</b><span>الأحد ٢٠ ديسمبر · ٢:٣٠ م · ق ٣</span></div><span class="ty">امتحان</span></div>
+  <div class="row"><div class="idx">◦</div><div class="t"><b>٣ رومات لايف دلوقتي</b><span>مراجعة الإثبات · ليلة المدني · اقتصاد</span></div><span class="ty v">لايف</span></div>
+  <div class="grp">موادك</div>
+  <div class="row" data-s="doc"><div class="idx">▤</div><div class="t"><b>قانون الإثبات</b><span>١٨٦ ملف · ٦٨٪ خلّصت</span></div><span class="ty p">مادة</span></div>
+  <div class="row" data-s="doc"><div class="idx">▤</div><div class="t"><b>القانون المدني</b><span>٢٤٠ ملف · ٤١٪ خلّصت</span></div><span class="ty p">مادة</span></div>
+  <div class="row" data-s="doc"><div class="idx">▤</div><div class="t"><b>الاقتصاد</b><span>٩٨ ملف · ٧٥٪ خلّصت</span></div><span class="ty p">مادة</span></div>
+  <div class="row" data-s="doc"><div class="idx">▤</div><div class="t"><b>الشريعة</b><span>٧٢ ملف · ٢٠٪ خلّصت</span></div><span class="ty p">مادة</span></div>
+  <div class="grp">اسأل الجمل</div>
+  <div class="row" data-s="ai"><div class="idx">؟</div><div class="t"><b>إيه الفرق بين المعاينة والخبرة؟</b><span>من ملخص الإثبات · ص ١٢</span></div><span class="ty">اسأل</span></div>
+ </div>
+
+ <div class="scr" id="doc">
+  <div class="doc">
+    <h2>ملخص قانون الإثبات — الإجرائي</h2>
+    <div class="meta">د. رضوى · ٣٤ صفحة · آخر فتح ص ١٢ · محفوظ على جهازك</div>
+    <p>المعاينة هي انتقال الخصم أو من ينوب عنه إلى محل النزاع لملاحظته بنفسه، بغرض إثبات حالة الأشياء أو الأماكن المتنازع عليها.</p>
+    <p>ولا تصلح المعاينة لإثبات واقعة مادية إلا إذا كانت جائزة قانونًا، ويجب أن يثبت في المحضر ما تمّت ملاحظته.</p>
+    <div class="src">ص ١٢ من ٣٤ — كمل من هنا · ٤ ملاحظات مكتوبة</div>
+  </div>
+ </div>
+
+ <div class="scr" id="ai">
+  <div class="doc" style="padding-bottom:6px"><h2>اسأل الجمل</h2><div class="meta">بيجاوب من ملفاتك، وبيقولك الصفحة</div></div>
+  <div class="answer"><div class="who">أنت</div><p>إيه الفرق بين المعاينة والخبرة؟</p></div>
+  <div class="answer"><div class="who">الجمل</div><p>المعاينة: المحكمة بتشوف المكان أو الشيء بنفسها، والخصم بيحضر. الخبرة: المحكمة بتندب خبير يفحص ويرفع تقرير مسبب. الاتنين طرق إثبات، لكن المعاينة ملاحظة مباشرة والخبرة رأي فني.</p></div>
+  <div class="row"><div class="idx">↩</div><div class="t"><b>المصدر: ملخص الإثبات — ص ١٤</b><span>الفصل السادس — المعاينة والخبرة</span></div><span class="ty">PDF</span></div>
+ </div>
+</div>
+
+<div class="bar">
+  <div class="cmds">
+    <div class="cmd"><b>م</b> مكتبة</div>
+    <div class="cmd"><b>ر</b> رومات</div>
+    <div class="cmd"><b>ج</b> جداول</div>
+    <div class="cmd"><b>ن</b> نتيجة</div>
+    <div class="cmd"><b>ت</b> تقارير</div>
+    <div class="cmd"><b>؟</b> الجمل</div>
+  </div>
+  <div class="keys">
+    <div class="g">م</div><div>ر</div><div>ج</div><div>ن</div><div>ت</div><div>؟</div><div>⌫</div><div class="g">↵</div>
+    <div>ض</div><div>ص</div><div>ث</div><div>ق</div><div>ف</div><div>غ</div><div>ع</div><div>ه</div>
+    <div>خ</div><div>ح</div><div>ج</div><div>ش</div><div>س</div><div>ي</div><div>ب</div><div>ل</div>
+  </div>
+  <div class="mode"><span>وضع: عربي</span><span>Enter للفتح · Esc للإلغاء</span></div>
+</div>
+</div>
+<script>
+function go(id){
+  [].slice.call(document.querySelectorAll('.scr')).forEach(function(s){s.classList.toggle('on',s.id===id)});
+  var b=document.querySelector('.body'); if(b) b.scrollTop=0;
+  var q=document.getElementById('q');
+  if(id==='ai'){ q.value='إيه الفرق بين المعاينة والخبرة؟'; }
+  else if(id==='doc'){ q.value='ملخص الإثبات'; }
+  else { q.value=''; }
+}
+[].slice.call(document.querySelectorAll('[data-s]')).forEach(function(t){
+  t.addEventListener('click',function(){ go(t.getAttribute('data-s')); });
+});
+document.getElementById('q').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){ var v=this.value.trim(); go(v.indexOf('؟')>=0?'ai':'doc'); }
+});
+</script>
+</body></html>
