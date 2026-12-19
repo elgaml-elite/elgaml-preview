@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-iKbSS47EO88JDy8766crtirvn7ENpNunxktqW6FrQkA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-iKbSS47EO88JDy8766crtirvn7ENpNunxktqW6FrQkA=' 'sha256-62Bw0hynAGa+DqjDzQHkS2h9tqVQk80fbouNDYsk24o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ELGAML ELITE — معاينة التصميم الجديد</title>
 <style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('amiri400.woff2') format('woff2')}
@@ -368,7 +368,53 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
 
 .adfield{display:block;width:100%;box-sizing:border-box;font-family:inherit;outline:0;text-align:right}
 .adfield:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,118,246,.14)}
-</style></head><body>
+</style><style>
+/* ===== new screens: timetables, GPA, weekly reports, topics, quizzes ===== */
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 6px}
+.tool-tile{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh2);padding:10px 6px;text-align:center;cursor:pointer}
+.tool-tile .ti{width:34px;height:34px;border-radius:12px;background:var(--soft);color:var(--blue);display:grid;place-items:center;margin:0 auto 6px}
+.tool-tile b{display:block;font-size:12.5px;font-weight:700;line-height:1.25}
+.tool-tile span{display:block;font-size:10.5px;color:var(--mut);margin-top:2px}
+.tt{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.tt th,.tt td{border:1px solid var(--line);padding:6px 4px;text-align:center;line-height:1.35}
+.tt th{background:var(--soft);font-weight:700;font-size:11.5px;color:var(--mut)}
+.tt td b{display:block;font-size:11.5px;font-weight:700}
+.tt td span{display:block;font-size:10px;color:var(--mut)}
+.tt td.free{color:var(--mut);font-size:11px}
+.zoomwrap{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:rgba(8,12,24,.55);padding:16px}
+.zoomcard{background:var(--card);border-radius:24px;padding:14px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.zoomcard .tt{font-size:11px}
+.zoomcard .tt th,.zoomcard .tt td{padding:4px 3px}
+.gpa-row{display:flex;align-items:center;gap:10px;padding:11px 13px;margin-bottom:8px}
+.gpa-row .nm{flex:1;min-width:0}
+.gpa-row .nm b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gpa-row .nm span{font-size:11.5px;color:var(--mut)}
+.grades{display:flex;gap:5px}
+.grades .gr{font-size:11px;padding:5px 8px;border-radius:10px;background:var(--soft);color:var(--mut);cursor:pointer;border:1px solid transparent;font-weight:700}
+.grades .gr.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.gpa-out{position:sticky;bottom:0;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:14px}
+.gpa-big{font-size:34px;font-weight:700;line-height:1;color:var(--blue)}
+.rep{padding:13px;margin-bottom:9px}
+.rep .rh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.rep .rh b{font-size:14.5px}
+.rep p{font-size:13.5px;line-height:1.75;color:var(--ink)}
+.rep .meta{font-size:11.5px;color:var(--mut);margin-top:5px}
+.topic-note{font-size:14px;line-height:1.85;padding:13px;border-radius:16px;background:var(--soft);margin:10px 0 12px}
+.qbox{padding:16px}
+.qnum{font-size:11.5px;color:var(--mut);margin-bottom:6px}
+.qtext{font-size:16.5px;font-weight:700;line-height:1.65;margin-bottom:14px}
+.qchoice{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:8px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.qchoice .k{width:24px;height:24px;border-radius:8px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:700;flex:0 0 auto}
+.qchoice.right{background:rgba(18,185,129,.14);border-color:var(--green)}
+.qchoice.right .k{background:var(--green);color:#fff}
+.qchoice.wrong{background:rgba(239,74,90,.13);border-color:var(--red)}
+.qchoice.wrong .k{background:var(--red);color:#fff}
+.qwhy{display:none;font-size:13.5px;line-height:1.8;padding:12px 13px;border-radius:14px;background:var(--soft);margin:4px 0 12px}
+.qwhy.on{display:block}
+.qwhy b{color:var(--blue)}
+body.dark .qchoice{background:var(--card2)}
+</style>
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
@@ -404,7 +450,7 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
 <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M9.5 6 15.5 12l-6 6"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M6.5 6.5a8 8 0 0 0 0 11M17.5 6.5a8 8 0 0 1 0 11"/></symbol>
-</defs><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l2-2M14 14l2-2"/></symbol></svg>
+</defs><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l2-2M14 14l2-2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10M8 10.5 12 14.5l4-4M5 18.5h14"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 7.5h7M8.5 12h2M13 12h2M8.5 16h2M13 16h2"/></symbol></svg>
 
 <div class="app">
 <section class="scr" id="s1">
@@ -427,7 +473,7 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
    <div class="shimmer"></div>
    <div class="statue"><img loading="lazy" decoding="async" src="statue.webp" alt=""></div>
    <div class="pill namepill"><span class="avmini"></span>إسماعيل</div>
-   <div class="pill countpill"><span class="dot"></span><span>فاضل <b class="mono" data-count="2">٠</b> يوم على الاقتصاد</span></div>
+   <div class="pill countpill"><span class="dot"></span><span>فاضل <b class="mono" data-count="1">٠</b> يوم على الاقتصاد</span></div>
    <div class="datechip"><svg class="i" style="width:14px;height:14px"><use href="#i-cal"/></svg> الأحد ٢٠ ديسمبر · ٢:٣٠ م</div>
   </div>
   <div class="sec anim" style="--d:220"><span class="h2">كمّل من آخر حاجة</span><span class="lbl">آخر فتح</span></div>
@@ -1349,7 +1395,7 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
    <div class="shimmer"></div>
    <div class="statue"><img loading="lazy" decoding="async" src="statue.webp" alt=""></div>
    <div class="pill namepill"><span class="avmini"></span>إسماعيل</div>
-   <div class="pill countpill"><span class="dot"></span><span>فاضل <b class="mono" data-count="2">٠</b> يوم على الاقتصاد</span></div>
+   <div class="pill countpill"><span class="dot"></span><span>فاضل <b class="mono" data-count="1">٠</b> يوم على الاقتصاد</span></div>
    <div class="datechip"><svg class="i" style="width:14px;height:14px"><use href="#i-cal"/></svg> الأحد ٢٠ ديسمبر · ٢:٣٠ م</div>
   </div>
   <div class="sec anim" style="--d:220"><span class="h2">كمّل من آخر حاجة</span><span class="lbl">آخر فتح</span></div>
@@ -1417,6 +1463,291 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
  <nav class="tabbar anim fi" style="--d:320">
   <div class="tabi on"><div class="bub"><svg class="i"><use href="#i-home"/></svg></div>الرئيسية</div>
   <div class="tabi"><div class="bub"><svg class="i"><use href="#i-grid"/></svg></div>إضافات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-chat"/></svg></div>الجمل</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-mic"/></svg></div>الرومات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-user"/></svg></div>الحساب</div>
+ </nav>
+</section>
+
+<section class="scr" id="s26">
+ <div class="body">
+  <div class="topbar anim" style="--d:0">
+   <div class="icob"><svg class="i"><use href="#i-chev"/></svg></div>
+   <div style="flex:1;text-align:right;font-size:20px;font-weight:700">الجداول</div>
+   <div class="icob"><svg class="i"><use href="#i-download"/></svg></div>
+  </div>
+  <div class="segs anim" style="--d:80" data-seg>
+   <div class="seg on">جداول المحاضرات</div><div class="seg">جداول الامتحانات</div>
+  </div>
+  <div class="card anim" style="--d:140;padding:14px;margin-top:14px">
+   <div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div>
+     <div class="h2" style="font-size:16px">جدول المحاضرات — الفصل الأول</div>
+     <div class="lbl" style="margin-top:3px">الفرقة التانية · محدّث ١٥ ديسمبر</div>
+    </div>
+    <span class="badge g">رسمي</span>
+   </div>
+   <div style="margin-top:12px;overflow-x:auto">
+    <table class="tt">
+     <tr><th style="width:54px">اليوم</th><th>٨ – ١٠</th><th>١٠ – ١٢</th><th>١٢ – ٢</th></tr>
+     <tr><td><b>السبت</b></td><td><b>مدني</b><span>د. البراوي · ق ٣</span></td><td class="free">—</td><td><b>إثبات</b><span>د. رضوى · ق ٧</span></td></tr>
+     <tr><td><b>الأحد</b></td><td><b>اقتصاد</b><span>د. سامي · ق ٢</span></td><td><b>شريعة</b><span>د. أحمد · ق ٥</span></td><td class="free">—</td></tr>
+     <tr><td><b>الاثنين</b></td><td class="free">—</td><td><b>دولي</b><span>د. أيمن · ق ١</span></td><td><b>إداري</b><span>د. هالة · ق ٤</span></td></tr>
+     <tr><td><b>الثلاثاء</b></td><td><b>إثبات</b><span>د. أيمن · ق ٧</span></td><td class="free">—</td><td><b>مدني</b><span>د. البراوي · ق ٣</span></td></tr>
+     <tr><td><b>الأربعاء</b></td><td><b>شريعة</b><span>د. أحمد · ق ٥</span></td><td><b>اقتصاد</b><span>د. سامي · ق ٢</span></td><td class="free">—</td></tr>
+    </table>
+   </div>
+   <div class="row" style="gap:8px;margin-top:12px">
+    <button class="btn ghost" style="flex:1;font-size:15px" id="ttzoom">تكبير</button>
+    <button class="btn" style="flex:1;font-size:15px" id="ttsave">حفظ على الجهاز</button>
+   </div>
+  </div>
+  <div class="sec anim" style="--d:200"><span class="h2">باقي الجداول</span><span class="lbl">٢</span></div>
+  <div class="card item anim" style="--d:240">
+   <div class="ico"><svg class="i"><use href="#i-cal"/></svg></div>
+   <div class="t"><b>جدول الامتحانات — الفصل الأول</b><span>يبدأ ٢٠ ديسمبر · ٦ مواد</span></div>
+   <span class="badge">مهم</span>
+  </div>
+  <div class="card item anim" style="--d:280">
+   <div class="ico"><svg class="i"><use href="#i-cal"/></svg></div>
+   <div class="t"><b>جدول السكاشن</b><span>الفرقة التانية · مجموعتين</span></div>
+   <span class="badge">صور</span>
+  </div>
+ </div>
+ <nav class="tabbar anim fi" style="--d:340">
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-home"/></svg></div>الرئيسية</div>
+  <div class="tabi on"><div class="bub"><svg class="i"><use href="#i-grid"/></svg></div>إضافات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-chat"/></svg></div>الجمل</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-mic"/></svg></div>الرومات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-user"/></svg></div>الحساب</div>
+ </nav>
+</section>
+
+<section class="scr" id="s27">
+ <div class="body">
+  <div class="topbar anim" style="--d:0">
+   <div class="icob"><svg class="i"><use href="#i-chev"/></svg></div>
+   <div style="flex:1;text-align:right;font-size:20px;font-weight:700">حساب النتيجة</div>
+   <div class="icob"><svg class="i"><use href="#i-check"/></svg></div>
+  </div>
+  <div class="card anim" style="--d:80;padding:14px">
+   <div class="row" style="gap:10px;align-items:flex-start">
+    <div class="ico" style="width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--blue);display:grid;place-items:center"><svg class="i"><use href="#i-calc"/></svg></div>
+    <div style="flex:1">
+     <div class="h2" style="font-size:16px">اختار تقدير كل مادة</div>
+     <div class="lbl" style="margin-top:3px">بالساعات المعتمدة، والناتج بيتحسب على طول</div>
+    </div>
+   </div>
+  </div>
+  <div class="sec anim" style="--d:140"><span class="h2">المواد</span><span class="lbl">٥ مواد · ١٥ ساعة</span></div>
+  <div id="gpaList">
+   <div class="card gpa-row anim" data-h="3" style="--d:180">
+    <div class="nm"><b>القانون المدني</b><span>٣ ساعات</span></div>
+    <div class="grades"><div class="gr on" data-p="4">ممتاز</div><div class="gr" data-p="3">جيد جدًا</div><div class="gr" data-p="2">جيد</div><div class="gr" data-p="1">مقبول</div></div>
+   </div>
+   <div class="card gpa-row anim" data-h="3" style="--d:210">
+    <div class="nm"><b>قانون الإثبات</b><span>٣ ساعات</span></div>
+    <div class="grades"><div class="gr" data-p="4">ممتاز</div><div class="gr on" data-p="3">جيد جدًا</div><div class="gr" data-p="2">جيد</div><div class="gr" data-p="1">مقبول</div></div>
+   </div>
+   <div class="card gpa-row anim" data-h="3" style="--d:240">
+    <div class="nm"><b>الاقتصاد</b><span>٣ ساعات</span></div>
+    <div class="grades"><div class="gr" data-p="4">ممتاز</div><div class="gr" data-p="3">جيد جدًا</div><div class="gr on" data-p="2">جيد</div><div class="gr" data-p="1">مقبول</div></div>
+   </div>
+   <div class="card gpa-row anim" data-h="3" style="--d:270">
+    <div class="nm"><b>الشريعة</b><span>٣ ساعات</span></div>
+    <div class="grades"><div class="gr" data-p="4">ممتاز</div><div class="gr on" data-p="3">جيد جدًا</div><div class="gr" data-p="2">جيد</div><div class="gr" data-p="1">مقبول</div></div>
+   </div>
+   <div class="card gpa-row anim" data-h="3" style="--d:300">
+    <div class="nm"><b>القانون الدولي</b><span>٣ ساعات</span></div>
+    <div class="grades"><div class="gr" data-p="4">ممتاز</div><div class="gr" data-p="3">جيد جدًا</div><div class="gr" data-p="2">جيد</div><div class="gr" data-p="1">مقبول</div></div>
+   </div>
+  </div>
+  <div class="gpa-out anim" style="--d:340">
+   <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div>
+     <div class="lbl">المعدل التراكمي</div>
+     <div class="gpa-big"><span id="gpaVal">٣.٠٠</span> <span style="font-size:15px;color:var(--mut);font-weight:400">من ٤</span></div>
+    </div>
+    <span class="badge g" id="gpaPct" style="font-size:13px;padding:6px 12px">٧٥٪</span>
+   </div>
+   <div class="prog" style="margin-top:10px"><i id="gpaBar" style="--p:.75"></i></div>
+   <button class="btn" style="width:100%;margin-top:12px;font-size:16px" id="gpaSave">حفظ النتيجة</button>
+  </div>
+ </div>
+ <nav class="tabbar anim fi" style="--d:380">
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-home"/></svg></div>الرئيسية</div>
+  <div class="tabi on"><div class="bub"><svg class="i"><use href="#i-grid"/></svg></div>إضافات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-chat"/></svg></div>الجمل</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-mic"/></svg></div>الرومات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-user"/></svg></div>الحساب</div>
+ </nav>
+</section>
+
+<section class="scr" id="s28">
+ <div class="body">
+  <div class="topbar anim" style="--d:0">
+   <div class="icob"><svg class="i"><use href="#i-chev"/></svg></div>
+   <div style="flex:1;text-align:right;font-size:20px;font-weight:700">التقارير الأسبوعية</div>
+   <div class="icob"><svg class="i"><use href="#i-cal"/></svg></div>
+  </div>
+  <div class="card anim" style="--d:80;padding:13px 14px">
+   <div class="row" style="gap:9px">
+    <span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--green);display:block"></span>
+    <span class="lbl" style="font-size:13px">آخر تحديث من د. إسماعيل · الأسبوع الرابع · ١٨ ديسمبر</span>
+   </div>
+  </div>
+  <div class="sec anim" style="--d:130"><span class="h2">الأسبوع الرابع</span><span class="lbl">٥ مواد</span></div>
+  <div class="card rep anim" style="--d:170">
+   <div class="rh"><b>قانون الإثبات</b><span class="badge g">من ص ١٤ لـ ٣٢</span></div>
+   <p>خلّصوا باب المعاينة والخبرة، وراجعوا أسئلة ٢٠٢٤ على نفس الجزء. اللي فاته محاضرة ٧ يشوفها من الرومات.</p>
+   <div class="meta">د. رضوى · امتحان ٢٣ ديسمبر</div>
+  </div>
+  <div class="card rep anim" style="--d:210">
+   <div class="rh"><b>القانون المدني</b><span class="badge">من ص ٤٠ لـ ٥٨</span></div>
+   <p>مصادر الالتزام: العقد والإرادة المنفردة. حلّوا التطبيقات اللي في آخر الفصل.</p>
+   <div class="meta">د. البراوي · امتحان ٢٦ ديسمبر</div>
+  </div>
+  <div class="card rep anim" style="--d:250">
+   <div class="rh"><b>الاقتصاد</b><span class="badge">من ص ٩ لـ ٢٠</span></div>
+   <p>النقود والبنوك: وظائف النقود ونظريات العرض. المراجعة من ملخص «النقود والبنوك».</p>
+   <div class="meta">د. سامي · امتحان ٢٠ ديسمبر</div>
+  </div>
+  <div class="card rep anim" style="--d:290">
+   <div class="rh"><b>الشريعة</b><span class="badge">من ص ٢٢ لـ ٣٦</span></div>
+   <p>فرق النكاح: شروط الصيغة والولاية. محاضرة ٩ و١٠ مسجّلة في «شروحات».</p>
+   <div class="meta">د. أحمد · امتحان ٣ يناير</div>
+  </div>
+  <div class="card rep anim" style="--d:330">
+   <div class="rh"><b>القانون الدولي</b><span class="badge">من ص ٦٠ لـ ٧٢</span></div>
+   <p>أعالي البحار والمنطقة الاقتصادية الخالصة. جدول المقارنة في آخر الملخص.</p>
+   <div class="meta">د. أيمن · امتحان ٣ يناير</div>
+  </div>
+ </div>
+ <nav class="tabbar anim fi" style="--d:370">
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-home"/></svg></div>الرئيسية</div>
+  <div class="tabi on"><div class="bub"><svg class="i"><use href="#i-grid"/></svg></div>إضافات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-chat"/></svg></div>الجمل</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-mic"/></svg></div>الرومات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-user"/></svg></div>الحساب</div>
+ </nav>
+</section>
+
+<section class="scr" id="s29">
+ <div class="body">
+  <div class="topbar anim" style="--d:0">
+   <div class="icob"><svg class="i"><use href="#i-chev"/></svg></div>
+   <div style="flex:1;text-align:right;font-size:20px;font-weight:700">أهم الموضوعات</div>
+   <div class="icob"><svg class="i"><use href="#i-search"/></svg></div>
+  </div>
+  <div class="chips anim" style="--d:70" data-seg>
+   <div class="chip on">الإثبات</div><div class="chip">المدني</div><div class="chip">الشريعة</div><div class="chip">الاقتصاد</div><div class="chip">الدولي</div>
+  </div>
+  <div class="sec anim" style="--d:120"><span class="h2">الإثبات — أهم الموضوعات</span><span class="lbl">٤ ملفات</span></div>
+  <div class="topic-note anim" style="--d:160">المعاينة والخبرة، واليمين الحاسمة، وشهادة الشهود — دول اللي عليهم أكبر نسبة في الامتحان. ابدأ بالملخص وبعدين ملف «أهم الأسئلة».</div>
+  <div class="card item anim" style="--d:200">
+   <div class="ico"><svg class="i"><use href="#i-doc"/></svg></div>
+   <div class="t"><b>أهم الأسئلة — الإثبات</b><span>١٧ صفحة · د. رضوى</span></div>
+   <span class="badge g">الأهم</span>
+  </div>
+  <div class="card item anim" style="--d:240">
+   <div class="ico"><svg class="i"><use href="#i-doc"/></svg></div>
+   <div class="t"><b>جدول المقارنات — طرق الإثبات</b><span>صفحة واحدة</span></div>
+   <span class="badge">PDF</span>
+  </div>
+  <div class="card item anim" style="--d:280">
+   <div class="ico"><svg class="i"><use href="#i-play"/></svg></div>
+   <div class="t"><b>شرح المعاينة والخبرة</b><span>١٢ دقيقة</span></div>
+   <span class="badge g">فيديو</span>
+  </div>
+  <div class="card item anim" style="--d:320">
+   <div class="ico"><svg class="i"><use href="#i-book"/></svg></div>
+   <div class="t"><b>الملغي في الإثبات</b><span>صفحات مش داخلة الامتحان</span></div>
+   <span class="badge r">تنبيه</span>
+  </div>
+ </div>
+ <nav class="tabbar anim fi" style="--d:360">
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-home"/></svg></div>الرئيسية</div>
+  <div class="tabi on"><div class="bub"><svg class="i"><use href="#i-grid"/></svg></div>إضافات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-chat"/></svg></div>الجمل</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-mic"/></svg></div>الرومات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-user"/></svg></div>الحساب</div>
+ </nav>
+</section>
+
+<section class="scr" id="s30">
+ <div class="body">
+  <div class="topbar anim" style="--d:0">
+   <div class="icob"><svg class="i"><use href="#i-chev"/></svg></div>
+   <div style="flex:1;text-align:right;font-size:20px;font-weight:700">الاختبارات</div>
+   <div class="icob"><svg class="i"><use href="#i-search"/></svg></div>
+  </div>
+  <div class="chips anim" style="--d:70" data-seg>
+   <div class="chip on">الكل</div><div class="chip">الإثبات</div><div class="chip">المدني</div><div class="chip">الشريعة</div>
+  </div>
+  <div class="sec anim" style="--d:120"><span class="h2">مجلدات الأسئلة</span><span class="lbl">٣ مجلدات</span></div>
+  <div class="card item anim" style="--d:160" data-quiz="q1">
+   <div class="ico"><svg class="i"><use href="#i-check"/></svg></div>
+   <div class="t"><b>أهم أسئلة كوم والإثبات</b><span>٢٤ سؤال · اختياري · تعليل بعد الإجابة</span></div>
+   <span class="badge g">١٢/٢٤</span>
+  </div>
+  <div class="card item anim" style="--d:200" data-quiz="q2">
+   <div class="ico"><svg class="i"><use href="#i-check"/></svg></div>
+   <div class="t"><b>امتحان ٢٠٢٤ — إثبات</b><span>١٠ أسئلة · اختياري</span></div>
+   <span class="badge">جديد</span>
+  </div>
+  <div class="card item anim" style="--d:240" data-quiz="q3">
+   <div class="ico"><svg class="i"><use href="#i-check"/></svg></div>
+   <div class="t"><b>صح وغلط — المدني</b><span>١٥ سؤال</span></div>
+   <span class="badge">مقفول</span>
+  </div>
+  <div class="card anim" style="--d:280;padding:13px 14px;margin-top:4px">
+   <div class="row" style="gap:9px;align-items:flex-start">
+    <div class="ico" style="width:34px;height:34px;border-radius:12px;background:var(--soft);color:var(--blue);display:grid;place-items:center"><svg class="i"><use href="#i-check"/></svg></div>
+    <div style="flex:1"><div style="font-size:13.5px;font-weight:700">الاختبار بيتصحح على السيرفر</div><div class="lbl" style="margin-top:2px">الإجابة بتتقفل بعد أول اختيار، ومفيش إعادة.</div></div>
+   </div>
+  </div>
+ </div>
+ <nav class="tabbar anim fi" style="--d:320">
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-home"/></svg></div>الرئيسية</div>
+  <div class="tabi on"><div class="bub"><svg class="i"><use href="#i-grid"/></svg></div>إضافات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-chat"/></svg></div>الجمل</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-mic"/></svg></div>الرومات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-user"/></svg></div>الحساب</div>
+ </nav>
+</section>
+
+<section class="scr" id="s31">
+ <div class="body">
+  <div class="topbar anim" style="--d:0">
+   <div class="icob" id="qclose"><svg class="i"><use href="#i-close"/></svg></div>
+   <div style="flex:1;text-align:right">
+    <div style="font-size:16px;font-weight:700">أهم أسئلة كوم والإثبات</div>
+    <div class="lbl" style="font-size:12px">الإثبات · د. رضوى</div>
+   </div>
+   <span class="badge mono" id="qcount">٣ / ٢٤</span>
+  </div>
+  <div class="prog anim" style="--d:60"><i id="qprog" style="--p:.12"></i></div>
+  <div class="card qbox anim" style="--d:100;margin-top:14px">
+   <div class="qnum">السؤال <span id="qnum">٣</span> — اختيار من متعدد</div>
+   <div class="qtext" id="qtext">المعاينة تصلح لإثبات واقعة مادية إذا…</div>
+   <button class="qchoice" data-k="أ"><span class="k">أ</span><span>كانت جائزة قانونًا وثبتت في المحضر</span></button>
+   <button class="qchoice" data-k="ب"><span class="k">ب</span><span>طلبها أحد الخصوم دون إذن المحكمة</span></button>
+   <button class="qchoice" data-k="ج"><span class="k">ج</span><span>كانت في مواد جنائية فقط</span></button>
+   <button class="qchoice" data-k="د"><span class="k">د</span><span>اتفق الخصمان على نتيجتها مقدمًا</span></button>
+   <div class="qwhy" id="qwhy"><b>التعليل:</b> المادة ٩٤ إثبات — المعاينة لا تصلح لإثبات واقعة مادية إلا إذا كانت جائزة قانونًا، ويجب أن يثبت في المحضر ما تمّت ملاحظته. الاختيار «أ» هو الصح.</div>
+   <button class="btn" style="width:100%;font-size:16px;display:none" id="qnext">السؤال التالي</button>
+  </div>
+  <div class="card anim" style="--d:160;padding:13px 14px;margin-top:10px">
+   <div class="row" style="gap:9px;align-items:flex-start">
+    <div class="ico" style="width:32px;height:32px;border-radius:11px;background:var(--soft);color:var(--blue);display:grid;place-items:center"><svg class="i"><use href="#i-chat"/></svg></div>
+    <div style="flex:1"><div style="font-size:13px;font-weight:700">مش فاهم السؤال؟</div><div class="lbl" style="margin-top:2px">اسأل الجمل يشرحهولك من الملخص.</div></div>
+    <span class="badge">اسأل</span>
+   </div>
+  </div>
+ </div>
+ <nav class="tabbar anim fi" style="--d:220">
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-home"/></svg></div>الرئيسية</div>
+  <div class="tabi on"><div class="bub"><svg class="i"><use href="#i-grid"/></svg></div>إضافات</div>
   <div class="tabi"><div class="bub"><svg class="i"><use href="#i-chat"/></svg></div>الجمل</div>
   <div class="tabi"><div class="bub"><svg class="i"><use href="#i-mic"/></svg></div>الرومات</div>
   <div class="tabi"><div class="bub"><svg class="i"><use href="#i-user"/></svg></div>الحساب</div>
@@ -2072,4 +2403,165 @@ function toastFn(msg){
   });
 })();
 </script>
+<script>
+/* ===== new screens: timetables / GPA / reports / topics / quizzes ===== */
+(function(){
+ var AR='٠١٢٣٤٥٦٧٨٩';
+ function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
+ function GO(id){
+   var t=document.getElementById(id); if(!t) return;
+   [].slice.call(document.querySelectorAll('.scr')).forEach(function(x){x.classList.remove('on','only'); x.classList.toggle('on',x===t)});
+   var b=t.querySelector('.body'); if(b) b.scrollTop=0;
+   var MAP={s1:0,s2:1,s26:1,s27:1,s28:1,s29:1,s30:1,s31:1,s15:2,s5:3,s25:3,s4:4};
+   if(MAP[id]!==undefined){ [].slice.call(document.querySelectorAll('.tabbar')).forEach(function(bar){
+     [].slice.call(bar.querySelectorAll('.tabi')).forEach(function(x,i){ x.classList.toggle('on', i===MAP[id]); }); }); }
+ }
+ function toast(msg){
+   var t=document.getElementById('__toast');
+   if(!t){ t=document.createElement('div'); t.id='__toast'; t.className='toast'; document.body.appendChild(t); }
+   t.textContent=msg; t.classList.add('on');
+   clearTimeout(window.__tt2); window.__tt2=setTimeout(function(){ t.classList.remove('on'); },1600);
+ }
+ window.__previewGo=GO;
+
+ /* back arrows */
+ [['s26','s2'],['s27','s2'],['s28','s2'],['s29','s2'],['s30','s2'],['s31','s30']].forEach(function(p){
+   var scr=document.getElementById(p[0]); if(!scr) return;
+   [].slice.call(scr.querySelectorAll('.icob')).forEach(function(el){
+     var u=el.querySelector('use'); if(!u) return;
+     var h=u.getAttribute('href');
+     if(h==='#i-chev'||h==='#i-close'){ el.style.cursor='pointer'; el.addEventListener('click',function(e){ e.stopPropagation(); GO(p[1]); }); }
+   });
+ });
+
+ /* s2 tools tiles */
+ [].slice.call(document.querySelectorAll('#s2 .tool-tile')).forEach(function(t){
+   t.addEventListener('click',function(){ GO(t.getAttribute('data-go')); });
+ });
+ /* s1 secondary segs -> real destinations */
+ (function(){
+   var segs=[].slice.call(document.querySelectorAll('#s1 .segs .seg'));
+   segs.forEach(function(sg){
+     sg.addEventListener('click',function(){
+       var k=sg.textContent.trim();
+       if(k==='الجداول'){ GO('s26'); return; }
+       GO('s2');
+       setTimeout(function(){
+         var want = (k==='الكتب')?'كتب':'محاضرات';
+         [].slice.call(document.querySelectorAll('#s2 .chips .chip')).forEach(function(ch){
+           if(ch.textContent.trim()===want) ch.click();
+         });
+       },60);
+     });
+   });
+   var stats=[].slice.call(document.querySelectorAll('#s1 .stat,#s7 .stat'));
+   stats.forEach(function(c,i){
+     c.style.cursor='pointer';
+     c.addEventListener('click',function(){ if(i===2){ GO('s26'); } else { GO('s2'); } });
+   });
+ })();
+
+ /* ---- الجداول: تكبير + حفظ ---- */
+ (function(){
+   var scr=document.getElementById('s26'); if(!scr) return;
+   var z=document.getElementById('ttzoom');
+   if(z) z.addEventListener('click',function(){
+     var tbl=scr.querySelector('table.tt').cloneNode(true);
+     var w=document.createElement('div'); w.className='zoomwrap';
+     var c=document.createElement('div'); c.className='zoomcard';
+     c.appendChild(tbl);
+     var row=document.createElement('div'); row.className='row'; row.style.cssText='gap:8px;margin-top:12px';
+     var b1=document.createElement('button'); b1.className='btn ghost'; b1.style.cssText='flex:1;font-size:15px'; b1.textContent='حفظ';
+     var b2=document.createElement('button'); b2.className='btn'; b2.style.cssText='flex:1;font-size:15px'; b2.textContent='إغلاق';
+     row.appendChild(b1); row.appendChild(b2); c.appendChild(row); w.appendChild(c); scr.appendChild(w);
+     b1.addEventListener('click',function(){ toast('اتحفظ في التنزيلات'); });
+     b2.addEventListener('click',function(){ w.remove(); });
+     w.addEventListener('click',function(e){ if(e.target===w) w.remove(); });
+   });
+   var sv=document.getElementById('ttsave');
+   if(sv) sv.addEventListener('click',function(){ toast('اتحفظ في التنزيلات'); });
+ })();
+
+ /* ---- حساب النتيجة ---- */
+ (function(){
+   var list=document.getElementById('gpaList'); if(!list) return;
+   function calc(){
+     var rows=[].slice.call(list.querySelectorAll('.gpa-row')), sum=0, hrs=0;
+     rows.forEach(function(r){
+       var h=+(r.getAttribute('data-h')||3);
+       var g=r.querySelector('.gr.on'); var p=g?+g.getAttribute('data-p'):0;
+       sum+=p*h; hrs+=h;
+     });
+     var gpa=hrs?sum/hrs:0;
+     var v=document.getElementById('gpaVal'), pct=document.getElementById('gpaPct'), bar=document.getElementById('gpaBar');
+     if(v) v.textContent=gpa.toFixed(2).replace(/[0-9]/g,function(d){return AR[+d]});
+     var p=Math.round(gpa/4*100);
+     if(pct) pct.textContent=ar(p)+'٪';
+     if(bar) bar.style.setProperty('--p',(gpa/4).toFixed(3));
+   }
+   list.addEventListener('click',function(e){
+     var g=e.target.closest?e.target.closest('.gr'):null; if(!g) return;
+     var row=g.closest('.gpa-row');
+     [].slice.call(row.querySelectorAll('.gr')).forEach(function(x){ x.classList.remove('on'); });
+     g.classList.add('on'); calc();
+   });
+   calc();
+   var sv=document.getElementById('gpaSave');
+   if(sv) sv.addEventListener('click',function(){ toast('اتحفظت النتيجة على جهازك'); });
+ })();
+
+ /* ---- الاختبارات ---- */
+ (function(){
+   var scr=document.getElementById('s30'); if(!scr) return;
+   var QS=[
+     {q:'المعاينة تصلح لإثبات واقعة مادية إذا…', a:'أ', c:['كانت جائزة قانونًا وثبتت في المحضر','طلبها أحد الخصوم دون إذن المحكمة','كانت في مواد جنائية فقط','اتفق الخصمان على نتيجتها مقدمًا'],
+      why:'المعاينة لا تصلح لإثبات واقعة مادية إلا إذا كانت جائزة قانونًا، ويجب أن يثبت في المحضر ما تمّت ملاحظته.'},
+     {q:'اليمين الحاسمة توجّه إلى…', a:'ب', c:['الشاهد','الخصم','الخبير','القاضي'],
+      why:'اليمين الحاسمة يوجّهها الخصم إلى خصمه، وليست للشهود ولا للخبراء، ويترتب على حلفها انتهاء النزاع في الواقعة.'},
+     {q:'حكم الخبرة يجوز الطعن فيه…', a:'ج', c:['بالاستئناف مباشرة','بالتماس إعادة النظر','بطلب من الخبير المنتدب إذا شابه خطأ','لا يجوز الطعن فيه مطلقًا'],
+      why:'الخبرة عمل من أعمال المحكمة، والطعن يوجّه للحكم لا لتقرير الخبير، ويجوز للمحكمة أن تندب خبيرًا آخر إذا شاب التقرير خطأ.'}
+   ];
+   var qi=0, answered=false;
+   var qt=document.getElementById('qtext'), qn=document.getElementById('qnum'),
+       qc=document.getElementById('qcount'), qp=document.getElementById('qprog'),
+       why=document.getElementById('qwhy'), nxt=document.getElementById('qnext');
+   function render(){
+     var item=QS[qi]; if(!item) return;
+     answered=false;
+     if(qt) qt.textContent=item.q;
+     if(qn) qn.textContent=ar(qi+1);
+     if(qc) qc.textContent=ar(qi+1)+' / ٢٤';
+     if(qp) qp.style.setProperty('--p',((qi+1)/24).toFixed(3));
+     [].slice.call(scr.querySelectorAll('.qchoice')).forEach(function(b,i){
+       b.classList.remove('right','wrong');
+       b.querySelector('span:last-child').textContent=item.c[i]||'';
+     });
+     if(why){ why.classList.remove('on'); why.innerHTML='<b>التعليل:</b> '+item.why; }
+     if(nxt) nxt.style.display='none';
+   }
+   [].slice.call(scr.querySelectorAll('.qchoice')).forEach(function(b){
+     b.addEventListener('click',function(){
+       if(answered) return; answered=true;
+       var k=b.getAttribute('data-k');
+       var item=QS[qi];
+       [].slice.call(scr.querySelectorAll('.qchoice')).forEach(function(x){
+         if(x.getAttribute('data-k')===item.a) x.classList.add('right');
+         else if(x===b) x.classList.add('wrong');
+       });
+       if(why) why.classList.add('on');
+       if(nxt){ nxt.style.display=''; if(qi===QS.length-1) nxt.textContent='خلّصت الأسئلة — رجوع'; }
+     });
+   });
+   if(nxt) nxt.addEventListener('click',function(){
+     if(qi<QS.length-1){ qi++; render(); }
+     else { GO('s30'); }
+   });
+   [].slice.call(scr.querySelectorAll('.card.item')).forEach(function(row){
+     row.addEventListener('click',function(){ qi=0; render(); GO('s31'); });
+   });
+   render();
+ })();
+})();
+</script>
+
 </body></html>
