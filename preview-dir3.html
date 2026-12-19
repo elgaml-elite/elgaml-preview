@@ -1,0 +1,109 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المدار — اتجاه ج</title>
+<style>
+@font-face{font-family:Amiri;src:url('amiri400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url('amiri700.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#EFEDE6;--ink:#1D1B16;--mut:#77736A;--line:#D7D3C7;--ring:#1D1B16;--accent:#C0553B;--leaf:#4F6B4A}
+html,body{height:100%}
+body{font-family:Amiri,serif;background:#BEBAAE;display:grid;place-items:center;color:var(--ink)}
+.phone{width:390px;height:844px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 4px}
+.top .b{font-size:12px;letter-spacing:2px;color:var(--mut)}
+.top .n{font-size:13px}
+.orbitwrap{position:relative;height:392px;margin-top:2px}
+.ring{position:absolute;inset:16px 34px;border:1px solid var(--line);border-radius:50%}
+.ring2{position:absolute;inset:56px 74px;border:1px dashed #C9C4B6;border-radius:50%}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;background:#1D1B16;color:#EFEDE6;display:grid;place-items:center;text-align:center}
+.core b{font-size:14px;letter-spacing:.5px;line-height:1.3}
+.core span{display:block;font-size:9.5px;color:#A9A499;margin-top:2px}
+.node{position:absolute;transform:translate(-50%,-50%);text-align:center;cursor:pointer}
+.node .dot{width:46px;height:46px;border-radius:50%;background:#F7F5EF;border:1px solid var(--line);display:grid;place-items:center;font-size:12.5px;margin:0 auto 4px;box-shadow:0 6px 14px rgba(29,27,22,.08)}
+.node.on .dot{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 0 0 6px rgba(29,27,22,.07)}
+.node em{font-style:normal;font-size:10.5px;color:var(--mut)}
+.node.on em{color:var(--ink);font-weight:700}
+.panel{flex:1;background:#F7F5EF;border-top:1px solid var(--line);border-radius:22px 22px 0 0;margin-top:-18px;padding:16px 18px 20px;overflow:auto}
+.panel .ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.panel .ph b{font-size:19px}
+.panel .ph span{font-size:11px;color:var(--mut)}
+.panel .stat{display:flex;gap:16px;font-size:11px;color:var(--mut);margin-bottom:10px}
+.panel .stat b{display:block;color:var(--ink);font-size:14px}
+.prow{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #E4E0D5;cursor:pointer}
+.prow .ic{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--accent)}
+.prow .t{flex:1;min-width:0}
+.prow .t b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .t span{font-size:11px;color:var(--mut)}
+.prow .pct{font-size:11px;color:var(--mut)}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 16px;border-top:1px solid var(--line);background:#F7F5EF}
+.foot .l{font-size:11.5px;color:var(--mut)}
+.foot .r{display:flex;gap:8px}
+.foot .r div{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:11.5px;cursor:pointer}
+.foot .r div.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.zoom{position:absolute;inset:0;background:rgba(29,27,22,.55);display:none;place-items:center;padding:22px;z-index:9}
+.zoom.on{display:grid}
+.zoom .box{background:var(--bg);border-radius:18px;padding:18px;width:100%}
+.zoom h3{font-size:17px;margin-bottom:6px}
+.zoom p{font-size:13px;line-height:1.85;color:#3A372F;margin-bottom:10px}
+.zoom .x{text-align:center;border:1px solid var(--line);border-radius:999px;padding:8px;font-size:12px;cursor:pointer}
+</style></head>
+<body><div class="phone">
+<div class="top"><div class="b">ELGAML ELITE</div><div class="n">إسماعيل · فاضل يوم</div></div>
+
+<div class="orbitwrap">
+  <div class="ring"></div><div class="ring2"></div>
+  <div class="core"><div><b>الاقتصاد</b><span>الأحد ٢:٣٠ م</span></div></div>
+  <div class="node on" style="left:50%;top:8%" data-k="econ"><div class="dot">اق</div><em>اقتصاد</em></div>
+  <div class="node" style="left:88%;top:34%" data-k="civil"><div class="dot">مد</div><em>مدني</em></div>
+  <div class="node" style="left:78%;top:80%" data-k="evid"><div class="dot">إث</div><em>إثبات</em></div>
+  <div class="node" style="left:22%;top:80%" data-k="shar"><div class="dot">شر</div><em>شريعة</em></div>
+  <div class="node" style="left:12%;top:34%" data-k="intl"><div class="dot">دو</div><em>دولي</em></div>
+</div>
+
+<div class="panel">
+  <div class="ph"><b id="ptitle">الاقتصاد</b><span id="pmeta">٩٨ ملف · امتحان بكرة</span></div>
+  <div class="stat"><div><b>٩٨</b>ملف</div><div><b>٦</b>محاضرات</div><div><b>٧٥٪</b>خلّصت</div><div><b>١</b>يوم</div></div>
+  <div class="prow" data-open="1"><div class="ic">▤</div><div class="t"><b>ملخص النقود والبنوك</b><span>د. سامي · ٤٨ صفحة</span></div><div class="pct">٨٠٪</div></div>
+  <div class="prow" data-open="1"><div class="ic">▤</div><div class="t"><b>أهم أسئلة الاقتصاد</b><span>٢٠ سؤال · بالإجابة</span></div><div class="pct">جديد</div></div>
+  <div class="prow" data-open="1"><div class="ic">▷</div><div class="t"><b>محاضرة ١٠ — مسجّلة</b><span>١٤ دقيقة</span></div><div class="pct">٦٠٪</div></div>
+</div>
+
+<div class="foot">
+  <div class="l">دوّر على مادة أو ملف</div>
+  <div class="r"><div class="on">المدار</div><div>قايمة</div><div>الرومات</div></div>
+</div>
+
+<div class="zoom" id="zoom"><div class="box">
+  <h3 id="zt">ملخص النقود والبنوك</h3>
+  <p id="zp">د. سامي · ٤٨ صفحة. وقفت عند ص ٣٨. الملخص بيغطي وظائف النقود ونظريات العرض ودور البنك المركزي.</p>
+  <div class="x" id="zx">كمّل من ص ٣٨</div>
+</div></div>
+</div>
+<script>
+var DATA={
+ econ:{t:'الاقتصاد',m:'٩٨ ملف · امتحان بكرة'},
+ civil:{t:'القانون المدني',m:'٢٤٠ ملف · امتحان ٢٦ ديسمبر'},
+ evid:{t:'قانون الإثبات',m:'١٨٦ ملف · امتحان ٢٣ ديسمبر'},
+ shar:{t:'الشريعة',m:'٧٢ ملف · امتحان ٣ يناير'},
+ intl:{t:'القانون الدولي',m:'٥٤ ملف · امتحان ٣ يناير'}
+};
+[].slice.call(document.querySelectorAll('.node')).forEach(function(n){
+  n.addEventListener('click',function(){
+    [].slice.call(document.querySelectorAll('.node')).forEach(function(x){x.classList.remove('on')});
+    n.classList.add('on');
+    var d=DATA[n.getAttribute('data-k')]||DATA.econ;
+    document.getElementById('ptitle').textContent=d.t;
+    document.getElementById('pmeta').textContent=d.m;
+  });
+});
+[].slice.call(document.querySelectorAll('.prow')).forEach(function(r){
+  r.addEventListener('click',function(){
+    document.getElementById('zt').textContent=r.querySelector('b').textContent;
+    document.getElementById('zp').textContent=r.querySelector('span').textContent+' — وقفت عند ص ٣٨، وباقي الفصل الأخير.';
+    document.getElementById('zoom').classList.add('on');
+  });
+});
+document.getElementById('zx').addEventListener('click',function(){ document.getElementById('zoom').classList.remove('on'); });
+document.getElementById('zoom').addEventListener('click',function(e){ if(e.target===this) this.classList.remove('on'); });
+</script>
+</body></html>
