@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-BdvKGEOCgcDU/ms0LbsvO80jna9D0SOCkp5CA183e7o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-iKbSS47EO88JDy8766crtirvn7ENpNunxktqW6FrQkA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ELGAML ELITE — معاينة التصميم الجديد</title>
 <style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('amiri400.woff2') format('woff2')}
@@ -1287,6 +1287,48 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
  </div>
  <nav class="tabbar"><div class="tabi"><div class="bub"><svg class="i"><use href="#i-home"/></svg></div>الرئيسية</div><div class="tabi"><div class="bub"><svg class="i"><use href="#i-grid"/></svg></div>إضافات</div><div class="tabi"><div class="bub"><svg class="i"><use href="#i-chat"/></svg></div>الجمل</div><div class="tabi"><div class="bub"><svg class="i"><use href="#i-mic"/></svg></div>الرومات</div><div class="tabi on"><div class="bub"><svg class="i"><use href="#i-user"/></svg></div>الحساب</div></nav>
 </section>
+<section class="scr" id="s25">
+ <div class="body">
+  <div class="topbar anim" style="--d:0">
+   <div class="icob"><svg class="i"><use href="#i-chev"/></svg></div>
+   <div class="h2">الرومات</div>
+   <div style="width:42px"></div>
+  </div>
+  <div class="card anim" style="--d:60;padding:16px">
+   <div class="h2" style="font-size:16px">انضم بكود</div>
+   <div class="lbl" style="margin-top:4px;font-size:12px">الكود بيجي من صاحب الروم أو من لينك الدعوة</div>
+   <div class="row" style="gap:8px;margin-top:12px">
+    <input class="search adfield" id="roomcode" placeholder="اكتب كود الروم" maxlength="8" autocomplete="off" autocapitalize="characters" style="flex:1;letter-spacing:.18em;text-align:center;font-weight:700">
+    <button class="btn" id="joinbtn" style="padding:0 18px;height:46px">انضم</button>
+   </div>
+   <div class="lgmsg" id="roommsg"></div>
+  </div>
+  <div class="sec anim" style="--d:120"><span class="h2">رومات شغالة دلوقتي</span><span class="lbl">٢</span></div>
+  <div class="card item anim" style="--d:160" data-room="ECON9">
+   <div class="ico" style="background:rgba(239,74,90,.12);color:#EF4A5A"><svg class="i"><use href="#i-live"/></svg></div>
+   <div class="t"><b>اقتصاد — محاضرة ٩</b><span class="lbl">أ. محمد سيد · ١٢ بيشوفوا</span></div>
+   <span class="badge r">مباشر</span>
+  </div>
+  <div class="card item anim" style="--d:200" data-room="EVID1">
+   <div class="ico" style="background:rgba(240,200,104,.16);color:var(--gold)"><svg class="i"><use href="#i-mic"/></svg></div>
+   <div class="t"><b>مراجعة الإثبات</b><span class="lbl">د. رضوى · بيبدأ ٨ م</span></div>
+   <span class="badge">قريب</span>
+  </div>
+  <div class="card anim" style="--d:240;padding:18px;text-align:center;margin-top:14px">
+   <div class="icob" style="margin:0 auto 10px;width:52px;height:52px"><svg class="i" style="width:22px;height:22px"><use href="#i-share"/></svg></div>
+   <div class="h2" style="font-size:15px">عندك لينك دعوة؟</div>
+   <div class="lbl" style="margin-top:6px;line-height:1.85;font-size:12.5px">افتحه وهو هيفتح الروم على طول، أو الصق الكود فوق.</div>
+  </div>
+ </div>
+ <nav class="tabbar anim fi" style="--d:320">
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-home"/></svg></div>الرئيسية</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-grid"/></svg></div>إضافات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-chat"/></svg></div>الجمل</div>
+  <div class="tabi on"><div class="bub"><svg class="i"><use href="#i-mic"/></svg></div>الرومات</div>
+  <div class="tabi"><div class="bub"><svg class="i"><use href="#i-user"/></svg></div>الحساب</div>
+ </nav>
+</section>
+
 <section class="scr dk" id="s7">
  <div class="body" style="padding-bottom:92px">
   <div class="topbar anim" style="--d:0">
@@ -1415,7 +1457,7 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
  if(only){ scr.forEach(function(s){s.classList.toggle('only',s.id==='s'+only)}); }
  else { activate(document.querySelector('.scr.on')||document.getElementById('s1'),true); }
  // tab bar navigation
- var MAP=[['s1'],['s2'],['s15'],['s5'],['s4']];
+ var MAP=[['s1'],['s2'],['s15'],['s25'],['s4']];
  document.querySelectorAll('.tabbar').forEach(function(bar){
    bar.querySelectorAll('.tabi').forEach(function(t,i){
      t.addEventListener('click',function(){
@@ -1703,7 +1745,7 @@ function toastFn(msg){
     var t=S(id); if(!t) return;
     all('.scr').forEach(function(x){ x.classList.toggle('on', x===t); });
     var b=t.querySelector('.body'); if(b) b.scrollTop=0;
-    var MAP={s1:0,s2:1,s15:2,s5:3,s4:4};
+    var MAP={s1:0,s2:1,s15:2,s5:3,s25:3,s4:4};
     if(MAP[id]!==undefined){ all('.tabbar').forEach(function(bar){ all('.tabi',bar).forEach(function(x,i){ x.classList.toggle('on', i===MAP[id]); }); }); }
   }
   function TAP(el,fn){
@@ -1711,7 +1753,7 @@ function toastFn(msg){
     el.addEventListener('click',function(e){ if(e&&e.preventDefault) e.preventDefault(); fn(e); });
   }
   function PREV(id){
-    var m={s2:'s1',s3:'s2',s4:'s1',s5:'s1',s6:'s3',s8:'s3',s9:'s6',s10:'s6',s11:'s6',s12:'s3',s13:'s6',s14:'s6',s15:'s1',s16:'s4',s17:'s1',s18:'s2',s19:'s2',s20:'s4',s21:'s15',s22:'s5',s24:'s1',s23:'s1'};
+    var m={s2:'s1',s3:'s2',s4:'s1',s5:'s25',s6:'s3',s8:'s3',s9:'s6',s10:'s6',s11:'s6',s12:'s3',s13:'s6',s14:'s6',s15:'s1',s16:'s4',s17:'s1',s18:'s2',s19:'s2',s20:'s4',s21:'s15',s22:'s5',s24:'s1',s23:'s1',s25:'s1'};
     return m[id]||'s1';
   }
   /* ---- overlaid sheets: يتقفلوا بالرجوع أو بالـscrim ---- */
@@ -1792,7 +1834,7 @@ function toastFn(msg){
     var mic=null;
     all('.icob',scr).forEach(function(el){
       var u=el.querySelector('use'); if(u&&u.getAttribute('href')==='#i-close')
-        TAP(el,function(){ toastFn('خرجت من الروم'); GO('s1'); });
+        TAP(el,function(){ toastFn('خرجت من الروم'); GO('s25'); });
     });
     var tools=all('.tools .tool',scr);
     tools.forEach(function(tool,i){
@@ -1810,7 +1852,7 @@ function toastFn(msg){
     });
     all('.acts .act',scr).forEach(function(act){
       var u=act.querySelector('use'); var h=u?u.getAttribute('href'):'';
-      if(act.classList.contains('red')||h==='#i-close') TAP(act,function(){ toastFn('خرجت من الروم'); GO('s1'); });
+      if(act.classList.contains('red')||h==='#i-close') TAP(act,function(){ toastFn('خرجت من الروم'); GO('s25'); });
       else if(h==='#i-chat') TAP(act,function(){ GO('s15'); });
       else if(h==='#i-share') TAP(act,function(){ toastFn('لينك الروم اتنسخ — ابعته لأي حد'); });
       else if(h==='#i-mic') TAP(act,function(){
@@ -1991,6 +2033,35 @@ function toastFn(msg){
   (function(){
     var q=S('libq'); if(!q) return;
     q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); toastFn(q.value.trim()?'مفيش نتائج لـ '+q.value.trim():'اكتب كلمة الأول'); } });
+  })();
+
+
+  /* ---- s25: الرومات + الانضمام بكود (رسايل موحدة) ---- */
+  (function(){
+    var scr=S('s25'); if(!scr) return;
+    var code=S('roomcode'), btn=S('joinbtn'), msg=S('roommsg');
+    var OPEN={ECON9:1,EVID1:1};
+    var CLOSED={OLD22:1};
+    function say(txt,ok){ if(!msg) return; msg.textContent=txt||''; msg.classList.toggle('on',!!txt); msg.classList.toggle('ok',!!ok); }
+    function join(){
+      var v=(code&&code.value?code.value:'').trim().toUpperCase().replace(/\s+/g,'');
+      if(!v){ say('اكتب كود الروم الأول'); return; }
+      if(v.length<4){ say('الكود مش صح — اتأكد من كود الروم'); return; }
+      if(CLOSED[v]){ say('الروم ده اتقفل — اطلب لينك جديد'); return; }
+      if(!OPEN[v]){ say('الكود مش صح — اتأكد من كود الروم'); return; }
+      say('داخل الروم…',true);
+      setTimeout(function(){ say(''); GO('s5'); },500);
+    }
+    if(btn) btn.addEventListener('click',join);
+    if(code) code.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); join(); } });
+    all('.card.item',scr).forEach(function(row){
+      TAP(row,function(){
+        var rc=row.getAttribute('data-room')||'';
+        toastFn('داخل الروم…');
+        if(code) code.value=rc;
+        setTimeout(function(){ GO('s5'); },350);
+      });
+    });
   })();
 
   /* ---- الزينة مش أزرار: من غير مؤشر ولا ضغطة ---- */
