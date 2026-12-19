@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-RBY1WdLnqskY1T+lmrcexbYabUsGURCVZ4Yvr8EyAuc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-blW+hoBfNJqIDhvoRMRzZodzjies1WUMkbV2ivnnq8w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ELGAML ELITE — معاينة الأدمن</title>
 <style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('amiri400.woff2') format('woff2')}
@@ -256,7 +256,7 @@ body.still .anim{animation-delay:0ms!important;animation-duration:1ms!important}
 .chathdr{display:flex;align-items:center;gap:10px;padding:26px 16px 10px;background:var(--card);border-bottom:1px solid var(--line)}
 .chav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--soft);flex:0 0 auto}
 .chav img{width:38px;height:38px;object-fit:contain}
-.chatbody{display:flex;flex-direction:column;gap:12px;padding:14px 14px 8px}
+.chatbody{display:flex;flex-direction:column;gap:7px;padding:8px 14px 6px}
 .msg{display:flex;flex-direction:column;gap:4px;max-width:88%}
 .msg.me{align-self:flex-start}
 .msg.bot{align-self:flex-end}
@@ -269,10 +269,10 @@ body.still .anim{animation-delay:0ms!important;animation-duration:1ms!important}
 .imgchip{display:flex;align-items:center;gap:8px;margin-top:6px;padding:8px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:11.5px;color:var(--ink)}
 .dots{display:inline-flex;gap:3px;margin-inline-end:6px;vertical-align:1px}
 .dots i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45}
-.chatbar{position:absolute;left:10px;right:10px;bottom:92px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 10px 10px;box-shadow:0 -8px 26px rgba(37,64,140,.12);z-index:6}
+.chatbar{position:absolute;left:10px;right:10px;bottom:88px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 10px 10px;box-shadow:0 -8px 26px rgba(37,64,140,.12);z-index:6}
 .attchip{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--blue);background:rgba(59,118,246,.10);border-radius:10px;padding:5px 9px;margin:0 2px 8px;width:fit-content}
 .chatrow{display:flex;align-items:center;gap:8px}
-.cfield{flex:1;height:42px;border-radius:14px;background:var(--soft);border:0;outline:0;padding:0 14px;font-size:13.5px;color:var(--ink);font-family:inherit}
+.cfield{flex:1;min-width:0;height:42px;border-radius:14px;background:var(--soft);border:0;outline:0;padding:0 14px;font-size:13.5px;color:var(--ink);font-family:inherit}
 .cbtn{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
 .csbtn,.csend{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,var(--blue),#2C61E2);color:#fff;box-shadow:0 8px 18px rgba(59,118,246,.32)}
 .csend .i{width:19px;height:19px;transform:rotate(180deg)}
@@ -342,6 +342,32 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .pbtn.on{background:var(--blue);color:#fff}
 .chip.off{opacity:.45}
+
+.golnote{font-size:10.5px;line-height:1.55;color:var(--mut);text-align:center;padding:0 4px 7px;border-bottom:1px solid var(--line);margin-bottom:7px}
+.scr.dk .golnote{color:#A9B8D6}
+.upnote{font-size:11px;line-height:1.6;color:#8A5A00;background:rgba(240,196,80,.14);border:1px solid rgba(240,196,80,.35);border-radius:12px;padding:7px 10px;margin-top:8px}
+.scr.dk .upnote{color:#F0D489;background:rgba(240,212,137,.10);border-color:rgba(240,212,137,.28)}
+
+.sysnote{max-width:92%;margin:2px auto 0;font-size:11px;line-height:1.65;color:#8A5A00;background:rgba(240,196,80,.14);border:1px solid rgba(240,196,80,.38);border-radius:12px;padding:8px 11px;text-align:center}
+.scr.dk .sysnote{color:#F0D489;background:rgba(240,212,137,.10);border-color:rgba(240,212,137,.30)}
+
+.clk{cursor:pointer}
+.static,.static .icob,.static .chip,.static .badge{cursor:default!important}
+.hidden{display:none!important}
+.lgfield{display:block;width:100%;box-sizing:border-box;font-family:inherit;outline:0}
+.lgfield:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,118,246,.14)}
+.lgmsg{display:none;margin-top:12px;font-size:12.5px;line-height:1.7;padding:9px 12px;border-radius:12px;background:rgba(239,74,90,.10);border:1px solid rgba(239,74,90,.28);color:#C0392B}
+.lgmsg.on{display:block}
+.lgmsg.ok{background:rgba(63,174,111,.12);border-color:rgba(63,174,111,.3);color:#2E7D4F}
+.scr.dk .lgmsg{color:#FFB4B4;background:rgba(239,74,90,.14);border-color:rgba(239,74,90,.3)}
+.qin{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:15px;color:var(--ink)}
+.skel{position:relative;color:transparent!important;overflow:hidden;min-width:96px}
+.skel *{opacity:0}
+.skel::after{content:'';position:absolute;inset:3px;border-radius:10px;background:linear-gradient(90deg,#E4E9F8 25%,#F2F5FE 50%,#E4E9F8 75%);background-size:200% 100%;animation:skelrun 1s linear infinite}
+@keyframes skelrun{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.adfield{display:block;width:100%;box-sizing:border-box;font-family:inherit;outline:0;text-align:right}
+.adfield:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,118,246,.14)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></symbol>
@@ -391,8 +417,9 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
   </div>
   <div class="card anim" style="--d:120;padding:18px;margin-top:24px">
    <div class="lbl" style="margin-bottom:8px">مفتاح الأدمن</div>
-   <div class="search" style="justify-content:space-between"><span class="mono" style="letter-spacing:.28em">••••••••</span><svg class="i" style="width:19px;height:19px"><use href="#i-key"/></svg></div>
-   <button class="btn wide" style="margin-top:14px">دخول</button>
+   <input class="search adfield" id="admkey" type="password" value="ELGAML2026" placeholder="••••••••" autocomplete="off">
+   <div class="lgmsg" id="admmsg"></div>
+   <button class="btn wide" id="admbtn" style="margin-top:14px">دخول</button>
    <div class="lbl" style="text-align:center;margin-top:12px;font-size:12px">مفتاح تجريبي للمعاينة فقط — مفيش أي مفتاح حقيقي في الصفحة</div>
   </div>
   <div class="dashed anim" style="--d:200">الأجهزة المسجّلة والمفتاح الحقيقي بيتظبطوا من السيرفر</div>
@@ -453,10 +480,10 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
   <div class="dashed anim" style="--d:60;height:104px;flex-direction:column;gap:6px"><svg class="i" style="width:26px;height:26px"><use href="#i-plus"/></svg><span>اسحب الملفات هنا أو اضغط للاختيار</span></div>
   <div class="sec"><span class="h2">بيانات الملف</span></div>
   <div class="card anim" style="--d:120;padding:14px">
-   <div class="lbl">اسم الملف</div><div class="search" style="margin:6px 0 12px">ملخص قانون الإثبات — الفصل السادس</div>
-   <div class="lbl">المادة</div><div class="search" style="margin:6px 0 12px;justify-content:space-between"><span>قانون الإثبات</span><svg class="i" style="width:18px;height:18px"><use href="#i-chev"/></svg></div>
+   <div class="lbl">اسم الملف</div><input class="search adfield" id="fname" value="ملخص قانون الإثبات — الفصل السادس" autocomplete="off">
+   <div class="lbl">المادة</div><div class="search" id="fsub" style="margin:6px 0 12px;justify-content:space-between"><span>قانون الإثبات</span><svg class="i" style="width:18px;height:18px"><use href="#i-chev"/></svg></div>
    <div class="lbl">النوع</div>
-   <div class="seg2" style="margin-top:8px"><div class="on">ملخص</div><div>محاضرة</div><div>كتاب</div></div>
+   <div class="seg2" data-seg style="margin-top:8px"><div class="on">ملخص</div><div>محاضرة</div><div>كتاب</div></div>
   </div>
   <div class="sec"><span class="h2">ملفات المادة</span><span class="lbl">٤ ملفات</span></div>
   <div class="card item anim" style="--d:180"><div class="ico"><svg class="i"><use href="#i-pdf"/></svg></div><div class="t"><b>ملخص الإثبات — ص ١٢ إلى ١٦</b><span class="lbl">PDF · ٢٫٤ ميجا</span></div><svg class="i" style="width:18px;height:18px"><use href="#i-chev"/></svg></div>
@@ -517,8 +544,8 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
   <div class="card item anim" style="--d:140"><div class="ico"><svg class="i"><use href="#i-doc"/></svg></div><div class="t"><b>اختبار مدني — مراجعة</b><span class="lbl">٢٠ سؤال · مسودة</span></div><span class="badge">مسودة</span></div>
   <div class="sec"><span class="h2">سؤال مقالي</span></div>
   <div class="card anim" style="--d:180;padding:14px">
-   <div class="lbl">السؤال</div><div class="search" style="margin:6px 0 10px">اشرح شروط صحة المعاينة وأثر بطلانها.</div>
-   <div class="lbl">الإجابة النموذجية</div><div class="search" style="margin-top:6px;height:auto;padding:12px 14px;line-height:1.9">تتحقق المعاينة بانتقال الخصم لمحل النزاع وملاحظته بنفسه، ويتحرر بها محضر يثبت حالة المكان…</div>
+   <div class="lbl">السؤال</div><input class="search adfield" id="qtext" value="اشرح شروط صحة المعاينة وأثر بطلانها." autocomplete="off" style="margin:6px 0 10px">
+   <div class="lbl">الإجابة النموذجية</div><textarea class="search adfield" id="qans" rows="3" style="margin-top:6px;height:auto;padding:12px 14px;line-height:1.9;resize:none">تتحقق المعاينة بانتقال الخصم لمحل النزاع وملاحظته بنفسه، ويتحرر بها محضر يثبت حالة المكان…</textarea>
   </div>
  </div>
  <nav class="tabbar"><div class="tabi"><div class="bub"><svg class="i"><use href="#i-grid"/></svg></div>لوحة</div><div class="tabi on"><div class="bub"><svg class="i"><use href="#i-doc"/></svg></div>المحتوى</div><div class="tabi"><div class="bub"><svg class="i"><use href="#i-user"/></svg></div>الطلبة</div><div class="tabi"><div class="bub"><svg class="i"><use href="#i-lock"/></svg></div>التحكم</div></nav>
@@ -586,7 +613,7 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
    <div class="row" style="justify-content:space-between"><div><b>المنصة مفتوحة</b><div class="lbl" style="margin-top:4px">الطلبة يقدروا يدخلوا دلوقتي</div></div><div class="sw on"><i></i></div></div>
   </div>
   <div class="sec"><span class="h2">رسالة القفل</span><span class="lbl">بتظهر للطالب</span></div>
-  <div class="card anim" style="--d:120;padding:14px"><div class="search" style="height:auto;padding:12px 14px;line-height:1.9">المنصة مقفولة مؤقتًا للصيانة، هنرجع قريب جدًا.</div></div>
+  <div class="card anim" style="--d:120;padding:14px"><textarea class="search adfield" id="lockmsg" rows="2" style="height:auto;padding:12px 14px;line-height:1.9;resize:none">المنصة مقفولة مؤقتًا للصيانة، هنرجع قريب جدًا.</textarea></div>
   <div class="sec"><span class="h2">إعدادات سريعة</span></div>
   <div class="card item anim" style="--d:160"><div class="t"><b>قفل التسجيل الجديد</b><span class="lbl">منع إنشاء حسابات جديدة</span></div><div class="sw"><i></i></div></div>
   <div class="card item anim" style="--d:200"><div class="t"><b>وضع الصيانة</b><span class="lbl">إخفاء المحتوى مع رسالة</span></div><div class="sw"><i></i></div></div>
@@ -705,6 +732,108 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
      });
    });
  });
+})();
+
+/* ================= QA: الأدمن — كل عنصر بيشتغل ================= */
+(function(){
+  function all(sel,root){ return [].slice.call((root||document).querySelectorAll(sel)); }
+  function go(id){ var t=document.getElementById(id); if(!t) return; all('.scr').forEach(function(x){x.classList.toggle('on',x===t)}); var b=t.querySelector('.body'); if(b) b.scrollTop=0; }
+  function toast(msg){ var t=document.getElementById('__toast'); if(!t){ t=document.createElement('div'); t.id='__toast'; t.className='toast'; document.body.appendChild(t);} t.textContent=msg; t.classList.add('on'); clearTimeout(window.__tt); window.__tt=setTimeout(function(){t.classList.remove('on')},1600); }
+  function TAP(el,fn){ if(!el||el.dataset.qa) return; el.dataset.qa='1'; el.classList.add('clk'); el.addEventListener('click',function(e){ if(e&&e.preventDefault) e.preventDefault(); fn(e); }); }
+
+  /* a1: مفتاح الأدمن */
+  (function(){
+    var btn=document.getElementById('admbtn'), k=document.getElementById('admkey'), m=document.getElementById('admmsg');
+    function msg(t){ if(!m) return; m.textContent=t||''; m.classList.toggle('on',!!t); }
+    if(btn) btn.addEventListener('click',function(){
+      var v=k&&k.value?k.value.trim():'';
+      if(!v){ msg('اكتب مفتاح الأدمن'); return; }
+      if(v.length<6){ msg('المفتاح قصير — ٦ حروف على الأقل'); return; }
+      msg('اتأكدنا — بنفتح اللوحة…');
+      setTimeout(function(){ msg(''); go('a2'); },450);
+    });
+    if(k) k.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } });
+  })();
+
+  /* a2: جرس */
+  (function(){
+    var scr=document.getElementById('a2'); if(!scr) return;
+    all('.icob',scr).forEach(function(el){
+      var u=el.querySelector('use'); if(u&&u.getAttribute('href')==='#i-bell') TAP(el,function(){ toast('مفيش إشعارات جديدة'); });
+    });
+  })();
+
+  /* a4: المادة + الرفع */
+  (function(){
+    var scr=document.getElementById('a4'); if(!scr) return;
+    var sub=document.getElementById('fsub');
+    TAP(sub,function(){
+      var s=sub.querySelector('span'); if(!s) return;
+      var opts=['قانون الإثبات','قانون مدني','الاقتصاد','القانون الجنائي'];
+      var cur=opts.indexOf(s.textContent.trim()); var nx=opts[(cur+1)%opts.length];
+      s.textContent=nx; toast(nx);
+    });
+    all('.dashed',scr).forEach(function(d){ TAP(d,function(){ toast('الرفع مش مفعّل في المعاينة'); }); });
+  })();
+
+  /* a6: أهم الموضوعات — إظهار/إخفاء */
+  (function(){
+    var scr=document.getElementById('a6'); if(!scr) return;
+    all('.card',scr).forEach(function(card){
+      var b=card.querySelector('.badge'); if(!b) return;
+      TAP(card,function(){
+        var hidden=b.textContent.trim()==='مخفي';
+        b.textContent=hidden?'مثبت':'مخفي';
+        b.classList.toggle('r',!hidden);
+        toast(hidden?'الموضوع ظهر للطالب':'الموضوع اتخفي');
+      });
+    });
+    all('.dashed',scr).forEach(function(d){ TAP(d,function(){ toast('اتفتح نموذج موضوع جديد'); }); });
+  })();
+
+  /* a11: البث */
+  (function(){
+    var scr=document.getElementById('a11'); if(!scr) return;
+    all('.row',scr).forEach(function(row){
+      var t=row.textContent||'';
+      if(/نسخ اللينك/.test(t)) TAP(row,function(){ toast('اتنسخ لينك الروم'); });
+    });
+  })();
+
+  /* a12: قفل المنصة */
+  (function(){
+    var scr=document.getElementById('a12'); if(!scr) return;
+    all('.card',scr).forEach(function(card){
+      var sw=card.querySelector('.sw'); if(!sw) return;
+      TAP(card,function(){
+        var on=sw.classList.toggle('on');
+        var b=card.querySelector('b'), l=card.querySelector('.lbl');
+        if(b&&/المنصة/.test(b.textContent)){
+          b.textContent=on?'المنصة مفتوحة':'المنصة مقفولة';
+          if(l) l.textContent=on?'الطلبة يقدروا يدخلوا دلوقتي':'الطلبة مش قادرين يدخلوا دلوقتي';
+        }
+        toast(on?'مفتوح':'مقفول');
+      });
+    });
+    all('button.btn',scr).forEach(function(b){ if(/حفظ/.test(b.textContent)) TAP(b,function(){ toast('تم الحفظ'); }); });
+  })();
+
+  /* a14: إضافة حساب */
+  (function(){
+    var scr=document.getElementById('a14'); if(!scr) return;
+    all('.icob',scr).forEach(function(el){
+      var u=el.querySelector('use'); var h=u&&u.getAttribute('href');
+      if(h==='#i-plus') TAP(el,function(){ toast('اتفتح نموذج إضافة حساب'); });
+      if(h==='#i-search') TAP(el,function(){ toast('اكتب الاسم أو الإيميل'); });
+    });
+  })();
+
+  /* كروت الزينة مش أزرار */
+  all('.card,.pill,.badge,.bubble,.livepill').forEach(function(el){
+    if(el.dataset.qa) return;
+    if(el.classList.contains('item')) return;
+    el.classList.add('static');
+  });
 })();
 </script>
 </body></html>
