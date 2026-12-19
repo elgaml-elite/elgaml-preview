@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-lx6UeSM2hnyX7LZs7LuXYTWD3q3+jpcYGE0rssBF31M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-0tRn/3jseN3Sp2LmFtZ0UDQVuojeKnH8CxRrMOZ0IvE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ELGAML ELITE — معاينة التصميم الجديد</title>
 <style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('amiri400.woff2') format('woff2')}
@@ -256,7 +256,7 @@ body.still .anim{animation-delay:0ms!important;animation-duration:1ms!important}
 .chathdr{display:flex;align-items:center;gap:10px;padding:26px 16px 10px;background:var(--card);border-bottom:1px solid var(--line)}
 .chav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--soft);flex:0 0 auto}
 .chav img{width:38px;height:38px;object-fit:contain}
-.chatbody{display:flex;flex-direction:column;gap:12px;padding:14px 14px 8px}
+.chatbody{display:flex;flex-direction:column;gap:7px;padding:8px 14px 6px}
 .msg{display:flex;flex-direction:column;gap:4px;max-width:88%}
 .msg.me{align-self:flex-start}
 .msg.bot{align-self:flex-end}
@@ -269,10 +269,10 @@ body.still .anim{animation-delay:0ms!important;animation-duration:1ms!important}
 .imgchip{display:flex;align-items:center;gap:8px;margin-top:6px;padding:8px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:11.5px;color:var(--ink)}
 .dots{display:inline-flex;gap:3px;margin-inline-end:6px;vertical-align:1px}
 .dots i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45}
-.chatbar{position:absolute;left:10px;right:10px;bottom:92px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 10px 10px;box-shadow:0 -8px 26px rgba(37,64,140,.12);z-index:6}
+.chatbar{position:absolute;left:10px;right:10px;bottom:88px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 10px 10px;box-shadow:0 -8px 26px rgba(37,64,140,.12);z-index:6}
 .attchip{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--blue);background:rgba(59,118,246,.10);border-radius:10px;padding:5px 9px;margin:0 2px 8px;width:fit-content}
 .chatrow{display:flex;align-items:center;gap:8px}
-.cfield{flex:1;height:42px;border-radius:14px;background:var(--soft);border:0;outline:0;padding:0 14px;font-size:13.5px;color:var(--ink);font-family:inherit}
+.cfield{flex:1;min-width:0;height:42px;border-radius:14px;background:var(--soft);border:0;outline:0;padding:0 14px;font-size:13.5px;color:var(--ink);font-family:inherit}
 .cbtn{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
 .csbtn,.csend{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,var(--blue),#2C61E2);color:#fff;box-shadow:0 8px 18px rgba(59,118,246,.32)}
 .csend .i{width:19px;height:19px;transform:rotate(180deg)}
@@ -342,6 +342,14 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .pbtn.on{background:var(--blue);color:#fff}
 .chip.off{opacity:.45}
+
+.golnote{font-size:10.5px;line-height:1.55;color:var(--mut);text-align:center;padding:0 4px 7px;border-bottom:1px solid var(--line);margin-bottom:7px}
+.scr.dk .golnote{color:#A9B8D6}
+.upnote{font-size:11px;line-height:1.6;color:#8A5A00;background:rgba(240,196,80,.14);border:1px solid rgba(240,196,80,.35);border-radius:12px;padding:7px 10px;margin-top:8px}
+.scr.dk .upnote{color:#F0D489;background:rgba(240,212,137,.10);border-color:rgba(240,212,137,.28)}
+
+.sysnote{max-width:92%;margin:2px auto 0;font-size:11px;line-height:1.65;color:#8A5A00;background:rgba(240,196,80,.14);border:1px solid rgba(240,196,80,.38);border-radius:12px;padding:8px 11px;text-align:center}
+.scr.dk .sysnote{color:#F0D489;background:rgba(240,212,137,.10);border-color:rgba(240,212,137,.30)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></symbol>
@@ -1051,7 +1059,7 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
 </section>
 
 <section class="scr" id="s15">
- <div class="body" style="padding:0 0 128px">
+ <div class="body" style="padding:0 0 190px">
   <div class="chathdr anim" style="--d:0">
    <div class="icob"><svg class="i"><use href="#i-chev"/></svg></div>
    <div class="chav"><img loading="lazy" decoding="async" src="stamp.webp" alt=""></div>
@@ -1085,9 +1093,9 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
  </div>
  <div class="chatbar anim" style="--d:200">
   <div class="attchip" id="gochip" style="display:none"><svg class="i" style="width:14px;height:14px"><use href="#i-pdf"/></svg><span id="gofilename">صفحة-من-الملخص.jpg</span><svg class="i" style="width:12px;height:12px;opacity:.5"><use href="#i-close"/></svg></div>
+  <div class="golnote">سؤالك بيتبعت لمزوّدين موديل خارجيين وممكن يحتفظوا بيه — متكتبش بيانات شخصية أو أسرار.</div>
   <div class="chatrow">
    <div class="cbtn" id="gofilebtn"><svg class="i"><use href="#i-plus"/></svg></div>
-   <input type="file" id="gofile" accept="image/*,application/pdf" style="display:none">
    <input class="cfield" id="golin" placeholder="اكتب للجمل…" autocomplete="off">
    <div class="csend" id="gosend"><svg class="i"><use href="#i-arrow-r"/></svg></div>
   </div>
@@ -1495,12 +1503,14 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
  }
  if(sendB) sendB.addEventListener('click',submit);
  if(inp) inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault();submit();} });
- if(plus&&fileIn) plus.addEventListener('click',function(){ fileIn.click(); });
- if(chip) chip.addEventListener('click',function(){ attached=null; chip.style.display='none'; if(fileIn) fileIn.value=''; });
- if(fileIn) fileIn.addEventListener('change',function(){
-   var f=fileIn.files&&fileIn.files[0]; if(!f) return;
-   attached=f.name; chipTxt.textContent=f.name; chip.style.display='flex';
+ var UPTXT='الرفع مش مفعّل دلوقتي. ولما يتفعّل، أي صورة أو PDF فيه بيانات شخصية هيترفض.';
+ if(plus) plus.addEventListener('click',function(){
+   var n=document.getElementById('gosysnote');
+   if(!n){ n=document.createElement('div'); n.id='gosysnote'; n.className='sysnote'; n.textContent=UPTXT; }
+   body.appendChild(n);
+   var sc=scr.querySelector('.body')||body; if(sc) sc.scrollTop=sc.scrollHeight;
  });
+ if(chip) chip.addEventListener('click',function(){ attached=null; chip.style.display='none'; if(fileIn) fileIn.value=''; });
 })();
 
 /* ---- tap feedback ---- */
