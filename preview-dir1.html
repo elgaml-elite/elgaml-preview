@@ -1,0 +1,132 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الرف الذهبي — اتجاه ١</title>
+<style>
+@font-face{font-family:Amiri;src:url('amiri400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url('amiri700.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#FBF8F1;--ink:#10233F;--mut:#7C8698;--line:#EAE3D4;--card:#fff;--gold:#C9A227;--gold2:#E4C368;--navy:#0F2036;--r:20px;--sh:0 12px 28px rgba(16,35,63,.08)}
+html,body{height:100%}
+body{font-family:Amiri,serif;background:#DDE2EA;display:grid;place-items:center;color:var(--ink)}
+.phone{width:390px;height:844px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.top{background:var(--navy);padding:16px 16px 18px;border-radius:0 0 26px 26px;color:#F3EEE2}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .st{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#F4E3B4,#C9A227);display:grid;place-items:center;color:#3A2E08;font-weight:700;font-size:15px}
+.brand b{font-size:16px;letter-spacing:.4px}
+.brand span{display:block;font-size:11.5px;color:#B9C2D2}
+.hero{margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(226,196,120,.28);border-radius:var(--r);padding:14px}
+.hero .row{display:flex;align-items:center;justify-content:space-between}
+.hero .who{font-size:20px;font-weight:700}
+.hero .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(226,196,120,.16);border:1px solid rgba(226,196,120,.4);color:#F0D79B;border-radius:999px;padding:5px 11px;font-size:12px}
+.hero .when{font-size:12px;color:#B9C2D2;margin-top:10px;display:flex;align-items:center;gap:6px}
+.body{flex:1;overflow:auto;padding:16px 16px 96px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 9px}
+.sec b{font-size:16px}
+.sec span{font-size:11.5px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.resume{display:flex;gap:12px;align-items:center;padding:13px}
+.resume .ic{width:46px;height:46px;border-radius:14px;background:#FBF3DF;color:#8A6D12;display:grid;place-items:center;font-size:20px}
+.resume .t{flex:1;min-width:0}
+.resume .cta{flex:0 0 auto;padding:9px 18px;font-size:13px;min-width:78px}
+.resume .t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume .t span{font-size:11.5px;color:var(--mut)}
+.bar{height:6px;border-radius:99px;background:#F0EADC;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:46%;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.cta{background:linear-gradient(135deg,#EBD189,#C9A227);color:#2E2408;border:0;border-radius:999px;padding:9px 16px;font-family:inherit;font-size:14px;font-weight:700;box-shadow:0 8px 18px rgba(201,162,39,.35)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:21px}
+.stat span{font-size:11px;color:var(--mut)}
+.rowitem{display:flex;gap:11px;align-items:center;padding:12px 13px;margin-bottom:9px}
+.rowitem .ic{width:38px;height:38px;border-radius:12px;background:#FBF3DF;color:#8A6D12;display:grid;place-items:center;font-size:16px}
+.rowitem .t{flex:1;min-width:0}
+.rowitem .t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowitem .t span{font-size:11.5px;color:var(--mut)}
+.badge{font-size:11px;padding:3px 9px;border-radius:99px;background:#FBF3DF;color:#8A6D12;white-space:nowrap}
+.badge.g{background:#E7F4EC;color:#1D7A4C}
+.tabs{position:absolute;bottom:0;right:0;left:0;height:84px;padding-bottom:10px;background:rgba(255,255,255,.94);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;backdrop-filter:blur(10px)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mut);width:64px;cursor:pointer}
+.tab i{width:38px;height:38px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:16px;background:transparent}
+.tab.on{color:var(--ink);font-weight:700}
+.tab.on i{background:linear-gradient(145deg,#F6E6BC,#DDBB63);color:#3A2E08;box-shadow:0 6px 14px rgba(201,162,39,.3)}
+.scr{display:none}.scr.on{display:block}
+.room{padding:13px;margin-bottom:9px;background:var(--navy);color:#F3EEE2;border:1px solid rgba(226,196,120,.25)}
+.room b{font-size:14.5px;display:block}
+.room span{font-size:11.5px;color:#B9C2D2}
+.room .live{display:inline-flex;gap:5px;align-items:center;font-size:11px;color:#F0D79B}
+.dot{width:7px;height:7px;border-radius:50%;background:#59D68C;display:inline-block}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.head h2{font-size:20px}
+.ghost{background:#fff;border:1px solid var(--line);border-radius:12px;width:38px;height:38px;display:grid;place-items:center;font-size:15px}
+.segs{display:flex;gap:6px;background:#F3EDE0;border-radius:14px;padding:4px;margin-bottom:12px}
+.segs div{flex:1;text-align:center;padding:8px;border-radius:11px;font-size:13px;color:var(--mut);cursor:pointer}
+.segs div.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 4px 10px rgba(16,35,63,.08)}
+</style></head>
+<body><div class="phone">
+<div class="top">
+  <div class="brand"><div class="st">EE</div><div><b>ELGAML ELITE</b><span>منصة كلية الحقوق</span></div></div>
+  <div class="hero">
+    <div class="row"><div class="who">إسماعيل</div><div class="pill">فاضل <b>١</b> يوم</div></div>
+    <div class="when">الاقتصاد · الأحد ٢٠ ديسمبر · ٢:٣٠ م</div>
+  </div>
+</div>
+
+<div class="body">
+ <div class="scr on" id="home">
+  <div class="sec"><b>كمّل من آخر حاجة</b><span>آخر فتح</span></div>
+  <div class="card resume">
+    <div class="ic">▤</div>
+    <div class="t"><b>ملخص قانون الإثبات — الإجرائي</b><span>د. رضوى · ٣٤ صفحة · ٣٥٪</span><div class="bar"><i></i></div></div>
+    <button class="cta">كمّل</button>
+  </div>
+  <div class="stats" style="margin-top:14px">
+    <div class="card stat"><b>٦٨</b><span>محاضرة</span></div>
+    <div class="card stat"><b>١٢</b><span>كتاب</span></div>
+    <div class="card stat"><b>٣</b><span>جداول</span></div>
+  </div>
+  <div class="sec"><b>المكتبة</b><span>٥٢ ملف</span></div>
+  <div class="card rowitem"><div class="ic">▤</div><div class="t"><b>ملخص الإثبات — الإجرائي</b><span>د. رضوى · ٣٤ صفحة</span></div><span class="badge">٣٥٪</span></div>
+  <div class="card rowitem"><div class="ic">▥</div><div class="t"><b>الوجيز في القواعد الإجرائية</b><span>د. أسامة الروبي · ٢٢٥ صفحة</span></div><span class="badge">PDF</span></div>
+  <div class="card rowitem"><div class="ic">▷</div><div class="t"><b>اقتصاد — محاضرة ١٠</b><span>١٤ دقيقة</span></div><span class="badge g">فيديو</span></div>
+ </div>
+
+ <div class="scr" id="lib">
+  <div class="head"><h2>المكتبة</h2><div class="ghost">⌕</div></div>
+  <div class="segs"><div class="on">الكل</div><div>ملخصات</div><div>كتب</div><div>محاضرات</div></div>
+  <div class="card rowitem"><div class="ic">▤</div><div class="t"><b>ملخص قانون الإثبات</b><span>د. رضوى · ٣٤ صفحة</span></div><span class="badge">PDF</span></div>
+  <div class="card rowitem"><div class="ic">▥</div><div class="t"><b>القانون المدني — مصادر الالتزام</b><span>د. البراوي · ٣٨٦ صفحة</span></div><span class="badge">PDF</span></div>
+  <div class="card rowitem"><div class="ic">▤</div><div class="t"><b>ملخص النقود والبنوك</b><span>د. سامي · ٤٨ صفحة</span></div><span class="badge">PDF</span></div>
+  <div class="card rowitem"><div class="ic">▷</div><div class="t"><b>شريعة — محاضرة ٩</b><span>فرق النكاح · ٢٢ دقيقة</span></div><span class="badge g">فيديو</span></div>
+  <div class="card rowitem"><div class="ic">▤</div><div class="t"><b>المرشد الجامعي — امتحانات سابقة</b><span>٢٠٢١ – ٢٠٢٥</span></div><span class="badge">جديد</span></div>
+ </div>
+
+ <div class="scr" id="rooms">
+  <div class="head"><h2>الرومات</h2><div class="ghost">＋</div></div>
+  <div class="segs"><div class="on">مفتوحة</div><div>بكود</div></div>
+  <div class="card room"><div class="row" style="display:flex;justify-content:space-between;align-items:center"><b>مراجعة الإثبات</b><span class="live"><span class="dot"></span>لايف</span></div><span>د. رضوى · بيبدأ ٨ م · ١٢ طالب</span></div>
+  <div class="card room"><div class="row" style="display:flex;justify-content:space-between;align-items:center"><b>ليلة المدني</b><span class="live"><span class="dot"></span>لايف</span></div><span>٣ طلاب · سبورة مفتوحة</span></div>
+  <div class="card room" style="background:#fff;color:var(--ink);border-color:var(--line)"><div class="row" style="display:flex;justify-content:space-between;align-items:center"><b>اقتصاد — بكرة ٩ م</b><span class="badge">مجدول</span></div><span style="color:var(--mut)">٤ طلاب · بانتظار البداية</span></div>
+  <div class="sec"><b>انضم بكود</b><span>٦ حروف</span></div>
+  <div class="card" style="padding:13px;display:flex;gap:9px"><input placeholder="اكتب كود الروم" style="flex:1;border:1px solid var(--line);border-radius:12px;padding:11px;font-family:inherit;font-size:14px;background:#FCFAF5"><button class="cta">دخول</button></div>
+ </div>
+</div>
+
+<nav class="tabs">
+ <div class="tab on" data-s="home"><i>⌂</i>الرئيسية</div>
+ <div class="tab" data-s="lib"><i>▦</i>إضافات</div>
+ <div class="tab" data-s="rooms"><i>◉</i>الرومات</div>
+ <div class="tab"><i>✧</i>الجمل</div>
+ <div class="tab"><i>◍</i>الحساب</div>
+</nav>
+</div>
+<script>
+[].slice.call(document.querySelectorAll('.tab[data-s]')).forEach(function(t){
+  t.addEventListener('click',function(){
+    [].slice.call(document.querySelectorAll('.tab')).forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');
+    [].slice.call(document.querySelectorAll('.scr')).forEach(function(s){s.classList.toggle('on',s.id===t.getAttribute('data-s'))});
+    document.querySelector('.body').scrollTop=0;
+  });
+});
+</script>
+</body></html>

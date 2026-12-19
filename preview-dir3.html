@@ -1,0 +1,153 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم المكثفة — اتجاه ٣</title>
+<style>
+@font-face{font-family:Amiri;src:url('amiri400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url('amiri700.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0A1426;--panel:#0F1E33;--panel2:#132541;--ink:#E6EEF8;--mut:#7C90AB;--line:#1B2E47;--teal:#2FD6B5;--amber:#F0B45A;--red:#F2685F}
+html,body{height:100%}
+body{font-family:Amiri,serif;background:#050B14;display:grid;place-items:center;color:var(--ink)}
+.phone{width:390px;height:844px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.bar .l{display:flex;align-items:center;gap:8px}
+.bar .l b{font-size:13.5px;letter-spacing:.3px}
+.bar .l span{font-size:10.5px;color:var(--mut);display:block;line-height:1.1}
+.bar .l b{display:block;line-height:1.2}
+.sq{width:26px;height:26px;border-radius:7px;background:linear-gradient(145deg,#1E3A5F,#0E2038);border:1px solid #24405F;display:grid;place-items:center;font-size:11px;color:var(--teal)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.kpi{padding:9px 6px;text-align:center;border-left:1px solid var(--line)}
+.kpi:last-child{border-left:0}
+.kpi b{display:block;font-size:16px;line-height:1.2}
+.kpi span{font-size:9.5px;color:var(--mut)}
+.filters{display:flex;gap:6px;padding:9px 12px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.f{white-space:nowrap;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:11px;color:var(--mut);cursor:pointer;background:var(--panel)}
+.f b{color:var(--ink);font-size:11px}
+.f.on{background:#12314A;border-color:#255B74;color:#BFE9E0}
+.f.on b{color:var(--teal)}
+.body{flex:1;overflow:auto;padding-bottom:64px}
+.thead{display:flex;padding:7px 12px;font-size:10px;color:var(--mut);border-bottom:1px solid var(--line);background:var(--panel2);position:sticky;top:0}
+.thead div{flex:1}.thead div:first-child{flex:2.6}
+.row{display:flex;align-items:center;padding:0 12px;height:40px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover{background:var(--panel)}
+.row .n{flex:2.6;min-width:0;display:flex;align-items:center;gap:7px}
+.row .n b{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .c{flex:1;font-size:11px;color:var(--mut)}
+.tag{font-size:9.5px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--mut)}
+.tag.t{color:var(--teal);border-color:#1E5A4E;background:#0D2A26}
+.tag.a{color:var(--amber);border-color:#5A4420;background:#2A2113}
+.tag.r{color:var(--red);border-color:#5A2A26;background:#2A1413}
+.sec{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 6px;font-size:11px;color:var(--mut);letter-spacing:.4px}
+.panel{margin:0 12px 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+.qa{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.qa:last-child{border-bottom:0}
+.qa .t b{display:block;font-size:12.5px}
+.qa .t span{font-size:10.5px;color:var(--mut)}
+.act{display:flex;gap:6px}
+.act button{font-family:inherit;font-size:10.5px;border-radius:5px;padding:4px 8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+.act button.ok{background:#123A32;border-color:#1E5A4E;color:var(--teal)}
+.act button.no{background:#2A1413;border-color:#5A2A26;color:var(--red)}
+.nav{position:absolute;bottom:0;right:0;left:0;height:56px;display:flex;border-top:1px solid var(--line);background:var(--panel)}
+.nav div{flex:1;display:grid;place-items:center;font-size:10.5px;color:var(--mut);cursor:pointer}
+.nav div.on{color:var(--teal);box-shadow:inset 0 2px 0 var(--teal)}
+.scr{display:none}.scr.on{display:block}
+.tile{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tile:last-child{border-bottom:0}
+.tile .d{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.tile .t b{display:block;font-size:12px}
+.tile .t span{font-size:10.5px;color:var(--mut)}
+.mono{font-variant-numeric:tabular-nums}
+</style></head>
+<body><div class="phone">
+<div class="bar">
+  <div class="l"><div class="sq">EE</div><div><b>ELGAML ELITE</b><span>كونسول · إسماعيل</span></div></div>
+  <div style="font-size:10.5px;color:var(--mut)">١٩ ديسمبر · ١٠:٣٦ م</div>
+</div>
+<div class="kpis">
+  <div class="kpi"><b class="mono">٦٨</b><span>محاضرة</span></div>
+  <div class="kpi"><b class="mono">١٢</b><span>كتاب</span></div>
+  <div class="kpi"><b class="mono">٥٢</b><span>ملف</span></div>
+  <div class="kpi"><b class="mono" style="color:var(--teal)">٧</b><span>لايف</span></div>
+</div>
+<div class="filters">
+  <div class="f on">الكل <b>٥٢</b></div>
+  <div class="f">محاضرات <b>٢٦</b></div>
+  <div class="f">ملخصات <b>١٢</b></div>
+  <div class="f">كتب <b>٩</b></div>
+  <div class="f">اختبارات <b>٥</b></div>
+</div>
+
+<div class="body">
+ <div class="scr on" id="home">
+  <div class="thead"><div>الملف</div><div>المادة</div><div>الحالة</div></div>
+  <div class="row"><div class="n"><b>ملخص الإثبات — الإجرائي</b><span class="tag">PDF</span></div><div class="c">إثبات</div><div class="c"><span class="tag t">مفتوح</span></div></div>
+  <div class="row"><div class="n"><b>الوجيز في القواعد الإجرائية</b><span class="tag">PDF</span></div><div class="c">إثبات</div><div class="c"><span class="tag">مقفول</span></div></div>
+  <div class="row"><div class="n"><b>اقتصاد — محاضرة ١٠</b><span class="tag">فيديو</span></div><div class="c">اقتصاد</div><div class="c"><span class="tag t">مفتوح</span></div></div>
+  <div class="row"><div class="n"><b>أهم أسئلة كوم والإثبات</b><span class="tag">PDF</span></div><div class="c">إثبات</div><div class="c"><span class="tag a">مهم</span></div></div>
+  <div class="row"><div class="n"><b>القانون المدني — مصادر الالتزام</b><span class="tag">PDF</span></div><div class="c">مدني</div><div class="c"><span class="tag">مقفول</span></div></div>
+  <div class="row"><div class="n"><b>شريعة — محاضرة ٩</b><span class="tag">فيديو</span></div><div class="c">شريعة</div><div class="c"><span class="tag t">مفتوح</span></div></div>
+  <div class="row"><div class="n"><b>الملغي في الإثبات</b><span class="tag">PDF</span></div><div class="c">إثبات</div><div class="c"><span class="tag r">ملغي</span></div></div>
+  <div class="row"><div class="n"><b>جدول الامتحانات</b><span class="tag">صورة</span></div><div class="c">عام</div><div class="c"><span class="tag a">مثبّت</span></div></div>
+  <div class="sec"><span>الحالة الآن</span><span>٧ رومات لايف</span></div>
+  <div class="panel">
+    <div class="tile"><div class="d"></div><div class="t"><b>مراجعة الإثبات</b><span>د. رضوى · ١٢ طالب · بدأت ٨:٠٠ م</span></div></div>
+    <div class="tile"><div class="d"></div><div class="t"><b>ليلة المدني</b><span>٣ طلاب · سبورة</span></div></div>
+    <div class="tile"><div class="d"></div><div class="t"><b>اقتصاد — آخر مراجعة</b><span>٤ طلاب · مايك مفتوح</span></div></div>
+  </div>
+ </div>
+
+ <div class="scr" id="admin">
+  <div class="sec"><span>طابور الموافقات</span><span>٣ عناصر</span></div>
+  <div class="panel">
+    <div class="qa"><div class="t"><b>رفع: قانون مدني — الفصل السابع</b><span>منذ ٤ دقايق · ١٢ ميجا</span></div><div class="act"><button class="ok">موافقة</button><button class="no">رفض</button></div></div>
+    <div class="qa"><div class="t"><b>حساب جديد: طالب — الفرقة التانية</b><span>منذ ٩ دقايق</span></div><div class="act"><button class="ok">تفعيل</button><button class="no">حظر</button></div></div>
+    <div class="qa"><div class="t"><b>جدول جديد: جداول السكاشن</b><span>منذ ٢٢ دقيقة</span></div><div class="act"><button class="ok">نشر</button><button class="no">تأجيل</button></div></div>
+  </div>
+  <div class="sec"><span>الأجهزة</span><span>٤٥ ثانية</span></div>
+  <div class="panel">
+    <div class="tile"><div class="d"></div><div class="t"><b>متصل الآن</b><span>١٤ جهاز · آخر نبضة ١٢ ثانية</span></div></div>
+    <div class="tile"><div class="d" style="background:var(--amber)"></div><div class="t"><b>سجّل النهاردة</b><span>٤٣ جهاز</span></div></div>
+    <div class="tile"><div class="d" style="background:var(--mut)"></div><div class="t"><b>إجمالي الحسابات</b><span>١٠٤٣ طالب</span></div></div>
+  </div>
+  <div class="sec"><span>الاختبارات</span><span>٥ مجلدات</span></div>
+  <div class="panel">
+    <div class="tile"><div class="d"></div><div class="t"><b>أهم أسئلة كوم والإثبات</b><span>٢٤ سؤال · ١٢ طالب خلصوه</span></div></div>
+    <div class="tile"><div class="d"></div><div class="t"><b>امتحان ٢٠٢٤ — إثبات</b><span>١٠ أسئلة · لسه مفتوح</span></div></div>
+  </div>
+ </div>
+
+ <div class="scr" id="rooms">
+  <div class="sec"><span>الرومات المفتوحة</span><span>٧ لايف</span></div>
+  <div class="panel">
+    <div class="qa"><div class="t"><b>مراجعة الإثبات</b><span>١٢ طالب · مايك + سبورة · ٣٢ دقيقة</span></div><div class="act"><button>دخول</button></div></div>
+    <div class="qa"><div class="t"><b>ليلة المدني</b><span>٣ طلاب · سبورة · ٨ دقايق</span></div><div class="act"><button>دخول</button></div></div>
+    <div class="qa"><div class="t"><b>اقتصاد — آخر مراجعة</b><span>٤ طلاب · مايك · ٥ دقايق</span></div><div class="act"><button>دخول</button></div></div>
+  </div>
+  <div class="sec"><span>انضم بكود</span><span>٦ حروف</span></div>
+  <div class="panel" style="display:flex;gap:6px">
+    <input placeholder="كود الروم" style="flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px;color:var(--ink);font-family:inherit;font-size:12px">
+    <button style="font-family:inherit;background:#123A32;border:1px solid #1E5A4E;color:var(--teal);border-radius:6px;padding:8px 12px;font-size:12px">دخول</button>
+  </div>
+ </div>
+</div>
+
+<div class="nav">
+  <div class="on" data-s="home">الملفات</div>
+  <div data-s="admin">الأدمن</div>
+  <div data-s="rooms">الرومات</div>
+  <div>الجمل</div>
+  <div>الحساب</div>
+</div>
+</div>
+<script>
+[].slice.call(document.querySelectorAll('.nav div')).forEach(function(t){
+  if(!t.getAttribute('data-s')) return;
+  t.addEventListener('click',function(){
+    [].slice.call(document.querySelectorAll('.nav div')).forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');
+    [].slice.call(document.querySelectorAll('.scr')).forEach(function(s){s.classList.toggle('on',s.id===t.getAttribute('data-s'))});
+    document.querySelector('.body').scrollTop=0;
+  });
+});
+</script>
+</body></html>
