@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-blW+hoBfNJqIDhvoRMRzZodzjies1WUMkbV2ivnnq8w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-blW+hoBfNJqIDhvoRMRzZodzjies1WUMkbV2ivnnq8w=' 'sha256-eHGoL8H+jqiXAoxC6o5ub4tPNUF32yg1kQvQHL4XxEw=' 'sha256-lTstVxBNCKUjXq2L6KIuFqnWuHnpV4b6+U0i2yAOVGM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ELGAML ELITE — معاينة الأدمن</title>
 <style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('amiri400.woff2') format('woff2')}
@@ -836,4 +836,64 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
   });
 })();
 </script>
+<script>
+/* ===== admin: كل صف بيفتح حاجة ===== */
+(function(){
+  function GO(id){
+    var t=document.getElementById(id); if(!t) return;
+    [].slice.call(document.querySelectorAll('.scr')).forEach(function(x){x.classList.remove('on','only'); x.classList.toggle('on',x===t)});
+    var b=t.querySelector('.body'); if(b) b.scrollTop=0;
+  }
+  function toast(msg){
+    var t=document.getElementById('__toast');
+    if(!t){ t=document.createElement('div'); t.id='__toast'; t.className='toast'; document.body.appendChild(t); }
+    t.textContent=msg; t.classList.add('on');
+    clearTimeout(window.__at); window.__at=setTimeout(function(){ t.classList.remove('on'); },1600);
+  }
+  var MAP={a3:'a5',a4:'a11',a8:'a4',a10:'a11'};
+  Object.keys(MAP).forEach(function(from){
+    var scr=document.getElementById(from); if(!scr) return;
+    [].slice.call(scr.querySelectorAll('.card.item')).forEach(function(row){
+      if(row.dataset.nav) return; row.dataset.nav='1';
+      row.addEventListener('click',function(){ GO(MAP[from]); });
+    });
+  });
+  var a11=document.getElementById('a11');
+  if(a11){
+    [].slice.call(a11.querySelectorAll('button')).forEach(function(b){
+      if(/نسخ اللينك/.test(b.textContent)) b.addEventListener('click',function(){ toast('اللينك اتنسخ'); });
+    });
+  }
+  var a13=document.getElementById('a13');
+  if(a13){
+    [].slice.call(a13.querySelectorAll('.card.item')).forEach(function(row){
+      row.addEventListener('click',function(){ toast('فتح حساب الطالب'); });
+    });
+  }
+})();
+</script>
+
+<script>
+/* ===== admin: صفوف شاشة الملف + نسخ اللينك ===== */
+(function(){
+  function toast(msg){
+    var t=document.getElementById('__toast');
+    if(!t){ t=document.createElement('div'); t.id='__toast'; t.className='toast'; document.body.appendChild(t); }
+    t.textContent=msg; t.classList.add('on');
+    clearTimeout(window.__at2); window.__at2=setTimeout(function(){ t.classList.remove('on'); },1600);
+  }
+  var a11=document.getElementById('a11'); if(!a11) return;
+  [].slice.call(a11.querySelectorAll('.card.item')).forEach(function(row){
+    if(row.dataset.nav) return; row.dataset.nav='1';
+    row.addEventListener('click',function(){ toast('فتح الملف'); });
+  });
+  [].slice.call(a11.querySelectorAll('button')).forEach(function(b){
+    if(b.dataset.cp) return;
+    if((b.textContent||'').indexOf('نسخ')<0) return;
+    b.dataset.cp='1';
+    b.addEventListener('click',function(){ toast('اللينك اتنسخ'); });
+  });
+})();
+</script>
+
 </body></html>
