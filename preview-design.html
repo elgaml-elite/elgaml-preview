@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-0tRn/3jseN3Sp2LmFtZ0UDQVuojeKnH8CxRrMOZ0IvE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-BdvKGEOCgcDU/ms0LbsvO80jna9D0SOCkp5CA183e7o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ELGAML ELITE — معاينة التصميم الجديد</title>
 <style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('amiri400.woff2') format('woff2')}
@@ -350,6 +350,24 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
 
 .sysnote{max-width:92%;margin:2px auto 0;font-size:11px;line-height:1.65;color:#8A5A00;background:rgba(240,196,80,.14);border:1px solid rgba(240,196,80,.38);border-radius:12px;padding:8px 11px;text-align:center}
 .scr.dk .sysnote{color:#F0D489;background:rgba(240,212,137,.10);border-color:rgba(240,212,137,.30)}
+
+.clk{cursor:pointer}
+.static,.static .icob,.static .chip,.static .badge{cursor:default!important}
+.hidden{display:none!important}
+.lgfield{display:block;width:100%;box-sizing:border-box;font-family:inherit;outline:0}
+.lgfield:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,118,246,.14)}
+.lgmsg{display:none;margin-top:12px;font-size:12.5px;line-height:1.7;padding:9px 12px;border-radius:12px;background:rgba(239,74,90,.10);border:1px solid rgba(239,74,90,.28);color:#C0392B}
+.lgmsg.on{display:block}
+.lgmsg.ok{background:rgba(63,174,111,.12);border-color:rgba(63,174,111,.3);color:#2E7D4F}
+.scr.dk .lgmsg{color:#FFB4B4;background:rgba(239,74,90,.14);border-color:rgba(239,74,90,.3)}
+.qin{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:15px;color:var(--ink)}
+.skel{position:relative;color:transparent!important;overflow:hidden;min-width:96px}
+.skel *{opacity:0}
+.skel::after{content:'';position:absolute;inset:3px;border-radius:10px;background:linear-gradient(90deg,#E4E9F8 25%,#F2F5FE 50%,#E4E9F8 75%);background-size:200% 100%;animation:skelrun 1s linear infinite}
+@keyframes skelrun{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.adfield{display:block;width:100%;box-sizing:border-box;font-family:inherit;outline:0;text-align:right}
+.adfield:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,118,246,.14)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></symbol>
@@ -1151,7 +1169,7 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
 <section class="scr" id="s18">
  <div class="body">
   <div class="topbar anim"><div class="h2">المكتبة</div><div class="icob"><svg class="i"><use href="#i-grid"/></svg></div></div>
-  <div class="search anim" style="--d:60"><svg class="i" style="width:18px;height:18px"><use href="#i-search"/></svg>مسؤولية تقصيرية</div>
+  <div class="search anim" style="--d:60"><svg class="i" style="width:18px;height:18px"><use href="#i-search"/></svg><input id="libq" class="qin" value="مسؤولية تقصيرية" autocomplete="off"></div>
   <div class="card anim" style="--d:120;padding:26px;text-align:center;margin-top:16px">
    <div class="icob" style="margin:0 auto 12px;width:56px;height:56px"><svg class="i" style="width:24px;height:24px"><use href="#i-search"/></svg></div>
    <div class="h2">مفيش نتائج</div>
@@ -1212,7 +1230,7 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
   </div>
   <div style="display:flex;gap:6px;margin-top:6px"><div class="kb" style="flex:1">مسافة</div><div class="kb" style="width:70px;background:var(--blue);color:#fff">إرسال</div></div>
  </div>
- <div class="chatbar" style="bottom:calc(96px + 190px)"><div class="chatrow"><div class="cbtn"><svg class="i"><use href="#i-plus"/></svg></div><div class="cfield" style="display:flex;align-items:center">اكتب للجمل…</div><div class="csend"><svg class="i"><use href="#i-arrow-r"/></svg></div></div></div>
+ <div class="chatbar" style="bottom:calc(96px + 190px)"><div class="chatrow"><div class="cbtn"><svg class="i"><use href="#i-plus"/></svg></div><input class="cfield" id="kbq" placeholder="اكتب للجمل…" autocomplete="off"><div class="csend"><svg class="i"><use href="#i-arrow-r"/></svg></div></div></div>
  <nav class="tabbar" style="bottom:10px"><div class="tabi"><div class="bub"><svg class="i"><use href="#i-home"/></svg></div>الرئيسية</div><div class="tabi"><div class="bub"><svg class="i"><use href="#i-grid"/></svg></div>إضافات</div><div class="tabi on"><div class="bub"><svg class="i"><use href="#i-chat"/></svg></div>الجمل</div><div class="tabi"><div class="bub"><svg class="i"><use href="#i-mic"/></svg></div>الرومات</div><div class="tabi"><div class="bub"><svg class="i"><use href="#i-user"/></svg></div>الحساب</div></nav>
 </section>
 
@@ -1241,9 +1259,10 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
   </div>
   <div class="card anim" style="--d:120;padding:18px;margin-top:22px">
    <div class="lbl" style="margin-bottom:8px">البريد أو الموبايل</div>
-   <div class="search" style="margin-bottom:14px">name@example.com</div>
+   <input class="search lgfield" id="lgn" value="إسماعيل" placeholder="name@example.com" autocomplete="off" autocapitalize="off" spellcheck="false">
    <div class="lbl" style="margin-bottom:8px">كلمة السر</div>
-   <div class="search" style="justify-content:space-between"><span class="mono" style="letter-spacing:.2em">••••••••</span><svg class="i" style="width:18px;height:18px"><use href="#i-key"/></svg></div>
+   <input class="search lgfield" id="lgp" type="password" value="123456" placeholder="••••••••" maxlength="6" inputmode="numeric" autocomplete="off">
+   <div class="lgmsg" id="lgmsg"></div>
    <button class="btn wide" style="margin-top:16px" id="loginbtn">دخول</button>
    <div class="row" style="justify-content:space-between;margin-top:12px">
     <span class="lbl" style="font-size:12px" id="forgot">نسيت كلمة السر؟</span>
@@ -1519,6 +1538,7 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
  var last=null;
  document.addEventListener('pointerdown',function(e){
    var t=e.target.closest && e.target.closest(SEL); if(!t) return;
+   if(t.classList.contains('static')) return;
    if(last&&last!==t) last.classList.remove('press');
    t.classList.add('press'); last=t;
    clearTimeout(window.__pt); window.__pt=setTimeout(function(){ if(last) last.classList.remove('press'); },170);
@@ -1590,7 +1610,6 @@ function toastFn(msg){
  function go(id){ var t=document.getElementById(id); if(!t) return; document.querySelectorAll('.scr').forEach(function(x){x.classList.toggle('on',x===t)}); var sc=t.querySelector('.body'); if(sc) sc.scrollTop=0; }
  function on(sel,fn){ document.querySelectorAll(sel).forEach(function(el){ if(el.dataset.w) return; el.dataset.w='1'; el.addEventListener('click',fn); }); }
  /* login */
- on('#loginbtn',function(){ go('s1'); });
  on('#forgot',function(){ toastFn('هنبعتلك لينك استعادة على بريدك'); });
  document.querySelectorAll('#s23 .lbl b').forEach(function(b){ b.addEventListener('click',function(){ go('s16'); }); });
  /* library chips filter */
@@ -1674,6 +1693,312 @@ function toastFn(msg){
      var sc=scr.querySelector('.body'); if(sc) sc.scrollTop=0;
    });
  });
+})();
+
+/* ================= QA: كل عنصر قابل للضغط بيشتغل ================= */
+(function(){
+  function S(id){ return document.getElementById(id); }
+  function all(sel,root){ return [].slice.call((root||document).querySelectorAll(sel)); }
+  function GO(id){
+    var t=S(id); if(!t) return;
+    all('.scr').forEach(function(x){ x.classList.toggle('on', x===t); });
+    var b=t.querySelector('.body'); if(b) b.scrollTop=0;
+    var MAP={s1:0,s2:1,s15:2,s5:3,s4:4};
+    if(MAP[id]!==undefined){ all('.tabbar').forEach(function(bar){ all('.tabi',bar).forEach(function(x,i){ x.classList.toggle('on', i===MAP[id]); }); }); }
+  }
+  function TAP(el,fn){
+    if(!el || el.dataset.qa) return; el.dataset.qa='1'; el.classList.add('clk');
+    el.addEventListener('click',function(e){ if(e&&e.preventDefault) e.preventDefault(); fn(e); });
+  }
+  function PREV(id){
+    var m={s2:'s1',s3:'s2',s4:'s1',s5:'s1',s6:'s3',s8:'s3',s9:'s6',s10:'s6',s11:'s6',s12:'s3',s13:'s6',s14:'s6',s15:'s1',s16:'s4',s17:'s1',s18:'s2',s19:'s2',s20:'s4',s21:'s15',s22:'s5',s24:'s1',s23:'s1'};
+    return m[id]||'s1';
+  }
+  /* ---- overlaid sheets: يتقفلوا بالرجوع أو بالـscrim ---- */
+  function ovOf(scr){ return scr.querySelector('.sheetwrap:not(.hidden)')||null; }
+  function closeOv(scr){
+    var sw=ovOf(scr); if(!sw) return false;
+    sw.classList.add('hidden');
+    var sc=scr.querySelector('.scrim:not(.hidden)'); if(sc) sc.classList.add('hidden');
+    return true;
+  }
+  function openOv(scr){
+    var sw=scr.querySelector('.sheetwrap'); if(!sw) return;
+    sw.classList.remove('hidden');
+    var sc=scr.querySelector('.scrim'); if(sc) sc.classList.remove('hidden');
+  }
+  /* s20 شيت الخروج + s12 شيت الانتقال */
+  all('.scr').forEach(function(scr){
+    var sc=scr.querySelector('.scrim'); if(!sc) return;
+    TAP(sc,function(){ closeOv(scr); if(scr.id==='s20') GO('s4'); });
+  });
+
+  /* ---- أسهم الرجوع: تقفل الشيت الأول، وبعدين ترجع للشاشة الأب ---- */
+  all('.scr').forEach(function(scr){
+    all('.icob',scr).forEach(function(el){
+      var u=el.querySelector('use'); if(!u) return;
+      if(u.getAttribute('href')!=='#i-chev') return;
+      TAP(el,function(){ if(closeOv(scr)) return; GO(PREV(scr.id)); });
+    });
+  });
+
+  /* ---- s1 / s7 (نسخة الدارك) ---- */
+  ['s1','s7'].forEach(function(id){
+    var scr=S(id); if(!scr) return;
+    TAP(scr.querySelector('.resume'),function(){ GO('s6'); });
+    all('.btn.sm',scr).forEach(function(b){ TAP(b,function(){ GO('s6'); }); });
+    all('.stat',scr).forEach(function(c){ TAP(c,function(){ GO('s2'); }); });
+    all('.dashed',scr).forEach(function(c){ TAP(c,function(){ GO('s2'); }); });
+    var pill=scr.querySelector('.namepill');
+    TAP(pill,function(){ GO(logged()?'s4':'s23'); });
+  });
+
+  /* ---- s2 ---- */
+  (function(){
+    var scr=S('s2'); if(!scr) return;
+    all('.icob',scr).forEach(function(el){
+      var u=el.querySelector('use'); var h=u&&u.getAttribute('href');
+      if(h==='#i-mark2') TAP(el,function(){ el.classList.toggle('on'); el.style.color=el.classList.contains('on')?'var(--gold)':''; toastFn(el.classList.contains('on')?'اتضاف للمفضلة':'اتشال من المفضلة'); });
+    });
+  })();
+
+  /* ---- s3: segs + مفضلة ---- */
+  (function(){
+    var scr=S('s3'); if(!scr) return;
+    var items=all('.card.item',scr);
+    var segs=all('.segs .seg',scr);
+    segs.forEach(function(seg){
+      TAP(seg,function(){
+        segs.forEach(function(x){ x.classList.remove('on'); }); seg.classList.add('on');
+        var k=seg.textContent.trim();
+        var show=[];
+        if(k==='المحاضرات') show=[0,1];
+        else if(k==='الملخصات') show=[2];
+        else show=[3];
+        items.forEach(function(it,i){ it.style.display = show.indexOf(i)>=0 ? '' : 'none'; });
+        var sec=scr.querySelector('.sec .h2'); if(sec) sec.textContent=k;
+        toastFn(k);
+      });
+    });
+    all('.icob',scr).forEach(function(el){
+      var u=el.querySelector('use'); var h=u&&u.getAttribute('href');
+      if(h==='#i-mark2') TAP(el,function(){ el.classList.toggle('on'); el.style.color=el.classList.contains('on')?'var(--gold)':''; toastFn(el.classList.contains('on')?'المادة في المفضلة':'اتشالت من المفضلة'); });
+    });
+  })();
+
+  /* ---- s5: الروم ---- */
+  (function(){
+    var scr=S('s5'); if(!scr) return;
+    var mic=null;
+    all('.icob',scr).forEach(function(el){
+      var u=el.querySelector('use'); if(u&&u.getAttribute('href')==='#i-close')
+        TAP(el,function(){ toastFn('خرجت من الروم'); GO('s1'); });
+    });
+    var tools=all('.tools .tool',scr);
+    tools.forEach(function(tool,i){
+      var u=tool.querySelector('use'); var h=u?u.getAttribute('href'):'';
+      if(h==='#i-undo'||h==='#i-redo'||h==='#i-trash'){
+        TAP(tool,function(){
+          toastFn(h==='#i-trash'?'مسحت السبورة':'مفيش حاجة تترجع');
+        }); return;
+      }
+      TAP(tool,function(){
+        tools.forEach(function(t){ t.classList.remove('on'); }); tool.classList.add('on');
+        var nm={'#i-pen':'القلم','#i-eraser':'الممحاة','#i-line':'المسطرة','#i-mark':'التظليل','#i-shape':'الأشكال'}[h]||'أداة';
+        toastFn(nm);
+      });
+    });
+    all('.acts .act',scr).forEach(function(act){
+      var u=act.querySelector('use'); var h=u?u.getAttribute('href'):'';
+      if(act.classList.contains('red')||h==='#i-close') TAP(act,function(){ toastFn('خرجت من الروم'); GO('s1'); });
+      else if(h==='#i-chat') TAP(act,function(){ GO('s15'); });
+      else if(h==='#i-share') TAP(act,function(){ toastFn('لينك الروم اتنسخ — ابعته لأي حد'); });
+      else if(h==='#i-mic') TAP(act,function(){
+        var muted=act.classList.toggle('muted');
+        act.style.background=muted?'#EF4A5A':'';
+        act.style.color=muted?'#fff':'';
+        toastFn(muted?'المايك مقفول':'المايك شغّال');
+      });
+    });
+  })();
+
+  /* ---- قارئ: أيقونة القلم ---- */
+  all('.scr').forEach(function(scr){
+    all('.icob',scr).forEach(function(el){
+      var u=el.querySelector('use'); var h=u&&u.getAttribute('href');
+      if(h!=='#i-pen') return;
+      if(scr.id==='s10'||scr.id==='s14') TAP(el,function(){ GO('s6'); });
+      else TAP(el,function(){ GO('s10'); });
+    });
+  });
+
+  /* ---- s12: شيت الانتقال السريع ---- */
+  (function(){
+    var scr=S('s12'); if(!scr) return;
+    var pin=scr.querySelector('.pinbox b');
+    var btn=null;
+    all('.btn',scr).forEach(function(b){ if(/انتقال/.test(b.textContent)) btn=b; });
+    TAP(btn,function(){
+      var n=pin?pin.textContent.trim():'١٢';
+      var cur=scr.querySelector('.pind .mono:not(.tot)'); if(cur) cur.textContent=n;
+      closeOv(scr);
+      toastFn('روحت لصفحة '+n);
+    });
+    var ind=scr.querySelector('.pind');
+    TAP(ind,function(){ openOv(scr); toastFn('انتقال سريع'); });
+    TAP(scr.querySelector('.pnhint'),function(){ openOv(scr); });
+  })();
+
+  /* ---- s15: لينك المصدر ---- */
+  (function(){
+    var scr=S('s15'); if(!scr) return;
+    all('a.srcbtn,a.att',scr).forEach(function(a){ TAP(a,function(){ GO('s6'); }); });
+  })();
+
+  /* ---- s18: مقترحات البحث ---- */
+  (function(){
+    var scr=S('s18'); if(!scr) return;
+    var q=S('libq');
+    all('.chips .chip',scr).forEach(function(ch){
+      TAP(ch,function(){
+        var k=ch.textContent.trim();
+        if(q) q.value=k;
+        all('.chips .chip',scr).forEach(function(x){ x.classList.remove('on'); }); ch.classList.add('on');
+        toastFn('بندوّر على: '+k);
+      });
+    });
+    all('.icob',scr).forEach(function(el){
+      var u=el.querySelector('use'); var h=u&&u.getAttribute('href');
+      if(h==='#i-grid') TAP(el,function(){ GO('s2'); });
+    });
+  })();
+
+  /* ---- s20: شيت الخروج ---- */
+  (function(){
+    var scr=S('s20'); if(!scr) return;
+    all('.card.item',scr).forEach(function(row){
+      TAP(row,function(){
+        var tx=row.textContent||'';
+        if(/المظهر/.test(tx)){
+          var on=!document.body.classList.contains('dark');
+          toggleDarkFn(on);
+          var l=row.querySelector('.lbl'); if(l) l.textContent=on?'داكن':'فاتح';
+          toastFn(on?'دارك':'فاتح');
+        } else if(/الإشعارات/.test(tx)){
+          var b=row.querySelector('.badge'); if(b){ var off=b.textContent.trim()==='مفتوحة'; b.textContent=off?'مقفولة':'مفتوحة'; b.classList.toggle('r',off); toastFn(off?'الإشعارات مقفولة':'الإشعارات مفتوحة'); }
+        }
+      });
+    });
+  })();
+
+  /* ---- s21: كيبورد ---- */
+  (function(){
+    var scr=S('s21'); if(!scr) return;
+    var q=S('kbq');
+    TAP(scr.querySelector('.csend'),function(){
+      var t=q&&q.value?q.value.trim():'';
+      if(!t){ toastFn('اكتب حاجة الأول'); return; }
+      var inp=S('golin'), sendB=S('gosend');
+      if(inp&&sendB){ GO('s15'); inp.value=t; sendB.click(); }
+      else { toastFn('اتبعت'); GO('s15'); }
+    });
+    TAP(scr.querySelector('.cbtn'),function(){ toastFn('الرفع مش مفعّل دلوقتي'); });
+  })();
+
+  /* ---- s24: متابعات ---- */
+  (function(){
+    var scr=S('s24'); if(!scr) return;
+    all('.card.item',scr).forEach(function(row){
+      TAP(row,function(){
+        var b=row.querySelector('.badge'); if(!b) return;
+        var off=b.textContent.trim()==='مفعّل';
+        b.textContent=off?'مقفول':'مفعّل';
+        b.classList.toggle('g',!off); b.classList.toggle('r',off);
+        toastFn(off?'التنبيه اتقفل':'التنبيه اتفعّل');
+      });
+    });
+  })();
+
+  /* ---- s23: تسجيل الدخول ---- */
+  function logged(){ try{ return localStorage.getItem('elgPrevSid')==='1'; }catch(e){ return false; } }
+  function lmsg(txt,ok){
+    var m=S('lgmsg'); if(!m) return;
+    m.textContent=txt||''; m.classList.toggle('on',!!txt); m.classList.toggle('ok',!!ok);
+  }
+  (function(){
+    var btn=S('loginbtn'), n=S('lgn'), p=S('lgp');
+    if(!btn) return;
+    btn.addEventListener('click',function(){
+      var nm=(n&&n.value||'').trim(), pw=(p&&p.value||'').trim();
+      if(!nm){ lmsg('اكتب البريد أو الموبايل الأول'); return; }
+      if(!pw){ lmsg('اكتب كلمة السر'); return; }
+      if(!/^[0-9]{6}$/.test(pw)){ lmsg('كلمة السر لازم ٦ أرقام'); return; }
+      if(pw==='000000'){ lmsg('كلمة السر غلط — فاضل محاولتين قبل القفل المؤقت'); return; }
+      lmsg('اتسجلت — بنفتح المنصة…',true);
+      try{ localStorage.setItem('elgPrevSid','1'); }catch(e){}
+      if(window.__pillSync) window.__pillSync();
+      setTimeout(function(){ lmsg(''); GO('s1'); },500);
+    });
+    [n,p].forEach(function(f){ if(!f) return; f.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } }); });
+  })();
+
+  /* ---- سطر الهيدر: سكيليتون + زرار دخول للمسجّل خروج ---- */
+  (function(){
+    var pill=document.querySelector('#s1 .namepill');
+    if(!pill) return;
+    function sync(){
+      pill.classList.remove('skel');
+      pill.textContent = logged() ? 'إسماعيل' : 'تسجيل الدخول';
+      pill.classList.add('clk');
+      if(!pill.dataset.pl) { pill.dataset.pl='1'; pill.addEventListener('click',function(){ if(!logged()) GO('s23'); }); }
+    }
+    window.__pillSync=sync;
+    pill.classList.add('skel');
+    setTimeout(sync,700);
+  })();
+
+
+  /* ---- أيقونات إضافية كانت ميتة ---- */
+  (function(){
+    all('.scr').forEach(function(scr){
+      all('.icob',scr).forEach(function(el){
+        var u=el.querySelector('use'); if(!u) return;
+        var h=u.getAttribute('href');
+        if(h==='#i-search') TAP(el,function(){ GO('s18'); });
+        if(h==='#i-mark2') TAP(el,function(){ el.classList.toggle('on'); el.style.color=el.classList.contains('on')?'var(--gold)':''; toastFn(el.classList.contains('on')?'اتضاف للمفضلة':'اتشال من المفضلة'); });
+        if(h==='#i-chat' && scr.id==='s15') TAP(el,function(){
+          var body=scr.querySelector('.chatbody'); if(!body) return;
+          all('.msg',body).forEach(function(m,i){ if(i>0) m.remove(); });
+          toastFn('محادثة جديدة');
+        });
+      });
+    });
+    var sc22=S('s22');
+    if(sc22) all('.icob',sc22).forEach(function(el){
+      var u=el.querySelector('use'); if(u&&u.getAttribute('href')==='#i-close') TAP(el,function(){ GO('s5'); });
+    });
+  })();
+
+  /* ---- s23: حساب جديد ---- */
+  (function(){
+    var scr=S('s23'); if(!scr) return;
+    all('span.lbl',scr).forEach(function(sp){
+      if(/حساب جديد/.test(sp.textContent)) TAP(sp,function(){ GO('s16'); });
+    });
+  })();
+
+  /* ---- s18: إنتر في البحث ---- */
+  (function(){
+    var q=S('libq'); if(!q) return;
+    q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); toastFn(q.value.trim()?'مفيش نتائج لـ '+q.value.trim():'اكتب كلمة الأول'); } });
+  })();
+
+  /* ---- الزينة مش أزرار: من غير مؤشر ولا ضغطة ---- */
+  all('.card,.pill,.badge,.bubble,.datechip,.dashed').forEach(function(el){
+    if(el.dataset.qa) return;
+    if(el.classList.contains('item')) return;
+    el.classList.add('static');
+  });
 })();
 </script>
 </body></html>
