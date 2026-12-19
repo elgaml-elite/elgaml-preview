@@ -1,0 +1,134 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المصفوفة — اتجاه ٣</title>
+<style>
+@font-face{font-family:Amiri;src:url('amiri400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url('amiri700.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#05090F;--ink:#E9FFF4;--mut:#6E8A86;--lime:#C6FF4A;--cy:#35F0D0;--ln:rgba(53,240,208,.16)}
+html,body{height:100%}
+body{font-family:Amiri,serif;background:#000;display:grid;place-items:center;color:var(--ink)}
+.phone{width:390px;height:844px;background:radial-gradient(70% 40% at 50% 0%,rgba(53,240,208,.12),transparent 60%),#05090F;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.phone:before{content:"";position:absolute;inset:auto 0 0 0;height:300px;background:
+ repeating-linear-gradient(90deg,rgba(53,240,208,.10) 0 1px,transparent 1px 34px),
+ repeating-linear-gradient(0deg,rgba(53,240,208,.10) 0 1px,transparent 1px 34px);
+ transform:perspective(300px) rotateX(62deg);transform-origin:bottom;pointer-events:none;opacity:.75}
+.top{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--ln);position:relative;z-index:2}
+.top .b{display:flex;align-items:center;gap:8px}
+.top .sq{width:22px;height:22px;background:var(--lime);clip-path:polygon(0 0,100% 0,100% 68%,68% 100%,0 100%)}
+.top b{font-size:12px;letter-spacing:2px}
+.top span{font-size:9.5px;color:var(--mut);letter-spacing:1px}
+.shell{flex:1;display:flex;position:relative;z-index:2;overflow:hidden}
+.rail{width:56px;border-left:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0}
+.rail div{width:38px;height:38px;display:grid;place-items:center;font-size:14px;color:var(--mut);cursor:pointer;clip-path:polygon(0 0,100% 0,100% 76%,76% 100%,0 100%)}
+.rail div.on{background:rgba(198,255,74,.12);color:var(--lime);box-shadow:inset 0 0 0 1px rgba(198,255,74,.35)}
+.main{flex:1;overflow:auto;padding:12px 14px 20px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{position:relative;padding:11px 12px;background:linear-gradient(150deg,rgba(53,240,208,.10),rgba(53,240,208,.02));border:1px solid var(--ln);clip-path:polygon(0 0,100% 0,100% 78%,88% 100%,0 100%)}
+.kpi b{display:block;font-size:26px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.kpi span{font-size:9.5px;letter-spacing:1.2px;color:var(--mut)}
+.kpi i{position:absolute;left:10px;bottom:9px;font-style:normal;font-size:9px;color:var(--lime)}
+.hdr{display:flex;justify-content:space-between;align-items:center;margin:14px 0 7px}
+.hdr b{font-size:12px;letter-spacing:1.6px;color:var(--cy)}
+.hdr span{font-size:9.5px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{position:relative;padding:11px;background:rgba(9,17,22,.9);border:1px solid var(--ln);clip-path:polygon(0 0,100% 0,100% 84%,90% 100%,0 100%);cursor:pointer}
+.tile:after{content:"";position:absolute;right:0;top:0;bottom:0;width:2px;background:var(--lime);opacity:.75}
+.tile b{display:block;font-size:14.5px;margin-bottom:3px}
+.tile span{font-size:10px;color:var(--mut)}
+.tile .mini{display:flex;gap:2px;align-items:flex-end;height:20px;margin-top:8px}
+.tile .mini i{display:block;width:5px;background:var(--cy);opacity:.75}
+.row{display:flex;align-items:center;gap:9px;padding:9px 10px;border-bottom:1px solid var(--ln);cursor:pointer}
+.row .id{font-size:9px;color:var(--lime);letter-spacing:1px;width:26px}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t span{font-size:10px;color:var(--mut)}
+.row .p{width:44px;height:3px;background:rgba(255,255,255,.1)}
+.row .p i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--lime))}
+.scr{display:none}.scr.on{display:block}
+.panel{border:1px solid var(--ln);background:rgba(9,17,22,.9);padding:12px;margin-top:10px;clip-path:polygon(0 0,100% 0,100% 92%,94% 100%,0 100%)}
+.panel h3{font-size:16px;margin-bottom:6px}
+.panel p{font-size:13.5px;line-height:1.9;color:#CFEDE3;margin-bottom:8px}
+.big{font-size:40px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.lbl{font-size:9.5px;letter-spacing:1.4px;color:var(--mut)}
+</style></head>
+<body><div class="phone">
+<div class="top">
+  <div class="b"><div class="sq"></div><div><b>ELGAML</b><div><span>MATRIX · v383</span></div></div></div>
+  <div style="text-align:left"><div style="font-size:11px">إسماعيل</div><div><span>١٠:٤٧ م</span></div></div>
+</div>
+<div class="shell">
+  <div class="rail">
+    <div class="on" data-s="home">◈</div>
+    <div data-s="doc">▤</div>
+    <div data-s="live">◉</div>
+    <div data-s="me">◍</div>
+  </div>
+  <div class="main">
+   <div class="scr on" id="home">
+    <div class="kpis">
+      <div class="kpi"><b>٦٨</b><span>محاضرة</span><i>+٣ هذا الأسبوع</i></div>
+      <div class="kpi"><b>١٢</b><span>كتاب</span><i>٩ مفتوحة</i></div>
+      <div class="kpi"><b>٥٢</b><span>ملف</span><i>٣٥٪ خلّصت</i></div>
+      <div class="kpi"><b>٧</b><span>لايف</span><i>الآن</i></div>
+    </div>
+    <div class="hdr"><b>SUBJECTS</b><span>٤ مواد</span></div>
+    <div class="grid">
+      <div class="tile" data-s="doc"><b>الاقتصاد</b><span>٩٨ ملف · امتحان بكرة</span><div class="mini"><i style="height:8px"></i><i style="height:14px"></i><i style="height:11px"></i><i style="height:18px"></i><i style="height:15px"></i></div></div>
+      <div class="tile" data-s="doc"><b>الإثبات</b><span>١٨٦ ملف · د. رضوى</span><div class="mini"><i style="height:12px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:13px"></i><i style="height:19px"></i></div></div>
+      <div class="tile" data-s="doc"><b>المدني</b><span>٢٤٠ ملف</span><div class="mini"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:12px"></i></div></div>
+      <div class="tile" data-s="doc"><b>الشريعة</b><span>٧٢ ملف</span><div class="mini"><i style="height:10px"></i><i style="height:7px"></i><i style="height:12px"></i><i style="height:15px"></i><i style="height:11px"></i></div></div>
+    </div>
+    <div class="hdr"><b>CONTINUE</b><span>آخر فتح</span></div>
+    <div class="row" data-s="doc"><div class="id">01</div><div class="t"><b>ملخص الإثبات — الإجرائي</b><span>ص ١٢ من ٣٤</span></div><div class="p"><i style="width:35%"></i></div></div>
+    <div class="row"><div class="id">02</div><div class="t"><b>اقتصاد — محاضرة ١٠</b><span>١٤ دقيقة</span></div><div class="p"><i style="width:60%"></i></div></div>
+    <div class="row"><div class="id">03</div><div class="t"><b>أهم أسئلة كوم والإثبات</b><span>٢٤ سؤال</span></div><div class="p"><i style="width:50%"></i></div></div>
+   </div>
+
+   <div class="scr" id="doc">
+    <div class="lbl">DOC · ٣٤ صفحة · د. رضوى</div>
+    <div class="panel">
+      <h3>ملخص قانون الإثبات — الإجرائي</h3>
+      <p>المعاينة هي انتقال الخصم أو من ينوب عنه إلى محل النزاع لملاحظته بنفسه، بغرض إثبات حالة الأشياء أو الأماكن المتنازع عليها.</p>
+      <p>ولا تصلح المعاينة لإثبات واقعة مادية إلا إذا كانت جائزة قانونًا، ويجب أن يثبت في المحضر ما تمّت ملاحظته.</p>
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut)"><span>ص ١٢ / ٣٤</span><span>محفوظ</span></div>
+    </div>
+    <div class="hdr"><b>TOOLS</b><span>قلم · هايلايت · ممحاة</span></div>
+    <div class="grid"><div class="tile"><b>قلم</b><span>رفيع</span></div><div class="tile"><b>هايلايت</b><span>أصفر</span></div><div class="tile"><b>ممحاة</b><span>بالخط</span></div><div class="tile"><b>بحث</b><span>في الملف</span></div></div>
+   </div>
+
+   <div class="scr" id="live">
+    <div class="lbl">ROOMS · ٧ لايف</div>
+    <div class="panel" style="padding:0">
+      <div class="row"><div class="id">L1</div><div class="t"><b>مراجعة الإثبات</b><span>١٢ طالب · د. رضوى</span></div><div class="p"><i style="width:80%"></i></div></div>
+      <div class="row"><div class="id">L2</div><div class="t"><b>ليلة المدني</b><span>٣ طلاب · سبورة</span></div><div class="p"><i style="width:30%"></i></div></div>
+      <div class="row"><div class="id">L3</div><div class="t"><b>اقتصاد — آخر مراجعة</b><span>٤ طلاب · مايك</span></div><div class="p"><i style="width:40%"></i></div></div>
+    </div>
+    <div class="panel" style="display:flex;gap:8px"><input placeholder="كود الروم" style="flex:1;background:rgba(53,240,208,.06);border:1px solid var(--ln);padding:9px;color:var(--ink);font-family:inherit;font-size:12.5px"><button style="font-family:inherit;background:var(--lime);border:0;color:#0A1206;padding:9px 14px;font-size:12.5px;font-weight:700">دخول</button></div>
+   </div>
+
+   <div class="scr" id="me">
+    <div class="lbl">PROFILE</div>
+    <div class="panel">
+      <div style="display:flex;align-items:center;gap:12px"><div style="width:46px;height:46px;background:var(--lime);clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)"></div><div><b style="font-size:16px">إسماعيل الجمل</b><div style="font-size:10.5px;color:var(--mut)">الفرقة التانية · حقوق القاهرة</div></div></div>
+      <div style="display:flex;gap:20px;margin-top:14px"><div><div class="big" style="font-size:26px">٣.٤٢</div><div class="lbl">GPA</div></div><div><div class="big" style="font-size:26px">٦٨</div><div class="lbl">محاضرة</div></div><div><div class="big" style="font-size:26px">٥٢</div><div class="lbl">ملف</div></div></div>
+    </div>
+    <div class="panel" style="padding:0">
+      <div class="row"><div class="id">01</div><div class="t"><b>حساب النتيجة</b><span>المعدل التراكمي</span></div><div class="p"><i style="width:85%"></i></div></div>
+      <div class="row"><div class="id">02</div><div class="t"><b>التقارير الأسبوعية</b><span>٥ مواد</span></div><div class="p"><i style="width:20%"></i></div></div>
+      <div class="row"><div class="id">03</div><div class="t"><b>المظهر</b><span>مصفوفة</span></div><div class="p"><i style="width:100%"></i></div></div>
+      <div class="row"><div class="id">04</div><div class="t"><b>تسجيل الخروج</b><span>الحساب</span></div><div class="p"><i style="width:0"></i></div></div>
+    </div>
+   </div>
+  </div>
+</div>
+</div>
+<script>
+function go(id){
+  [].slice.call(document.querySelectorAll('.scr')).forEach(function(s){s.classList.toggle('on',s.id===id)});
+  [].slice.call(document.querySelectorAll('.rail div')).forEach(function(t){t.classList.toggle('on',t.getAttribute('data-s')===id)});
+  var b=document.querySelector('.scr.on'); if(b){var sc=b.closest('.main'); if(sc) sc.scrollTop=0;}
+}
+[].slice.call(document.querySelectorAll('[data-s]')).forEach(function(t){t.addEventListener('click',function(){go(t.getAttribute('data-s'))})});
+</script>
+</body></html>

@@ -1,0 +1,136 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أورورا — اتجاه ٢</title>
+<style>
+@font-face{font-family:Amiri;src:url('amiri400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url('amiri700.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#F2F6FF;--mut:#A9B6D6;--glass:rgba(255,255,255,.09);--brd:rgba(255,255,255,.20)}
+html,body{height:100%}
+body{font-family:Amiri,serif;background:#0A0E1A;display:grid;place-items:center;color:var(--ink)}
+.phone{width:390px;height:844px;position:relative;overflow:hidden;display:flex;flex-direction:column;
+ background:
+ radial-gradient(60% 44% at 15% -6%,#5B2BFF 0%,transparent 62%),
+ radial-gradient(56% 40% at 92% 4%,#00D2FF 0%,transparent 60%),
+ radial-gradient(70% 46% at 50% 104%,#FF3DA0 0%,transparent 58%),
+ linear-gradient(180deg,#0B1020,#0A0E1A 55%,#0B0F1C)}
+.phone:before{content:"";position:absolute;inset:0;background:
+ radial-gradient(40% 24% at 78% 26%,rgba(0,210,255,.28),transparent 70%),
+ radial-gradient(34% 22% at 20% 42%,rgba(255,61,160,.22),transparent 70%);filter:blur(2px);pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 6px;position:relative;z-index:2}
+.top .l b{font-size:15px;letter-spacing:.6px}
+.top .l span{display:block;font-size:10.5px;color:var(--mut)}
+.avatar{width:38px;height:38px;border-radius:14px;background:linear-gradient(140deg,#00D2FF,#B45CFF);box-shadow:0 8px 24px rgba(0,210,255,.35);display:grid;place-items:center;font-size:12px;color:#06101F}
+.body{flex:1;overflow:auto;padding:8px 16px 108px;position:relative;z-index:2}
+.hero{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid var(--brd);border-radius:26px;padding:16px;backdrop-filter:blur(22px) saturate(140%);box-shadow:0 24px 60px rgba(4,8,20,.55),inset 0 1px 0 rgba(255,255,255,.28)}
+.hero .k{font-size:10.5px;letter-spacing:1.4px;color:#9FE9FF}
+.hero .big{display:flex;align-items:flex-end;gap:10px;margin-top:6px}
+.hero .big b{font-size:56px;line-height:.9;background:linear-gradient(160deg,#fff,#8FE7FF);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(0,210,255,.45))}
+.hero .big span{font-size:13px;color:#CFE7FF;padding-bottom:8px}
+.hero .sub{display:flex;gap:14px;margin-top:10px;font-size:11px;color:var(--mut)}
+.hero .sub b{display:block;font-size:14px;color:#fff}
+.cards{display:flex;gap:12px;margin-top:14px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.card{flex:0 0 62%;scroll-snap-align:start;background:var(--glass);border:1px solid var(--brd);border-radius:22px;padding:13px;backdrop-filter:blur(18px) saturate(140%);box-shadow:0 16px 40px rgba(4,8,20,.4),inset 0 1px 0 rgba(255,255,255,.2)}
+.card .n{font-size:11px;color:#9FE9FF;letter-spacing:1px}
+.card b{display:block;font-size:16px;margin:6px 0 3px}
+.card span{font-size:11px;color:var(--mut)}
+.card .ring{width:46px;height:46px;border-radius:50%;margin-top:10px;background:conic-gradient(#00D2FF var(--p,60%),rgba(255,255,255,.14) 0);display:grid;place-items:center;font-size:10px}
+.card .ring i{width:36px;height:36px;border-radius:50%;background:rgba(10,14,26,.85);display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px}
+.sec b{font-size:15px}
+.sec span{font-size:10.5px;color:var(--mut)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 13px;margin-bottom:9px;background:var(--glass);border:1px solid rgba(255,255,255,.16);border-radius:18px;backdrop-filter:blur(16px);cursor:pointer}
+.row .ic{width:36px;height:36px;border-radius:12px;background:linear-gradient(150deg,rgba(0,210,255,.35),rgba(180,92,255,.3));display:grid;place-items:center;font-size:14px}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t span{font-size:11px;color:var(--mut)}
+.row .v{font-size:11px;color:#9FE9FF}
+.dock{position:absolute;bottom:14px;right:16px;left:16px;height:66px;border-radius:24px;background:rgba(12,18,34,.62);border:1px solid var(--brd);backdrop-filter:blur(24px) saturate(150%);display:flex;align-items:center;justify-content:space-around;box-shadow:0 20px 44px rgba(4,8,20,.6),inset 0 1px 0 rgba(255,255,255,.25);z-index:3}
+.dock div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9.5px;color:var(--mut);cursor:pointer}
+.dock div .g{font-size:15px}
+.dock div.on{color:#fff}
+.dock div.on .g{color:#00D2FF;filter:drop-shadow(0 0 10px rgba(0,210,255,.9))}
+.scr{display:none}.scr.on{display:block}
+.glass{background:var(--glass);border:1px solid var(--brd);border-radius:22px;padding:15px;backdrop-filter:blur(18px)}
+.doc h3{font-size:18px;margin-bottom:7px}
+.doc p{font-size:14px;line-height:1.95;color:#E2ECFA;margin-bottom:9px}
+.meta{font-size:10.5px;color:var(--mut);letter-spacing:.6px;margin-bottom:10px}
+</style></head>
+<body><div class="phone">
+<div class="top"><div class="l"><b>ELGAML ELITE</b><span>إسماعيل · الفرقة التانية</span></div><div class="avatar">إ.ج</div></div>
+
+<div class="scr on" id="home">
+  <div class="body">
+    <div class="hero">
+      <div class="k">الامتحان القادم</div>
+      <div class="big"><b>١</b><span>يوم على الاقتصاد<br>الأحد ٢٠ ديسمبر · ٢:٣٠ م</span></div>
+      <div class="sub"><div><b>٦٨</b>محاضرة</div><div><b>١٢</b>كتاب</div><div><b>٥٢</b>ملف</div><div><b>٧</b>لايف</div></div>
+    </div>
+    <div class="sec"><b>موادك</b><span>اسحب</span></div>
+    <div class="cards">
+      <div class="card" style="--p:75%"><div class="n">ECON</div><b>الاقتصاد</b><span>٩٨ ملف · د. سامي</span><div class="ring"><i>٧٥٪</i></div></div>
+      <div class="card" style="--p:68%"><div class="n">EVID</div><b>قانون الإثبات</b><span>١٨٦ ملف · د. رضوى</span><div class="ring"><i>٦٨٪</i></div></div>
+      <div class="card" style="--p:41%"><div class="n">CIVIL</div><b>القانون المدني</b><span>٢٤٠ ملف</span><div class="ring"><i>٤١٪</i></div></div>
+    </div>
+    <div class="sec"><b>كمّل من آخر حاجة</b><span>آخر فتح</span></div>
+    <div class="row" data-s="doc"><div class="ic">▤</div><div class="t"><b>ملخص الإثبات — الإجرائي</b><span>د. رضوى · ص ١٢ من ٣٤</span></div><span class="v">٣٥٪</span></div>
+    <div class="row"><div class="ic">▷</div><div class="t"><b>اقتصاد — محاضرة ١٠</b><span>١٤ دقيقة</span></div><span class="v">فيديو</span></div>
+    <div class="row"><div class="ic">✓</div><div class="t"><b>أهم أسئلة كوم والإثبات</b><span>٢٤ سؤال · ١٢ خلصوها</span></div><span class="v">جديد</span></div>
+  </div>
+</div>
+
+<div class="scr" id="doc">
+  <div class="body">
+    <div class="meta">PDF · د. رضوى · ٣٤ صفحة</div>
+    <div class="glass doc">
+      <h3>ملخص قانون الإثبات — الإجرائي</h3>
+      <p>المعاينة هي انتقال الخصم أو من ينوب عنه إلى محل النزاع لملاحظته بنفسه، بغرض إثبات حالة الأشياء أو الأماكن المتنازع عليها.</p>
+      <p>ولا تصلح المعاينة لإثبات واقعة مادية إلا إذا كانت جائزة قانونًا، ويجب أن يثبت في المحضر ما تمّت ملاحظته.</p>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mut)"><span>ص ١٢ / ٣٤</span><span>محفوظ على جهازك</span></div>
+    </div>
+    <div class="sec"><b>أدوات</b><span>قلم · هايلايت · ممحاة</span></div>
+    <div style="display:flex;gap:9px"><div class="row" style="flex:1;justify-content:center;margin:0">قلم</div><div class="row" style="flex:1;justify-content:center;margin:0">هايلايت</div><div class="row" style="flex:1;justify-content:center;margin:0">ممحاة</div></div>
+  </div>
+</div>
+
+<div class="scr" id="live">
+  <div class="body">
+    <div class="meta">٧ رومات لايف دلوقتي</div>
+    <div class="row"><div class="ic">◉</div><div class="t"><b>مراجعة الإثبات</b><span>د. رضوى · ١٢ طالب</span></div><span class="v">لايف</span></div>
+    <div class="row"><div class="ic">◉</div><div class="t"><b>ليلة المدني</b><span>٣ طلاب · سبورة</span></div><span class="v">لايف</span></div>
+    <div class="row"><div class="ic">◉</div><div class="t"><b>اقتصاد — آخر مراجعة</b><span>٤ طلاب · مايك</span></div><span class="v">لايف</span></div>
+    <div class="glass" style="margin-top:12px;display:flex;gap:9px"><input placeholder="كود الروم" style="flex:1;background:rgba(255,255,255,.08);border:1px solid var(--brd);border-radius:14px;padding:11px;color:var(--ink);font-family:inherit;font-size:13px"><button style="font-family:inherit;background:linear-gradient(140deg,#00D2FF,#B45CFF);border:0;color:#06101F;border-radius:14px;padding:11px 16px;font-size:13px;font-weight:700">دخول</button></div>
+  </div>
+</div>
+
+<div class="scr" id="me">
+  <div class="body">
+    <div class="glass" style="text-align:center;padding:20px">
+      <div style="width:70px;height:70px;border-radius:24px;margin:0 auto 10px;background:linear-gradient(140deg,#00D2FF,#B45CFF);box-shadow:0 14px 34px rgba(0,210,255,.35)"></div>
+      <b style="font-size:18px">إسماعيل الجمل</b>
+      <div style="font-size:11px;color:var(--mut);margin-top:4px">الفرقة التانية · حقوق القاهرة</div>
+      <div style="display:flex;justify-content:space-around;margin-top:14px;font-size:11px;color:var(--mut)"><div><b style="display:block;font-size:16px;color:#fff">٣.٤٢</b>المعدل</div><div><b style="display:block;font-size:16px;color:#fff">٦٨</b>محاضرة</div><div><b style="display:block;font-size:16px;color:#fff">٥٢</b>ملف</div></div>
+    </div>
+    <div class="row" style="margin-top:12px"><div class="ic">▦</div><div class="t"><b>حساب النتيجة</b><span>المعدل التراكمي</span></div><span class="v">٣.٤٢</span></div>
+    <div class="row"><div class="ic">◷</div><div class="t"><b>التقارير الأسبوعية</b><span>الأسبوع الرابع</span></div><span class="v">٥ مواد</span></div>
+    <div class="row"><div class="ic">◐</div><div class="t"><b>المظهر</b><span>أورورا</span></div><span class="v">تبديل</span></div>
+    <div class="row"><div class="ic">↩</div><div class="t"><b>تسجيل الخروج</b><span>الحساب</span></div><span class="v">خروج</span></div>
+  </div>
+</div>
+
+<div class="dock">
+  <div class="on" data-s="home"><div class="g">◈</div>الرئيسية</div>
+  <div data-s="doc"><div class="g">▤</div>المكتبة</div>
+  <div data-s="live"><div class="g">◉</div>الرومات</div>
+  <div data-s="me"><div class="g">◍</div>الحساب</div>
+</div>
+</div>
+<script>
+function go(id){
+  [].slice.call(document.querySelectorAll('.scr')).forEach(function(s){s.classList.toggle('on',s.id===id)});
+  [].slice.call(document.querySelectorAll('.dock div')).forEach(function(t){t.classList.toggle('on',t.getAttribute('data-s')===id)});
+  var b=document.querySelector('.scr.on .body'); if(b) b.scrollTop=0;
+}
+[].slice.call(document.querySelectorAll('[data-s]')).forEach(function(t){t.addEventListener('click',function(){go(t.getAttribute('data-s'))})});
+</script>
+</body></html>
