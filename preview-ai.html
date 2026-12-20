@@ -76,36 +76,46 @@ inp.addEventListener('input',function(){
   if(!inp.value){ state.textContent='جاهز — اسأل عن أي مادة'; }
 });
 
-var ANSWERS=[
- 'المعاينة: المحكمة بتشوف المكان أو الشيء بنفسها، والخصم بيحضر وبيحرر محضر بالحالة.',
- 'الخبرة: المحكمة بتندب خبير فني يفحص ويرفع تقرير مسبب، مش بتشوف بنفسها.',
- 'الاتنين طرق إثبات، لكن المعاينة ملاحظة مباشرة والخبرة رأي فني بيخضع لتقدير القاضي.'
-];
+/* ===== موديل حقيقي: نفس endpoint منصة الجمل ===== */
+var AI_URL='https://script.google.com/macros/s/AKfycbyJMf6-G3JdF0zjInKTn7k_yWgV5vnXQkexWRjM7TuFBqTi0nZj2stkBn7p0ElBMsGe/exec';
+var AI_TOK='ie-ZcasoeWbXw328chUatqs73RrMu4dr';
+function sid_(){ var s=null; try{ s=localStorage.getItem('egSidPrev'); }catch(e){}
+  if(!s){ s='p'+Math.random().toString(36).slice(2,10); try{ localStorage.setItem('egSidPrev',s); }catch(e){} } return s; }
+function esc_(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 function ask(){
-  var q=inp.value.trim(); if(!q) return;
-  var me=document.createElement('div'); me.className='bubble me'; me.textContent=q; chat.appendChild(me);
-  inp.value=''; state.innerHTML='بيجهّز الإجابة…';
-  face.classList.add('think');
-  var b=document.createElement('div'); b.className='bubble ai';
-  var t=document.createElement('div'); t.className='typing'; t.innerHTML='<i></i><i></i><i></i>';
-  b.appendChild(t); chat.appendChild(b); chat.scrollTop=chat.scrollHeight;
+ var q=inp.value.trim(); if(!q) return;
+ var me=document.createElement('div'); me.className='bubble me'; me.textContent=q; chat.appendChild(me);
+ inp.value=''; state.innerHTML='بيجهّز الإجابة…';
+ face.classList.add('think');
+ var b=document.createElement('div'); b.className='bubble ai';
+ var t=document.createElement('div'); t.className='typing'; t.innerHTML=' ';
+ b.appendChild(t); chat.appendChild(b); chat.scrollTop=chat.scrollHeight;
 
-  setTimeout(function(){
-    face.classList.remove('think');
-    b.innerHTML='';
-    ANSWERS.forEach(function(txt,i){
-      setTimeout(function(){
-        var p=document.createElement('div'); p.className='line'; p.textContent=txt;
-        b.appendChild(p); chat.scrollTop=chat.scrollHeight;
-        if(i===ANSWERS.length-1){
-          var s=document.createElement('span'); s.className='src'; s.textContent='المصدر: ملخص الإثبات — ص ١٤';
-          b.appendChild(s); chat.scrollTop=chat.scrollHeight;
-          state.textContent='جاهز — اسأل عن أي مادة';
-        }
-      }, 420*i);
-    });
-  }, 1100);
+ function show(text, sources, cached){
+   face.classList.remove('think'); b.innerHTML='';
+   var p=document.createElement('div'); p.className='line';
+   p.innerHTML=esc_(text).replace(/\n/g,'<br>'); b.appendChild(p);
+   if(sources && sources.length){
+     var s=document.createElement('span'); s.className='src';
+     s.textContent='المصدر: '+sources.map(function(x){ return x.book+(x.page?(' — ص '+x.page):''); }).join(' | ');
+     b.appendChild(s);
+   } else if(cached){
+     var s2=document.createElement('span'); s2.className='src'; s2.textContent='إجابة محفوظة';
+     b.appendChild(s2);
+   }
+   chat.scrollTop=chat.scrollHeight; state.textContent='جاهز — اسأل عن أي مادة';
+ }
+
+ fetch(AI_URL,{ method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body: JSON.stringify({ token: AI_TOK, q: q, studentId: sid_() })
+ }).then(function(r){ return r.json(); }).then(function(d){
+   if(d && d.ok && d.answer){ show(d.answer, d.sources, d.cached); return; }
+   if(d && d.busy){ show('المنصة مشغولة شوية — جرّب تسأل تاني بعد دقيقة.', null, false); return; }
+   show('مش قادر أرد دلوقتي، جرّب تاني بعد شوية.', null, false);
+ }).catch(function(){
+   show('مش قادر أوصل للسيرفر — جرّب تاني بعد شوية.', null, false);
+ });
 }
 document.getElementById('sug').addEventListener('click',function(){
   inp.value=this.textContent.replace('اقتراح: ','');
