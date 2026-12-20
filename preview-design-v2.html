@@ -2584,7 +2584,7 @@ var ANSWERS=[
 ];
 
 var AI_URL='https://script.google.com/macros/s/AKfycbyJMf6-G3JdF0zjInKTN7k_yWgV5vnXQkexWRjM7TuFBqTi0nZj2stkBn7p0ElBMsGe/exec';
-var AI_TOKEN='ie-ZcasoeWbXw328chUatqs73RrMu4dr';
+var AI_KEY='pk_5rZhImlyl0KtiOGqwAgNaJpe1dlxI0MnjQoYIZju';
 var AI_WARM=false;
 function aiCall(payload,ms){
   var ctl=('AbortController' in window)?new AbortController():null;
@@ -2640,7 +2640,7 @@ function ask(){
   var b=document.createElement('div'); b.className='bubble ai'; b.style.animation='mpop .42s cubic-bezier(.16,1,.3,1) both';
   var t=document.createElement('div'); t.className='typing'; t.innerHTML='&lt;i>&lt;/i>&lt;i>&lt;/i>&lt;i>&lt;/i>';
   b.appendChild(t); chat.appendChild(b); chat.scrollTop=chat.scrollHeight;
-  var sent=function(){ return aiCall({q:q,token:AI_TOKEN,studentId:'preview-ai'},25000); };
+  var sent=function(){ return aiCall({q:q,pageKey:AI_KEY,studentId:'preview-ai'},25000); };
   aiWarm().then(sent).catch(function(){ return sent(); }).then(function(raw){
     face.classList.remove('think');
     b.innerHTML='';

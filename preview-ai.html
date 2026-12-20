@@ -166,6 +166,7 @@ function ask(){
     b.innerHTML='';
     var o=null; try{ o=JSON.parse(raw); }catch(e){}
     if(o && o.ok && o.answer){ renderAnswer(b,o); return; }
+    if(o && o.ok===false && o.error==='bad_token'){ b.textContent='الصفحة محتاجة تحديث — اعمل refresh وابعت تاني.'; state.textContent='جاهز — اسأل عن أي مادة'; return; }
     if(o && o.ok===false && o.error){ b.textContent='في ضغط على الخدمة دلوقتي، جرّب تاني بعد لحظة.'; }
     else { b.textContent='مش قادر أوصل للمساعد دلوقتي، جرّب تاني بعد لحظة.'; }
     state.textContent='جاهز — اسأل عن أي مادة';
