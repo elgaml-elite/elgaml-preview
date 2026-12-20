@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-SPqrixG1Z34WAWPxwcwIoqJX4tDOfthhaasCfJCuQB8=' 'sha256-62Bw0hynAGa+DqjDzQHkS2h9tqVQk80fbouNDYsk24o=' 'sha256-wg8XD+8SLp2zmM1UPc0sCnfbSQ8xkn8oLM46GAyrR3k=' 'sha256-WvLBLK7sgumbEv/HqBzcfRhtKHKE+mViaPVNszkJvdM=' 'sha256-v6Jby/CQl4wxquDi1NpGazqo+jzEBF067iBwQA0/Qws=' 'sha256-R/j7WHSNzRcT0PE9CqHIFBzVXRNCNskH3jwH5hoSDRQ=' 'sha256-TjKyRtOWZXebBBTO7AsXEGSE0TZ57MGu9Ln5fyF6dJk=' 'sha256-ZmhbJY9ss2gRDvoyNGN0cyxXRqi2rBIrejH6fXUaajs=' 'sha256-7LENuVlVraiu0ypmvRy72teseTplfq/X3AJxEWA+YuY=' 'sha256-NphUi6ESHkmGKJo1k4LHJF0YGobi92fg79IFMHCB/5Y=' 'sha256-W17ayNrrDJtj/nvreZb5XnM7K0l/O1rIkQazJ+XhxPc=' 'sha256-AzecuSupz+67xtQ4LxIN4MLe1ieIzB+T8Fqlw54Qolg=' 'sha256-hQ+aEbctJN7J6WEghCIbXRIQZ+bb1fpf0F3dItR1OCE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-SPqrixG1Z34WAWPxwcwIoqJX4tDOfthhaasCfJCuQB8=' 'sha256-62Bw0hynAGa+DqjDzQHkS2h9tqVQk80fbouNDYsk24o=' 'sha256-wg8XD+8SLp2zmM1UPc0sCnfbSQ8xkn8oLM46GAyrR3k=' 'sha256-WvLBLK7sgumbEv/HqBzcfRhtKHKE+mViaPVNszkJvdM=' 'sha256-v6Jby/CQl4wxquDi1NpGazqo+jzEBF067iBwQA0/Qws=' 'sha256-R/j7WHSNzRcT0PE9CqHIFBzVXRNCNskH3jwH5hoSDRQ=' 'sha256-TjKyRtOWZXebBBTO7AsXEGSE0TZ57MGu9Ln5fyF6dJk=' 'sha256-ZmhbJY9ss2gRDvoyNGN0cyxXRqi2rBIrejH6fXUaajs=' 'sha256-7LENuVlVraiu0ypmvRy72teseTplfq/X3AJxEWA+YuY=' 'sha256-NphUi6ESHkmGKJo1k4LHJF0YGobi92fg79IFMHCB/5Y=' 'sha256-W17ayNrrDJtj/nvreZb5XnM7K0l/O1rIkQazJ+XhxPc=' 'sha256-jbkhyF7NEQmuACzAWt61CaPDmanNDE9VMGotyS0mmNM=' 'sha256-hQ+aEbctJN7J6WEghCIbXRIQZ+bb1fpf0F3dItR1OCE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ELGAML ELITE — معاينة التصميم الجديد</title>
 <style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('amiri400.woff2') format('woff2')}
@@ -2583,6 +2583,55 @@ var ANSWERS=[
  'الاتنين طرق إثبات، لكن المعاينة ملاحظة مباشرة والخبرة رأي فني بيخضع لتقدير القاضي.'
 ];
 
+var AI_URL='https://script.google.com/macros/s/AKfycbyJMf6-G3JdF0zjInKTN7k_yWgV5vnXQkexWRjM7TuFBqTi0nZj2stkBn7p0ElBMsGe/exec';
+var AI_TOKEN='ie-ZcasoeWbXw328chUatqs73RrMu4dr';
+var AI_WARM=false;
+function aiCall(payload,ms){
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var tm=setTimeout(function(){ if(ctl) ctl.abort(); }, ms||25000);
+  return fetch(AI_URL+'?t='+Date.now(),{method:'POST',cache:'no-store',redirect:'follow',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(payload), signal: ctl?ctl.signal:undefined})
+    .then(function(r){ return r.text(); })
+    .then(function(t){ clearTimeout(tm); return t; })
+    .catch(function(e){ clearTimeout(tm); throw e; });
+}
+function aiWarm(){
+  if(AI_WARM) return Promise.resolve();
+  AI_WARM=true;
+  var tries=0;
+  function go(){
+    tries++;
+    return aiCall({action:'ping'},2500).then(function(t){ try{ if(JSON.parse(t).pong) return; }catch(e){} if(tries&lt;2) return go(); }).catch(function(){ if(tries&lt;2) return go(); });
+  }
+  return go();
+}
+function clean(t){
+  return String(t||'').replace(/\*\*/g,'').replace(/^#+\s*/gm,'').replace(/^\s*[-*]\s+/gm,'• ').replace(/\r/g,'').trim();
+}
+function renderAnswer(b,o){
+  var txt=clean(o.answer||'');
+  var lines=txt.split('\n').filter(function(x){ return x.trim(); });
+  var src='';
+  var m=txt.match(/المصدر\s*:\s*([^\n]+)/);
+  if(m){ src='المصدر: '+m[1].trim(); }
+  else if(o.sources &amp;&amp; o.sources.length){
+    src='المصدر: '+o.sources.slice(0,3).map(function(s){
+      var t=s.title||s.book||''; var pg=(s.page||s.p||''); return t+(pg?' — ص '+pg:'');
+    }).filter(Boolean).join(' · ');
+  }
+  lines.forEach(function(line,i){
+    setTimeout(function(){
+      var d=document.createElement('div'); d.className='line'; d.style.animation='mpop .38s cubic-bezier(.16,1,.3,1) both';
+      d.textContent=line; b.appendChild(d); chat.scrollTop=chat.scrollHeight;
+      if(i===lines.length-1){
+        if(src){ var sp=document.createElement('span'); sp.className='src'; sp.textContent=src; b.appendChild(sp); }
+        state.textContent='جاهز — اسأل عن أي مادة';
+      }
+    }, 140*i);
+  });
+  if(!lines.length){ b.textContent='مفيش إجابة واضحة، جرّب تصيغ السؤال تاني.'; state.textContent='جاهز — اسأل عن أي مادة'; }
+}
 function ask(){
   var q=inp.value.trim(); if(!q) return;
   var me=document.createElement('div'); me.className='bubble me'; me.style.animation='mpop .42s cubic-bezier(.16,1,.3,1) both'; me.textContent=q; chat.appendChild(me);
@@ -2591,22 +2640,20 @@ function ask(){
   var b=document.createElement('div'); b.className='bubble ai'; b.style.animation='mpop .42s cubic-bezier(.16,1,.3,1) both';
   var t=document.createElement('div'); t.className='typing'; t.innerHTML='&lt;i>&lt;/i>&lt;i>&lt;/i>&lt;i>&lt;/i>';
   b.appendChild(t); chat.appendChild(b); chat.scrollTop=chat.scrollHeight;
-
-  setTimeout(function(){
+  var sent=function(){ return aiCall({q:q,token:AI_TOKEN,studentId:'preview-ai'},25000); };
+  aiWarm().then(sent).catch(function(){ return sent(); }).then(function(raw){
     face.classList.remove('think');
     b.innerHTML='';
-    ANSWERS.forEach(function(txt,i){
-      setTimeout(function(){
-        var p=document.createElement('div'); p.className='line'; p.style.animation='mpop .38s cubic-bezier(.16,1,.3,1) both'; p.textContent=txt;
-        b.appendChild(p); chat.scrollTop=chat.scrollHeight;
-        if(i===ANSWERS.length-1){
-          var s=document.createElement('span'); s.className='src'; s.textContent='المصدر: ملخص الإثبات — ص ١٤';
-          b.appendChild(s); chat.scrollTop=chat.scrollHeight;
-          state.textContent='جاهز — اسأل عن أي مادة';
-        }
-      }, 420*i);
-    });
-  }, 1100);
+    var o=null; try{ o=JSON.parse(raw); }catch(e){}
+    if(o &amp;&amp; o.ok &amp;&amp; o.answer){ renderAnswer(b,o); return; }
+    if(o &amp;&amp; o.ok===false &amp;&amp; o.error){ b.textContent='في ضغط على الخدمة دلوقتي، جرّب تاني بعد لحظة.'; }
+    else { b.textContent='مش قادر أوصل للمساعد دلوقتي، جرّب تاني بعد لحظة.'; }
+    state.textContent='جاهز — اسأل عن أي مادة';
+  }).catch(function(){
+    face.classList.remove('think'); b.innerHTML='';
+    b.textContent='النت بطيء شوية — جرّب تبعت السؤال تاني.';
+    state.textContent='جاهز — اسأل عن أي مادة';
+  });
 }
 document.getElementById('sug').addEventListener('click',function(){
   inp.value=this.textContent.replace('اقتراح: ','');
