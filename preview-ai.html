@@ -82,11 +82,19 @@ inp.addEventListener('input',function(){
   if(!inp.value){ state.textContent='جاهز — اسأل عن أي مادة'; }
 });
 
-var ANSWERS=[
- 'المعاينة: المحكمة بتشوف المكان أو الشيء بنفسها، والخصم بيحضر وبيحرر محضر بالحالة.',
- 'الخبرة: المحكمة بتندب خبير فني يفحص ويرفع تقرير مسبب، مش بتشوف بنفسها.',
- 'الاتنين طرق إثبات، لكن المعاينة ملاحظة مباشرة والخبرة رأي فني بيخضع لتقدير القاضي.'
-];
+var AI_URL='https://script.google.com/macros/s/AKfycbyJMf6-G3JdF0zjInKTN7k_yWgV5vnXQkexWRjM7TuFBqTi0nZj2stkBn7p0ElBMsGe/exec';
+var AI_TOK='ie-ZcasoeWbXw328chUatqs73RrMu4dr';
+function sid_(){ var s=null; try{ s=localStorage.getItem('egSidPrev'); }catch(e){}
+  if(!s){ s='p'+Math.random().toString(36).slice(2,10); try{ localStorage.setItem('egSidPrev',s); }catch(e){} } return s; }
+function esc_(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function bust(u){ return u + (u.indexOf('?')>-1?'&':'?') + 't=' + Date.now(); }
+function ping(n){
+  return fetch(bust(AI_URL),{ method:'POST', cache:'no-store', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify({ action:'ping' })
+  }).then(function(r){ return r.json(); }).catch(function(){
+    if(n < 2) return new Promise(function(res){ setTimeout(res, 2000); }).then(function(){ return ping(n+1); });
+  });
+}
 
 function ask(){
   var q=inp.value.trim(); if(!q) return;
@@ -97,21 +105,35 @@ function ask(){
   var t=document.createElement('div'); t.className='typing'; t.innerHTML='<i></i><i></i><i></i>';
   b.appendChild(t); chat.appendChild(b); chat.scrollTop=chat.scrollHeight;
 
-  setTimeout(function(){
-    face.classList.remove('think');
-    b.innerHTML='';
-    ANSWERS.forEach(function(txt,i){
-      setTimeout(function(){
-        var p=document.createElement('div'); p.className='line'; p.textContent=txt;
-        b.appendChild(p); chat.scrollTop=chat.scrollHeight;
-        if(i===ANSWERS.length-1){
-          var s=document.createElement('span'); s.className='src'; s.textContent='المصدر: ملخص الإثبات — ص ١٤';
-          b.appendChild(s); chat.scrollTop=chat.scrollHeight;
-          state.textContent='جاهز — اسأل عن أي مادة';
-        }
-      }, 420*i);
+  function show(text, sources, cached){
+    face.classList.remove('think'); b.innerHTML='';
+    var clean=String(text).replace(/\*\*/g,'').replace(/^#+\s*/gm,'').replace(/\*/g,'');
+    var p=document.createElement('div'); p.className='line';
+    p.innerHTML=esc_(clean).replace(/\n/g,'<br>'); b.appendChild(p);
+    var bsrc=(sources||[]).filter(function(x){ return x && x.page; });
+    if(bsrc.length){
+      var s=document.createElement('span'); s.className='src';
+      s.textContent='المصدر: '+bsrc.slice(0,4).map(function(x){ return x.book+' — ص '+x.page; }).join(' | ');
+      b.appendChild(s);
+    }
+    chat.scrollTop=chat.scrollHeight; state.textContent='جاهز — اسأل عن أي مادة';
+  }
+
+  var tries=0;
+  function send(){
+    tries++;
+    fetch(bust(AI_URL),{ method:'POST', cache:'no-store', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({ token: AI_TOK, q: q, studentId: sid_() })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if(d && d.ok && d.answer){ show(d.answer, d.sources, d.cached); return; }
+      if(d && d.busy){ show('المنصة مشغولة شوية — جرّب تسأل تاني بعد دقيقة.', null, false); return; }
+      show('مش قادر أرد دلوقتي، جرّب تاني بعد شوية.', null, false);
+    }).catch(function(){
+      if(tries < 3){ state.innerHTML='بعيد المحاولة…'; setTimeout(send, 900); return; }
+      show('مش قادر أوصل للسيرفر — جرّب تاني بعد شوية.', null, false);
     });
-  }, 1100);
+  }
+  ping(0).then(send);
 }
 document.getElementById('sug').addEventListener('click',function(){
   inp.value=this.textContent.replace('اقتراح: ','');
