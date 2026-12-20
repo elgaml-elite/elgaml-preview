@@ -1,0 +1,167 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خط التقدّم — معاينة</title>
+<style>
+@font-face{font-family:Amiri;src:url('amiri400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url('amiri700.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--green:#0F4A44;--teal:#14E0D0;--gold:#C99A2E;--gold2:#E8C87A;--cream:#F7F5EE;--ink:#10201D;--mut:#6E7F7A;--dim:#C9CFC9}
+html,body{height:100%}
+body{font-family:Amiri,serif;background:#0B3733;display:grid;place-items:center;color:var(--ink)}
+.phone{width:390px;height:844px;background:var(--cream);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.top{position:absolute;top:0;right:0;left:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#0F4A44;box-shadow:0 6px 14px rgba(9,46,43,.28);color:#EAF3EE}
+.top .b{font-size:15.5px;font-weight:700}
+.top .lbl{font-size:11px;color:#8FB3AA}
+.ico{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(201,154,46,.4);display:grid;place-items:center;color:var(--gold2);font-size:14px}
+.scroll{flex:1;overflow:auto;padding:76px 0 84px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.sticky{position:sticky;top:0;z-index:4;padding:8px 16px 12px;background:linear-gradient(180deg,#F7F5EE 86%,rgba(247,245,238,0))}
+.resume{background:#fff;border:1px solid rgba(201,154,46,.35);border-radius:16px;padding:13px;box-shadow:0 10px 22px rgba(16,32,29,.10)}
+.resume .r1{display:flex;align-items:center;gap:10px}
+.resume .ic{width:38px;height:38px;border-radius:12px;background:#FBF3DF;color:#8A6D12;display:grid;place-items:center;font-size:15px}
+.resume .t{flex:1;min-width:0}
+.resume .t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume .t span{font-size:11px;color:var(--mut)}
+.resume .go{background:var(--green);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:700}
+.bar{height:5px;border-radius:99px;background:#EFE9DA;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+h1{font-size:26px;line-height:1.25;margin:14px 18px 4px}
+.meta{font-size:12px;color:var(--mut);margin:0 18px 14px}
+.legend{display:flex;gap:14px;margin:9px 2px 0;font-size:11px;color:var(--mut)}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-left:5px}
+p.txt{font-size:16px;line-height:2.1;margin:0 18px 18px;color:var(--dim);transition:color .3s ease}
+.w{display:inline;color:var(--dim);transition:color .45s ease}
+.w.on.done{color:var(--green)}
+.w.on.cancel{color:#B4482F}
+.w.on.left{color:#8A6D12}
+.sect{display:flex;align-items:center;gap:8px;margin:6px 18px 6px;font-size:12.5px;font-weight:700;color:var(--green)}
+.sect i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.foot{position:absolute;bottom:0;right:0;left:0;height:64px;background:#F7F5EE;border-top:1px solid rgba(16,32,29,.08);display:flex;align-items:center;justify-content:space-around;z-index:5}
+.foot div{font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}
+.foot div.on{color:var(--green);font-weight:700}
+.pct{position:absolute;left:18px;top:78px;font-size:11px;color:var(--mut);z-index:4}
+
+/* Interactive Hover Button (MagicUI-style) — يعمل باللمس */
+.xbtn{position:relative;overflow:hidden;isolation:isolate;cursor:pointer;padding-left:28px}
+.xbtn .xdot{position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--gold,#C99A2E);opacity:.30;transform:scale(1);transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .38s;z-index:0;pointer-events:none}
+.xbtn .xarw{position:absolute;left:10px;top:50%;transform:translate(-9px,-50%);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s;z-index:2;pointer-events:none;font-size:14px;line-height:1}
+.xbtn .xtx{position:relative;z-index:1;display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.xbtn.pulse .xdot{transform:scale(30);opacity:.16}
+.xbtn.pulse .xtx{transform:translateX(9px)}
+.xbtn.pulse .xarw{opacity:1;transform:translate(0,-50%)}
+
+/* ==== fluid phone: no horizontal overflow on real phones ==== */
+html,body{max-width:100%;overflow-x:hidden}
+body{min-height:100dvh}
+.phone{width:100%!important;max-width:390px!important;height:100dvh!important;max-height:844px!important;margin:0 auto}
+img,svg{max-width:100%}
+</style></head>
+<body><div class="phone">
+<div class="top"><div><div class="b">قانون الإثبات</div><div class="lbl">د. رضوى · ١٨٦ ملف</div></div><div class="ico">‹</div></div>
+
+<div class="scroll" id="sc">
+  <div class="sticky">
+    <div class="resume">
+      <div class="r1">
+        <div class="ic">▤</div>
+        <div class="t"><b>ملخص الإثبات — الإجرائي</b><span>وقفت عند ص ١٢ من ٣٤ · ٣٥٪</span></div>
+        <button class="go">كمّل</button>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <div class="legend"><span><i style="background:#0F4A44"></i>خلّصته</span><span><i style="background:#B4482F"></i>ملغي</span><span><i style="background:#C99A2E"></i>باقي</span></div>
+  </div>
+
+  <h1>خط التقدّم</h1>
+  <div class="meta">اللي خلصته، اللي اتلغي، واللي فاضل — بيتلوّن مع النزول</div>
+
+  <div class="sect"><i></i>اللي خلصته</div>
+  <p class="txt" data-k="done">خلّصت محاضرات واحد واتنين وتلاتة وأربعة وخمسة وستة، ومعاهم الملخص الإجرائي كامل، وراجعت أسئلة ٢٠٢٤ كلها على باب المعاينة والخبرة، وحلّيت عشرين سؤال من بنك الأسئلة.</p>
+
+  <div class="sect"><i></i>الملغي</div>
+  <p class="txt" data-k="cancel">الصفحات من ٤٥ لـ ٥٢ في الملخص ملغية ومش داخلة الامتحان، وكذلك فصل التحكيم في آخر الكتاب، والدكتور قال إنهم مش هيجوا في الورقة.</p>
+
+  <div class="sect"><i></i>الباقي</div>
+  <p class="txt" data-k="left">فاضل محاضرة سبعة وتمانين وتسعة وعشرة، وباب اليمين الحاسمة، ومراجعة سريعة على شهادة الشهود قبل يوم ٢٣ ديسمبر، وامتحانين سابقين لسه محلّتهمش.</p>
+
+  <div class="sect"><i></i>اللي فاضل من المحاضرات</div>
+  <p class="txt" data-k="left">محاضرة سبعة عن عبء الإثبات وثمانية عن القرائن وتسعة عن الشهادة، كل واحدة ساعة وعشر دقايق تقريبًا، وفاضل كمان باب اليمين الحاسمة اللي الدكتور قال إنه بييجي سؤال منه كل سنة، ومراجعة سريعة على شهادة الشهود قبل يوم ٢٣ ديسمبر.</p>
+
+  <div class="sect"><i></i>خطة الأسبوع</div>
+  <p class="txt" data-k="done">خلصت التلات محاضرات الأولى وراجعت أسئلة ٢٠٢٤ على باب المعاينة، وحلّيت عشرين سؤال من بنك الأسئلة، وذاكرت فصل التحكيم اللي الدكتور شاله من الامتحان.</p>
+  <p class="txt" data-k="cancel">الصفحات من ٤٥ لـ ٥٢ ملغية ومش هتذاكرها، وكذلك فصل التحكيم في آخر الكتاب، وأي حاجة الدكتور قال عليها «مش داخلة» سايبتها على جنب.</p>
+  <p class="txt" data-k="left">فاضل مراجعة الامتحانين السابقين، وقراءة ملخص المعاينة والخبرة كامل مرة تانية، وحلّ امتحان تجريبي قبل يوم ٢٣ ديسمبر.</p>
+
+  <div class="sect"><i></i>ملاحظات الدكتور</div>
+  <p class="txt" data-k="left">الدكتور رضوى قالت إن سؤال المعاينة والخبرة بييجي في كل ورقة، وإن الفرق بينهم لازم يكون محفوظ بالتعريف، وإن الطالب اللي بيكتب مثال من الواقع بياخد درجة زيادة، فمحتاج أحفظ مثالين على الأقل.</p>
+
+  <div class="sect"><i></i>ملاحظة</div>
+  <p class="txt" data-k="done">كل ما تنزل، الكلام اللي بيعدّي قدامك بيتلوّن بلون حالته — أخضر للي خلصته، أحمر للملغي، ذهبي للي فاضل.</p>
+</div>
+
+
+<div class="foot"><div class="on">المادة</div><div>الملفات</div><div>الاختبارات</div><div>الجمل</div></div>
+</div>
+<script>
+/* كل كلمة في span، والمراقب بيلوّنها لما تدخل الشاشة */
+[].slice.call(document.querySelectorAll('p.txt')).forEach(function(p){
+  var kind=p.getAttribute('data-k');
+  var words=p.textContent.split(/\s+/).filter(Boolean);
+  p.innerHTML=words.map(function(w){ return '<span class="w '+kind+'">'+w+'</span>'; }).join(' ');
+});
+var spans=[].slice.call(document.querySelectorAll('.w'));
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('on'); }
+  });
+},{root:document.getElementById('sc'),rootMargin:'0px 0px -12% 0px',threshold:0.9});
+spans.forEach(function(s){ io.observe(s); });
+
+/* عدّاد النسبة + شريط «كمّل» بيتحركوا مع السكرول */
+var sc=document.getElementById('sc'), bar=document.getElementById('bar');
+sc.addEventListener('scroll',function(){
+  var max=sc.scrollHeight-sc.clientHeight;
+  var p=max>0?Math.min(1,sc.scrollTop/max):0;
+  var n=Math.round(35+p*40);
+  bar.style.width=n+'%';
+},{passive:true});
+</script>
+
+<script>
+(function(){
+  var SEL='button,.btn,.chip,.tab,.go,.xact';
+  function decorate(el){
+    if(el.dataset.xb) return; el.dataset.xb='1';
+    el.classList.add('xbtn');
+    var txt=el.textContent.trim();
+    el.textContent='';
+    var d=document.createElement('span'); d.className='xdot';
+    var a=document.createElement('span'); a.className='xarw'; a.textContent='←';
+    var t=document.createElement('span'); t.className='xtx'; t.textContent=txt;
+    el.appendChild(d); el.appendChild(t); el.appendChild(a);
+  }
+  function pulse(el){
+    el.classList.add('pulse');
+    clearTimeout(el.__xt);
+    el.__xt=setTimeout(function(){ el.classList.remove('pulse'); },280);
+  }
+  document.addEventListener('pointerdown',function(e){
+    var el=e.target.closest && e.target.closest(SEL); if(!el) return;
+    decorate(el); pulse(el);
+  },{passive:true});
+  document.addEventListener('pointerup',function(e){
+    var el=e.target.closest && e.target.closest(SEL); if(!el) return;
+    setTimeout(function(){ el.classList.remove('pulse'); },260);
+  },{passive:true});
+  // للأزرار اللي بتتنقر من الكود: نبض سريع برضه
+  document.addEventListener('click',function(e){
+    var el=e.target.closest && e.target.closest(SEL); if(!el) return;
+    decorate(el); pulse(el);
+  },true);
+  // تزيين مبدئي عشان الشكل يبان من غير ما تلمس
+  window.addEventListener('load',function(){
+    [].slice.call(document.querySelectorAll(SEL)).forEach(decorate);
+  });
+})();
+</script>
+</body></html>
