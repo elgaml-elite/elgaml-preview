@@ -1,0 +1,175 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رف المكتبة — معاينة</title>
+<style>
+@font-face{font-family:Amiri;src:url('amiri400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url('amiri700.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--green:#0F4A44;--teal:#14E0D0;--gold:#C99A2E;--gold2:#E8C87A;--cream:#F7F5EE;--ink:#10201D;--mut:#8FB3AA}
+html,body{height:100%}
+body{font-family:Amiri,serif;background:#0B3733;display:grid;place-items:center;color:#EAF3EE}
+.phone{width:390px;height:844px;background:linear-gradient(180deg,#0F4A44,#0B3733 55%,#092E2B);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px}
+.top .b{font-size:19px;font-weight:700}
+.top .lbl{font-size:11.5px;color:var(--mut)}
+.ico{width:38px;height:38px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(201,154,46,.35);display:grid;place-items:center;color:var(--gold2);font-size:15px}
+.chips{display:flex;flex:none;gap:7px;padding:6px 18px 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;white-space:nowrap;font-size:11.5px;color:#B7CCC5;border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:5px 11px;cursor:pointer}
+.chip.on{background:var(--gold);color:#2A1F04;border-color:var(--gold);font-weight:700}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 18px 14px}
+/* الغلاف بيتفتح لفوق ويزق الرف */
+.cover{height:0;opacity:0;overflow:hidden;transition:height .5s cubic-bezier(.2,.85,.2,1),opacity .35s ease,margin .5s;perspective:900px}
+.cover.on{height:296px;opacity:1;margin-bottom:12px}
+.cv{height:296px;border-radius:16px;padding:18px;color:#0C2A26;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 22px 44px rgba(0,0,0,.45);transform-origin:right center}
+.cover .cv{transform:rotateY(64deg);transition:transform .55s cubic-bezier(.2,.85,.2,1)}
+.cover.on .cv{transform:rotateY(0deg)}
+.cv:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 2px,transparent 2px 10px);opacity:.55;pointer-events:none}
+.cv .k{font-size:10.5px;letter-spacing:1.4px;opacity:.75;position:relative}
+.cv h2{font-size:25px;line-height:1.25;margin:8px 0 5px;position:relative}
+.cv .m{font-size:12px;opacity:.82;position:relative}
+.cv .spacer{flex:1}
+.cv .acts{display:flex;gap:8px;position:relative}
+.cv .acts button{flex:1;border:0;border-radius:11px;padding:12px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.cv .acts .open{background:#0C2A26;color:#F2F7F4}
+.cv .acts .dl{background:rgba(12,42,38,.22);color:#0C2A26}
+.cv .close{position:absolute;top:12px;left:12px;width:30px;height:30px;border-radius:50%;background:rgba(12,42,38,.18);display:grid;place-items:center;font-size:14px;cursor:pointer;z-index:3}
+.libhead{padding:0 0 16px}
+.lh1 b{font-size:22px;font-weight:700;color:#EAF3EE;display:block}
+.lh1 span{font-size:11.5px;color:var(--mut)}
+.lh2{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:11px;color:var(--mut)}
+.lh3{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.lh3 i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+/* الرف */
+.shelfwrap{position:relative}
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:236px;padding:0 2px;perspective:900px}
+.book{position:relative;width:44px;height:200px;border-radius:5px 3px 3px 5px;cursor:pointer;
+ transform-style:preserve-3d;transform:rotateY(-13deg);
+ transition:transform .5s cubic-bezier(.2,.85,.2,1),opacity .35s,box-shadow .4s;box-shadow:0 14px 24px rgba(0,0,0,.45)}
+.book:nth-child(2n){height:214px}
+.book:nth-child(3n){height:188px}
+.book:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(255,255,255,.2),transparent 28%,transparent 72%,rgba(0,0,0,.25));pointer-events:none}
+.book .sp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg);white-space:nowrap;font-size:11.5px;font-weight:700;color:#0C2A26;letter-spacing:.2px}
+.book.dim{opacity:.55;transform:rotateY(-13deg) translateY(8px) scale(.97)}
+.book.sel{transform:rotateY(-13deg) translateY(-16px);box-shadow:0 20px 34px rgba(0,0,0,.55)}
+.shelfbase{height:12px;border-radius:3px;background:linear-gradient(180deg,#1B5C53,#0A322E);box-shadow:0 10px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16)}
+.hint{color:var(--mut);font-size:11.5px;text-align:center;padding:10px 0 0}
+
+/* Interactive Hover Button (MagicUI-style) — يعمل باللمس */
+.xbtn{position:relative;overflow:hidden;isolation:isolate;cursor:pointer;padding-left:28px}
+.xbtn .xdot{position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--gold,#C99A2E);opacity:.30;transform:scale(1);transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .38s;z-index:0;pointer-events:none}
+.xbtn .xarw{position:absolute;left:10px;top:50%;transform:translate(-9px,-50%);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s;z-index:2;pointer-events:none;font-size:14px;line-height:1}
+.xbtn .xtx{position:relative;z-index:1;display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.xbtn.pulse .xdot{transform:scale(30);opacity:.16}
+.xbtn.pulse .xtx{transform:translateX(9px)}
+.xbtn.pulse .xarw{opacity:1;transform:translate(0,-50%)}
+</style></head>
+<body><div class="phone">
+<div class="top"><div><div class="b">رف المكتبة</div><div class="lbl">دوس على أي كتاب يلف ويبان غلافه</div></div><div class="ico">⌕</div></div>
+<div class="chips">
+ <div class="chip on">الإثبات</div><div class="chip">المدني</div><div class="chip">الاقتصاد</div><div class="chip">الشريعة</div><div class="chip">الدولي</div>
+</div>
+
+<div class="stage">
+<div class="libhead">
+ <div class="lh1"><b>الإثبات</b><span>١٨٦ ملف · ١١ محاضرة · ٦ امتحانات</span></div>
+ <div class="lh2"><span>خلّصت ٦٨٪</span><div class="lh3"><i style="width:68%"></i></div></div>
+</div>
+ <div class="cover" id="cover">
+  <div class="cv" id="cv">
+   <div class="close" id="close">✕</div>
+   <div class="k" id="cvk">ملخص</div>
+   <h2 id="cvt">ملخص الإثبات — الإجرائي</h2>
+   <div class="m" id="cvm">د. رضوى · ٣٤ صفحة · PDF</div>
+   <div class="spacer"></div>
+   <div class="acts"><button class="open">فتح الملف</button><button class="dl">تحميل</button></div>
+  </div>
+ </div>
+
+ <div class="shelfwrap">
+  <div class="shelf" id="shelf">
+   <div class="book" style="background:linear-gradient(180deg,#D9B45E,#B98F2C)" data-t="ملخص الإثبات — الإجرائي" data-m="د. رضوى · ٣٤ صفحة · PDF" data-k="ملخص" data-c1="#EBCF8C" data-c2="#B98F2C"><div class="sp">ملخص الإثبات</div></div>
+   <div class="book" style="background:linear-gradient(180deg,#8FD8C3,#3E9C84)" data-t="أهم أسئلة كوم والإثبات" data-m="٢٤ سؤال · بالإجابة" data-k="أسئلة" data-c1="#AFE8D6" data-c2="#3E9C84"><div class="sp">أهم الأسئلة</div></div>
+   <div class="book" style="background:linear-gradient(180deg,#C7B9F2,#7C63C9)" data-t="محاضرة ١١ — القواعد العامة" data-m="ص ٢٠٤ – ٢١٨" data-k="محاضرة" data-c1="#D9CEF8" data-c2="#7C63C9"><div class="sp">محاضرة ١١</div></div>
+   <div class="book" style="background:linear-gradient(180deg,#F0A98F,#C4603F)" data-t="الملغي في الإثبات" data-m="صفحات مش داخلة الامتحان" data-k="تنبيه" data-c1="#F7C4B0" data-c2="#C4603F"><div class="sp">الملغي</div></div>
+   <div class="book" style="background:linear-gradient(180deg,#9BC7F0,#3D74B8)" data-t="امتحان ٢٠٢٤ — إثبات" data-m="١٠ أسئلة · اختياري" data-k="امتحان" data-c1="#B7D8F6" data-c2="#3D74B8"><div class="sp">امتحان ٢٤</div></div>
+   <div class="book" style="background:linear-gradient(180deg,#E7D79A,#A89040)" data-t="الوجيز في القواعد الإجرائية" data-m="د. أسامة الروبي · ٢٢٥ صفحة" data-k="كتاب" data-c1="#EFE3B6" data-c2="#A89040"><div class="sp">الوجيز</div></div>
+   <div class="book" style="background:linear-gradient(180deg,#A8D8A0,#4C8A46)" data-t="شرح المعاينة والخبرة" data-m="١٢ دقيقة · فيديو" data-k="فيديو" data-c1="#C3E8BC" data-c2="#4C8A46"><div class="sp">شرح المعاينة</div></div>
+  </div>
+  <div class="shelfbase"></div>
+ </div>
+ <div class="hint">كتاب واحد بس بيلف في المرة · باقي الرف بيهدى</div>
+</div>
+</div>
+<script>
+var cover=document.getElementById('cover'), cv=document.getElementById('cv'), shelf=document.getElementById('shelf'), openBook=null;
+function closeAll(){
+  [].slice.call(shelf.querySelectorAll('.book')).forEach(function(b){ b.classList.remove('sel','dim'); });
+  cover.classList.remove('on'); openBook=null;
+}
+[].slice.call(shelf.querySelectorAll('.book')).forEach(function(b){
+  b.addEventListener('click',function(){
+    if(openBook===b){ closeAll(); return; }
+    var was=openBook; closeAll();
+    [].slice.call(shelf.querySelectorAll('.book')).forEach(function(x){ if(x!==b) x.classList.add('dim'); });
+    b.classList.add('sel'); openBook=b;
+    document.getElementById('cvt').textContent=b.getAttribute('data-t');
+    document.getElementById('cvm').textContent=b.getAttribute('data-m');
+    document.getElementById('cvk').textContent=b.getAttribute('data-k');
+    cv.style.background='linear-gradient(160deg,'+b.getAttribute('data-c1')+','+b.getAttribute('data-c2')+')';
+    void cover.offsetWidth;
+    cover.classList.add('on');
+  });
+});
+document.getElementById('close').addEventListener('click',function(e){ e.stopPropagation(); closeAll(); });
+[].slice.call(document.querySelectorAll('.cv .acts button')).forEach(function(btn){
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var t=btn.classList.contains('open')?'اتفتح ✓':'اتحمّل ✓';
+    btn.textContent=t;
+    setTimeout(function(){ btn.textContent=btn.classList.contains('open')?'فتح الملف':'تحميل'; },1200);
+  });
+});
+[].slice.call(document.querySelectorAll('.chip')).forEach(function(ch){
+  ch.addEventListener('click',function(){ [].slice.call(document.querySelectorAll('.chip')).forEach(function(x){x.classList.remove('on')}); ch.classList.add('on'); closeAll(); });
+});
+</script>
+
+<script>
+(function(){
+  var SEL='button,.btn,.chip,.tab,.go,.xact';
+  function decorate(el){
+    if(el.dataset.xb) return; el.dataset.xb='1';
+    el.classList.add('xbtn');
+    var txt=el.textContent.trim();
+    el.textContent='';
+    var d=document.createElement('span'); d.className='xdot';
+    var a=document.createElement('span'); a.className='xarw'; a.textContent='←';
+    var t=document.createElement('span'); t.className='xtx'; t.textContent=txt;
+    el.appendChild(d); el.appendChild(t); el.appendChild(a);
+  }
+  function pulse(el){
+    el.classList.add('pulse');
+    clearTimeout(el.__xt);
+    el.__xt=setTimeout(function(){ el.classList.remove('pulse'); },280);
+  }
+  document.addEventListener('pointerdown',function(e){
+    var el=e.target.closest && e.target.closest(SEL); if(!el) return;
+    decorate(el); pulse(el);
+  },{passive:true});
+  document.addEventListener('pointerup',function(e){
+    var el=e.target.closest && e.target.closest(SEL); if(!el) return;
+    setTimeout(function(){ el.classList.remove('pulse'); },260);
+  },{passive:true});
+  // للأزرار اللي بتتنقر من الكود: نبض سريع برضه
+  document.addEventListener('click',function(e){
+    var el=e.target.closest && e.target.closest(SEL); if(!el) return;
+    decorate(el); pulse(el);
+  },true);
+  // تزيين مبدئي عشان الشكل يبان من غير ما تلمس
+  window.addEventListener('load',function(){
+    [].slice.call(document.querySelectorAll(SEL)).forEach(decorate);
+  });
+})();
+</script>
+</body></html>
