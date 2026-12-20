@@ -1,0 +1,125 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مساعد الجمل — معاينة</title>
+<!--nostyle--></head>
+<body><div class="phone">
+<div class="top"><div class="ico">‹</div><div class="b"><b>الجمل</b><span>مساعدك في المنصة</span></div><div class="ico">✧</div></div>
+
+<div class="assist">
+  <div class="face" id="face"><div class="eye l" id="e1"></div><div class="eye r" id="e2"></div></div>
+  <div class="state" id="state">جاهز — اسأل عن أي مادة</div>
+</div>
+
+<div class="chat" id="chat">
+  <div class="sug" id="sug">اقتراح: إيه الفرق بين المعاينة والخبرة؟</div>
+</div>
+
+<div class="composer"><input id="in" placeholder="اكتب سؤالك…"><button id="send">اسأل</button></div>
+</div>
+<script>
+var face=document.getElementById('face'), e1=document.getElementById('e1'), e2=document.getElementById('e2'),
+    state=document.getElementById('state'), chat=document.getElementById('chat'), inp=document.getElementById('in');
+
+/* العينين بتتحرك وهي بتكتب */
+inp.addEventListener('input',function(){
+  var x=(inp.value.length%5-2)*1.6, y=(inp.value.length%3-1)*1.2;
+  e1.style.transform='translate('+x+'px,'+y+'px)';
+  e2.style.transform='translate('+x+'px,'+y+'px)';
+  state.innerHTML='بيكتب… <b>'+inp.value.length+'</b> حرف';
+  if(!inp.value){ state.textContent='جاهز — اسأل عن أي مادة'; }
+});
+
+/* ===== موديل حقيقي: نفس endpoint منصة الجمل ===== */
+var AI_URL='https://script.google.com/macros/s/AKfycbyJMf6-G3JdF0zjInKTn7k_yWgV5vnXQkexWRjM7TuFBqTi0nZj2stkBn7p0ElBMsGe/exec';
+var AI_TOK='ie-ZcasoeWbXw328chUatqs73RrMu4dr';
+function sid_(){ var s=null; try{ s=localStorage.getItem('egSidPrev'); }catch(e){}
+  if(!s){ s='p'+Math.random().toString(36).slice(2,10); try{ localStorage.setItem('egSidPrev',s); }catch(e){} } return s; }
+function esc_(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function ask(){
+ var q=inp.value.trim(); if(!q) return;
+ var me=document.createElement('div'); me.className='bubble me'; me.textContent=q; chat.appendChild(me);
+ inp.value=''; state.innerHTML='بيجهّز الإجابة…';
+ face.classList.add('think');
+ var b=document.createElement('div'); b.className='bubble ai';
+ var t=document.createElement('div'); t.className='typing'; t.innerHTML=' ';
+ b.appendChild(t); chat.appendChild(b); chat.scrollTop=chat.scrollHeight;
+
+ function show(text, sources, cached){
+   face.classList.remove('think'); b.innerHTML='';
+   var p=document.createElement('div'); p.className='line';
+   p.innerHTML=esc_(text).replace(/\n/g,'<br>'); b.appendChild(p);
+   if(sources && sources.length){
+     var s=document.createElement('span'); s.className='src';
+     s.textContent='المصدر: '+sources.map(function(x){ return x.book+(x.page?(' — ص '+x.page):''); }).join(' | ');
+     b.appendChild(s);
+   } else if(cached){
+     var s2=document.createElement('span'); s2.className='src'; s2.textContent='إجابة محفوظة';
+     b.appendChild(s2);
+   }
+   chat.scrollTop=chat.scrollHeight; state.textContent='جاهز — اسأل عن أي مادة';
+ }
+
+ var tries=0;
+ function send(){
+   tries++;
+   fetch(AI_URL,{ method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+     body: JSON.stringify({ token: AI_TOK, q: q, studentId: sid_() })
+   }).then(function(r){ return r.json(); }).then(function(d){
+     if(d && d.ok && d.answer){ show(d.answer, d.sources, d.cached); return; }
+     if(d && d.busy){ show('المنصة مشغولة شوية — جرّب تسأل تاني بعد دقيقة.', null, false); return; }
+     show('مش قادر أرد دلوقتي، جرّب تاني بعد شوية.', null, false);
+   }).catch(function(){
+     if(tries < 3){ state.innerHTML='بعيد المحاولة…'; setTimeout(send, 900); return; }
+     show('مش قادر أوصل للسيرفر — جرّب تاني بعد شوية.', null, false);
+   });
+ }
+ send();
+}
+document.getElementById('sug').addEventListener('click',function(){
+  inp.value=this.textContent.replace('اقتراح: ','');
+  inp.dispatchEvent(new Event('input'));
+  this.remove(); ask();
+});
+document.getElementById('send').addEventListener('click',ask);
+inp.addEventListener('keydown',function(e){ if(e.key==='Enter') ask(); });
+</script>
+
+<script>
+(function(){
+  var SEL='button,.btn,.chip,.tab,.go,.xact';
+  function decorate(el){
+    if(el.dataset.xb) return; el.dataset.xb='1';
+    el.classList.add('xbtn');
+    var txt=el.textContent.trim();
+    el.textContent='';
+    var d=document.createElement('span'); d.className='xdot';
+    var a=document.createElement('span'); a.className='xarw'; a.textContent='←';
+    var t=document.createElement('span'); t.className='xtx'; t.textContent=txt;
+    el.appendChild(d); el.appendChild(t); el.appendChild(a);
+  }
+  function pulse(el){
+    el.classList.add('pulse');
+    clearTimeout(el.__xt);
+    el.__xt=setTimeout(function(){ el.classList.remove('pulse'); },280);
+  }
+  document.addEventListener('pointerdown',function(e){
+    var el=e.target.closest && e.target.closest(SEL); if(!el) return;
+    decorate(el); pulse(el);
+  },{passive:true});
+  document.addEventListener('pointerup',function(e){
+    var el=e.target.closest && e.target.closest(SEL); if(!el) return;
+    setTimeout(function(){ el.classList.remove('pulse'); },260);
+  },{passive:true});
+  // للأزرار اللي بتتنقر من الكود: نبض سريع برضه
+  document.addEventListener('click',function(e){
+    var el=e.target.closest && e.target.closest(SEL); if(!el) return;
+    decorate(el); pulse(el);
+  },true);
+  // تزيين مبدئي عشان الشكل يبان من غير ما تلمس
+  window.addEventListener('load',function(){
+    [].slice.call(document.querySelectorAll(SEL)).forEach(decorate);
+  });
+})();
+</script>
+</body></html>
