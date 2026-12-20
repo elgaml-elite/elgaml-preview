@@ -159,8 +159,9 @@ function ask(){
   var b=document.createElement('div'); b.className='bubble ai'; b.style.animation='mpop .42s cubic-bezier(.16,1,.3,1) both';
   var t=document.createElement('div'); t.className='typing'; t.innerHTML='<i></i><i></i><i></i>';
   b.appendChild(t); chat.appendChild(b); chat.scrollTop=chat.scrollHeight;
-  var sent=function(){ return aiCall({q:q,token:AI_TOKEN,studentId:'preview-ai'},25000); };
-  aiWarm().then(sent).catch(function(){ return sent(); }).then(function(raw){
+  var sent=function(){ return aiCall({q:q,token:AI_TOKEN,studentId:'preview-ai'},22000); };
+  var hard=new Promise(function(_,rej){ setTimeout(function(){ rej(new Error('hard-timeout')); },30000); });
+  Promise.race([ sent().catch(function(){ return sent(); }), hard ]).then(function(raw){
     face.classList.remove('think');
     b.innerHTML='';
     var o=null; try{ o=JSON.parse(raw); }catch(e){}
