@@ -95,9 +95,10 @@ function ask(){
    face.classList.remove('think'); b.innerHTML='';
    var p=document.createElement('div'); p.className='line';
    p.innerHTML=esc_(text).replace(/\n/g,'<br>'); b.appendChild(p);
-   if(sources && sources.length){
+   var bsrc=(sources||[]).filter(function(x){ return x && x.page; });
+   if(bsrc.length){
      var s=document.createElement('span'); s.className='src';
-     s.textContent='المصدر: '+sources.map(function(x){ return x.book+(x.page?(' — ص '+x.page):''); }).join(' | ');
+     s.textContent='المصدر: '+bsrc.slice(0,4).map(function(x){ return x.book+' — ص '+x.page; }).join(' | ');
      b.appendChild(s);
    } else if(cached){
      var s2=document.createElement('span'); s2.className='src'; s2.textContent='إجابة محفوظة';
