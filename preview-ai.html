@@ -129,15 +129,26 @@ function clean(t){
   return String(t||'').replace(/\*\*/g,'').replace(/^#+\s*/gm,'').replace(/^\s*[-*]\s+/gm,'• ').replace(/\r/g,'').trim();
 }
 function renderAnswer(b,o){
-  var txt=clean(o.answer||'');
+  var raw=String(o.answer||'');
+  var inline=raw.match(/المصدر\s*:\s*([^\n]+)/);
+  var txt=clean(raw.replace(/^.*المصدر\s*:.*$/gm,''));
   var lines=txt.split('\n').filter(function(x){ return x.trim(); });
   var src='';
-  var m=txt.match(/المصدر\s*:\s*([^\n]+)/);
-  if(m){ src='المصدر: '+m[1].trim(); }
-  else if(o.sources && o.sources.length){
-    src='المصدر: '+o.sources.slice(0,3).map(function(s){
-      var t=s.title||s.book||''; var pg=(s.page||s.p||''); return t+(pg?' — ص '+pg:'');
-    }).filter(Boolean).join(' · ');
+  var seen={}, out=[];
+  (o.sources||[]).forEach(function(s2){
+    var t=String(s2.book||s2.title||s2.subject||'').replace(/\s+/g,' ').trim();
+    var pg=String(s2.page||s2.p||s2.from||'').replace(/\s+/g,' ').trim();
+    if(!t||!pg) return;
+    if(t.length>60||pg.length>12) return;
+    var k=t+'|'+pg; if(seen[k]) return; seen[k]=1;
+    out.push(t+' — ص '+pg);
+  });
+  if(out.length) src='المصدر: '+out.slice(0,4).join(' · ');
+  else if(inline){
+    var parts=inline[1].split(/\s+و\s+/).map(function(x){ return x.replace(/\s+/g,' ').trim(); }).filter(function(x){ return x && x.length<80; });
+    var uniq=[], sset={};
+    parts.forEach(function(x){ if(!sset[x]){ sset[x]=1; uniq.push(x); } });
+    if(uniq.length) src='المصدر: '+uniq.slice(0,4).join(' · ');
   }
   lines.forEach(function(line,i){
     setTimeout(function(){
@@ -147,7 +158,7 @@ function renderAnswer(b,o){
         if(src){ var sp=document.createElement('span'); sp.className='src'; sp.textContent=src; b.appendChild(sp); }
         state.textContent='جاهز — اسأل عن أي مادة';
       }
-    }, 140*i);
+    }, 110*i);
   });
   if(!lines.length){ b.textContent='مفيش إجابة واضحة، جرّب تصيغ السؤال تاني.'; state.textContent='جاهز — اسأل عن أي مادة'; }
 }
