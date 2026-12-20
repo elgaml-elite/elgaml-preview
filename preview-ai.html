@@ -107,9 +107,22 @@ function ask(){
  }
 
  var tries=0;
+ function bust(u){ return u + (u.indexOf('?')>-1?'&':'?') + 't=' + Date.now(); }
+ function ping(n){
+   return fetch(bust(AI_URL),{ method:'POST', cache:'no-store', headers:{'Content-Type':'text/plain;charset=utf-8'},
+     body: JSON.stringify({ action:'ping' })
+   }).then(function(r){ return r.json(); }).then(function(d){
+     if(d && d.pong) return true;
+     if(n < 2) return new Promise(function(res){ setTimeout(res, 2000); }).then(function(){ return ping(n+1); });
+     return true;
+   }).catch(function(){
+     if(n < 2) return new Promise(function(res){ setTimeout(res, 2000); }).then(function(){ return ping(n+1); });
+     return true;
+   });
+ }
  function send(){
    tries++;
-   fetch(AI_URL,{ method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+   fetch(bust(AI_URL),{ method:'POST', cache:'no-store', headers:{'Content-Type':'text/plain;charset=utf-8'},
      body: JSON.stringify({ token: AI_TOK, q: q, studentId: sid_() })
    }).then(function(r){ return r.json(); }).then(function(d){
      if(d && d.ok && d.answer){ show(d.answer, d.sources, d.cached); return; }
@@ -120,7 +133,7 @@ function ask(){
      show('مش قادر أوصل للسيرفر — جرّب تاني بعد شوية.', null, false);
    });
  }
- send();
+ ping(0).then(send);
 }
 document.getElementById('sug').addEventListener('click',function(){
   inp.value=this.textContent.replace('اقتراح: ','');
