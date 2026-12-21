@@ -914,21 +914,6 @@ body.dark .qchoice{background:var(--card2)}
   <div class="tabi"><div class="bub"><svg class="i"><use href="#i-mic"/></svg></div>الرومات</div>
   <div class="tabi"><div class="bub"><svg class="i"><use href="#i-user"/></svg></div>الحساب</div>
  </nav>
-<div class="pswrap" id="psheet" aria-hidden="true">
- <div class="psback" id="psback"></div>
- <div class="psheet" role="dialog" aria-modal="true" aria-labelledby="ps-t">
-  <button class="psx" id="psx" type="button" aria-label="إغلاق"><svg class="i" style="width:16px;height:16px"><use href="#i-close"/></svg></button>
-  <div class="psgrab"></div>
-  <h3 id="ps-t">—</h3>
-  <div class="pssub" id="ps-s">—</div>
-  <div class="psfacts">
-   <div class="psfact"><span>النوع</span><b>PDF</b></div>
-   <div class="psfact"><span>الحجم</span><b class="mono">٢٫٤ ميجا</b></div>
-   <div class="psfact"><span>آخر تحديث</span><b>١٨ ديسمبر</b></div>
-  </div>
-  <div class="psacts"><button class="btn" id="psopen" type="button">افتح الملف</button><button class="btn ghost" id="psback2" type="button">رجوع</button></div>
- </div>
-</div>
 <script>
 (function(){
  function draw(){
@@ -2633,6 +2618,21 @@ function toastFn(msg){
 })();
 </script>
 
+<div class="pswrap" id="psheet" aria-hidden="true">
+ <div class="psback" id="psback"></div>
+ <div class="psheet" role="dialog" aria-modal="true" aria-labelledby="ps-t">
+  <button class="psx" id="psx" type="button" aria-label="إغلاق"><svg class="i" style="width:16px;height:16px"><use href="#i-close"/></svg></button>
+  <div class="psgrab"></div>
+  <h3 id="ps-t">—</h3>
+  <div class="pssub" id="ps-s">—</div>
+  <div class="psfacts">
+   <div class="psfact"><span>النوع</span><b>PDF</b></div>
+   <div class="psfact"><span>الحجم</span><b class="mono">٢٫٤ ميجا</b></div>
+   <div class="psfact"><span>آخر تحديث</span><b>١٨ ديسمبر</b></div>
+  </div>
+  <div class="psacts"><button class="btn" id="psopen" type="button">افتح الملف</button><button class="btn ghost" id="psback2" type="button">رجوع</button></div>
+ </div>
+</div>
 <script>(function(){
  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  var s1=document.getElementById('s1'), hero=document.getElementById('hero1');
