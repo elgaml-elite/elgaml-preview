@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HLDuWv8KTOc3kWPAG6Q3ZA92bZuGuJ1v9ekWI45BRQg=' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-iKbSS47EO88JDy8766crtirvn7ENpNunxktqW6FrQkA=' 'sha256-62Bw0hynAGa+DqjDzQHkS2h9tqVQk80fbouNDYsk24o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OGdOVCyqsneovKWNSAcUjC6PqJ2kElEbrMI0/yIYYuc=' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-iKbSS47EO88JDy8766crtirvn7ENpNunxktqW6FrQkA=' 'sha256-62Bw0hynAGa+DqjDzQHkS2h9tqVQk80fbouNDYsk24o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ELGAML ELITE — معاينة التصميم الجديد</title>
 <style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('amiri400.woff2') format('woff2')}
@@ -412,6 +412,19 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
  .hero-sticky{transform:none!important}
  .hero .statue img{animation:none!important}
  .psheet,.psback,.scr{transition:none!important}
+}
+
+/* ===== motion family across every screen ===== */
+.anim{animation-delay:calc(min(var(--d,0),280) * 1ms)}
+.btn:active{transform:none!important;box-shadow:0 6px 16px rgba(59,118,246,.26)}
+.tabi:active .bub{transform:none!important}
+.seg:active{transform:none!important}
+.card:not(.hero):not(.item){transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,border-color .2s ease}
+@media (hover:hover) and (pointer:fine){
+ .card:not(.hero):not(.item):hover{transform:translateY(-3px);box-shadow:0 20px 38px rgba(37,64,140,.16);border-color:rgba(59,118,246,.32)}
+ .chip:hover{background:rgba(59,118,246,.1);color:var(--blue)}
+ .tabi:hover{color:var(--blue)}
+ .icob:hover{border-color:rgba(59,118,246,.32)}
 }
 </style><style>
 /* ===== new screens: timetables, GPA, weekly reports, topics, quizzes ===== */
@@ -2644,12 +2657,16 @@ function toastFn(msg){
  }
  function onScroll(){ if(!tick){tick=true;requestAnimationFrame(upd);} }
  if(sc){ sc.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); upd(); }
+ [].slice.call(document.querySelectorAll('.scr')).forEach(function(sx){
+  var list=[].slice.call(sx.querySelectorAll('.body .anim'));
+  if(list.length>9){ list.forEach(function(el,i){ el.style.setProperty('--d', String(Math.min(i*20,140))); }); }
+ });
  var wrap=document.getElementById('psheet'), tEl=document.getElementById('ps-t'), sEl=document.getElementById('ps-s');
  var last=null, bypass=false;
  function open(row){ last=row; tEl.textContent=row.querySelector('b').textContent;
   var sp=row.querySelector('.t span'); sEl.textContent=sp?sp.textContent:''; wrap.classList.add('on'); wrap.setAttribute('aria-hidden','false'); }
  function close(){ wrap.classList.remove('on'); wrap.setAttribute('aria-hidden','true'); last=null; }
- [].slice.call(document.querySelectorAll('#s2 .card.item')).forEach(function(row){
+ [].slice.call(document.querySelectorAll('.card.item')).filter(function(r){return !(r.closest('#s30')||r.closest('#s31'));}).forEach(function(row){
   row.addEventListener('click',function(e){
    if(bypass) return; e.stopPropagation(); e.preventDefault(); open(row);
   },true);
