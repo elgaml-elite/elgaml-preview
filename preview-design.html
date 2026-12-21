@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OGdOVCyqsneovKWNSAcUjC6PqJ2kElEbrMI0/yIYYuc=' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-iKbSS47EO88JDy8766crtirvn7ENpNunxktqW6FrQkA=' 'sha256-62Bw0hynAGa+DqjDzQHkS2h9tqVQk80fbouNDYsk24o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/6RMjG/WdNaMnnWA5IKzF/7JLn4obsPHirYhZl8YFrE=' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-iKbSS47EO88JDy8766crtirvn7ENpNunxktqW6FrQkA=' 'sha256-62Bw0hynAGa+DqjDzQHkS2h9tqVQk80fbouNDYsk24o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ELGAML ELITE — معاينة التصميم الجديد</title>
 <style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('amiri400.woff2') format('woff2')}
@@ -426,6 +426,12 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
  .tabi:hover{color:var(--blue)}
  .icob:hover{border-color:rgba(59,118,246,.32)}
 }
+/* expand-in-place card panel (chosen shape 2) */
+.pfly{position:fixed;display:none;flex-direction:column;background:var(--card);border-radius:26px;padding:16px 18px;overflow:hidden;
+ box-shadow:0 24px 60px rgba(20,30,60,.28);z-index:61;transform-origin:top left;will-change:transform}
+.pflybody{opacity:0;transition:opacity .2s ease .08s}
+.pfly.done .pflybody{opacity:1}
+.pfly .pcover{width:100%;height:104px;border-radius:18px;background:var(--soft);color:var(--blue);display:grid;place-items:center;margin:10px 0 12px}
 </style><style>
 /* ===== new screens: timetables, GPA, weekly reports, topics, quizzes ===== */
 .tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 6px}
@@ -2633,17 +2639,19 @@ function toastFn(msg){
 
 <div class="pswrap" id="psheet" aria-hidden="true">
  <div class="psback" id="psback"></div>
- <div class="psheet" role="dialog" aria-modal="true" aria-labelledby="ps-t">
-  <button class="psx" id="psx" type="button" aria-label="إغلاق"><svg class="i" style="width:16px;height:16px"><use href="#i-close"/></svg></button>
-  <div class="psgrab"></div>
-  <h3 id="ps-t">—</h3>
-  <div class="pssub" id="ps-s">—</div>
-  <div class="psfacts">
-   <div class="psfact"><span>النوع</span><b>PDF</b></div>
-   <div class="psfact"><span>الحجم</span><b class="mono">٢٫٤ ميجا</b></div>
-   <div class="psfact"><span>آخر تحديث</span><b>١٨ ديسمبر</b></div>
+ <div class="pfly" id="pfly" role="dialog" aria-modal="true" aria-labelledby="ps-t">
+  <div class="pflybody">
+   <button class="psx" id="psx" type="button" aria-label="إغلاق"><svg class="i" style="width:16px;height:16px"><use href="#i-close"/></svg></button>
+   <h3 id="ps-t">—</h3>
+   <div class="pssub" id="ps-s">—</div>
+   <div class="pcover"><svg class="i" style="width:34px;height:34px"><use href="#i-doc"/></svg></div>
+   <div class="psfacts">
+    <div class="psfact"><span>النوع</span><b>PDF</b></div>
+    <div class="psfact"><span>الحجم</span><b class="mono">٢٫٤ ميجا</b></div>
+    <div class="psfact"><span>آخر تحديث</span><b>١٨ ديسمبر</b></div>
+   </div>
+   <div class="psacts"><button class="btn" id="psopen" type="button">افتح الملف</button><button class="btn ghost" id="psback2" type="button">رجوع</button></div>
   </div>
-  <div class="psacts"><button class="btn" id="psopen" type="button">افتح الملف</button><button class="btn ghost" id="psback2" type="button">رجوع</button></div>
  </div>
 </div>
 <script>(function(){
@@ -2661,22 +2669,53 @@ function toastFn(msg){
   var list=[].slice.call(sx.querySelectorAll('.body .anim'));
   if(list.length>9){ list.forEach(function(el,i){ el.style.setProperty('--d', String(Math.min(i*20,140))); }); }
  });
- var wrap=document.getElementById('psheet'), tEl=document.getElementById('ps-t'), sEl=document.getElementById('ps-s');
- var last=null, bypass=false;
- function open(row){ last=row; tEl.textContent=row.querySelector('b').textContent;
-  var sp=row.querySelector('.t span'); sEl.textContent=sp?sp.textContent:''; wrap.classList.add('on'); wrap.setAttribute('aria-hidden','false'); }
- function close(){ wrap.classList.remove('on'); wrap.setAttribute('aria-hidden','true'); last=null; }
+ var wrap=document.getElementById('psheet'), fly=document.getElementById('pfly');
+ var tEl=document.getElementById('ps-t'), sEl=document.getElementById('ps-s');
+ var last=null, bypass=false, faders=[];
+ function open(row){
+  last=row; tEl.textContent=row.querySelector('b').textContent;
+  var sp=row.querySelector('.t span'); sEl.textContent=sp?sp.textContent:'';
+  var vw=window.innerWidth, vh=window.innerHeight;
+  var W=Math.min(vw-16,520), H=vh-72;
+  var left=Math.round((vw-W)/2), top=56;
+  fly.style.width=W+'px'; fly.style.height=H+'px'; fly.style.left=left+'px'; fly.style.top=top+'px';
+  fly.style.display='flex'; wrap.classList.add('on'); wrap.setAttribute('aria-hidden','false');
+  faders=[].slice.call(document.querySelectorAll('.scr.on .card.item')).filter(function(o){return o!==row;});
+  for(var i=0;i<faders.length;i++) faders[i].style.opacity='0';
+  if(reduce){ fly.style.transition='none'; fly.style.transform='none'; fly.classList.add('done'); return; }
+  var r=row.getBoundingClientRect(), pr=fly.getBoundingClientRect();
+  fly.style.transition='none'; fly.classList.remove('done');
+  fly.style.transform='translate('+(r.left-pr.left)+'px,'+(r.top-pr.top)+'px) scale('+(r.width/pr.width)+','+(r.height/pr.height)+')';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+   fly.style.transition='transform .36s cubic-bezier(.22,1,.36,1)';
+   fly.style.transform='none'; fly.classList.add('done');
+  });});
+ }
+ function close(){
+  if(!wrap.classList.contains('on')) return;
+  wrap.classList.remove('on'); wrap.setAttribute('aria-hidden','true');
+  for(var i=0;i<faders.length;i++) faders[i].style.opacity='';
+  var r=last?last.getBoundingClientRect():null;
+  faders=[]; last=null;
+  if(reduce||!r){ fly.style.display='none'; fly.classList.remove('done'); fly.style.transform='none'; return; }
+  var pr=fly.getBoundingClientRect();
+  fly.classList.remove('done');
+  fly.style.transition='transform .3s cubic-bezier(.22,1,.36,1)';
+  fly.style.transform='translate('+(r.left-pr.left)+'px,'+(r.top-pr.top)+'px) scale('+(r.width/pr.width)+','+(r.height/pr.height)+')';
+  setTimeout(function(){ if(!wrap.classList.contains('on')){ fly.style.display='none'; fly.style.transform='none'; } },320);
+ }
  [].slice.call(document.querySelectorAll('.card.item')).filter(function(r){return !(r.closest('#s30')||r.closest('#s31'));}).forEach(function(row){
   row.addEventListener('click',function(e){
    if(bypass) return; e.stopPropagation(); e.preventDefault(); open(row);
   },true);
  });
  document.getElementById('psopen').addEventListener('click',function(){
-  var r=last; close(); if(r){ bypass=true; r.click(); setTimeout(function(){bypass=false;},80); }
+  var r=last; close();
+  if(r){ bypass=true; r.click(); setTimeout(function(){bypass=false;},80); }
  });
  document.getElementById('psx').addEventListener('click',close);
  document.getElementById('psback2').addEventListener('click',close);
  document.getElementById('psback').addEventListener('click',close);
- document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&wrap.classList.contains('on')) close(); });
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();</script>
 </body></html>
