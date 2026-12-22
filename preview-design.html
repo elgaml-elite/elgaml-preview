@@ -393,7 +393,7 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
 .scr{transition:opacity .3s ease,transform .36s cubic-bezier(.22,1,.36,1),visibility .36s}
 .pswrap{position:fixed;inset:0;z-index:60;pointer-events:none}
 .pswrap.on{pointer-events:auto}
-.psback{position:absolute;inset:0;background:rgba(12,20,38,.44);opacity:0;transition:opacity .28s ease}
+.psback{position:absolute;inset:0;background:#0A1120;opacity:0;transition:opacity .28s ease}
 .pswrap.on .psback{opacity:1}
 .psheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:30px 30px 0 0;padding:10px 18px 22px;
  box-shadow:0 -20px 44px rgba(20,30,60,.24);transform:translateY(103%);transition:transform .36s cubic-bezier(.22,1,.36,1)}
@@ -427,8 +427,11 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
  .icob:hover{border-color:rgba(59,118,246,.32)}
 }
 /* expand-in-place card panel (chosen shape 2) */
-.pfly{position:fixed;display:none;flex-direction:column;background:var(--card);border-radius:26px;padding:16px 18px;overflow:hidden;
+.pfly{position:fixed;display:none;flex-direction:column;background:#FFFFFF;border-radius:26px;padding:16px 18px;overflow:hidden;
  box-shadow:0 24px 60px rgba(20,30,60,.28);z-index:61;transform-origin:top left;will-change:transform}
+body.dark .pfly{background:#141D33;border:1px solid var(--line)}
+body.flowtheme .pfly{background:var(--surface,#FFFFFF);border:1px solid var(--line)}
+body.flowtheme .psheet{background:var(--surface,#FFFFFF)}
 .pflybody{opacity:0;transition:opacity .2s ease .08s}
 .pfly.done .pflybody{opacity:1}
 .pfly .pcover{width:100%;height:88px;border-radius:18px;background:var(--soft);color:var(--blue);display:grid;place-items:center;margin:10px 0 12px}
