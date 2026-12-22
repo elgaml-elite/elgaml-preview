@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-aSuZH/yrXEHzhW3HTtTGZGMy/1mUboZnZlcjinZTR00=' 'sha256-62Bw0hynAGa+DqjDzQHkS2h9tqVQk80fbouNDYsk24o=' 'sha256-lnc/x4BgvW/wixSosPjNtFWl8rK02GKQKqx66GIXWTk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-N1bwyLa1PWvModF+Xd8p8AYtUKR1sm0efCAKXk/N8ho=' 'sha256-62Bw0hynAGa+DqjDzQHkS2h9tqVQk80fbouNDYsk24o=' 'sha256-lnc/x4BgvW/wixSosPjNtFWl8rK02GKQKqx66GIXWTk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ELGAML ELITE — معاينة التصميم الجديد</title>
 <style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('amiri400.woff2') format('woff2')}
@@ -2010,14 +2010,26 @@ body.dark .qchoice{background:var(--card2)}
     بتستخدم وحدة العميل الجاهزة elgaml-client.js (Elgaml.send).
     بترجع دايمًا {ok, answer, sources, reason} — من غير exceptions. */
  window.askGolam=function(payload){
-   /* معاينة: رد تجريبي ثابت — مفيش أي نداء سيرفر ولا توكن في الصفحة */
-   return new Promise(function(res){
-     setTimeout(function(){
-       res({ok:true,cached:false,reason:null,
-         answer:'المعاينة: انتقال الخصم أو من ينوب عنه لمحل النزاع لملاحظته بنفسه، بغرض إثبات حالة الأشياء أو الأماكن المتنازع عليها.'+String.fromCharCode(10)+'ويحرر بها محضر يثبت الحالة وقت الانتقال.',
-         sources:[{subject:'قانون الإثبات',book:'ملخص الإثبات',kind:'summary',heading:'الفصل السادس — المعاينة',page:'١٤'}]});
-     },800);
-   });
+   var U='https://script.google.com/macros/s/AKfycbyJMf6-G3JdF0zjInKTN7k_yWgV5vnXQkexWRjM7TuFBqTi0nZj2stkBn7p0ElBMsGe/exec';
+   var K='pk_5rZhImlyl0KtiOGqwAgNaJpe1dlxI0MnjQoYIZju';
+   var q=String((payload&&(payload.text||payload.q))||'');
+   function call(){
+     var ctl=('AbortController' in window)?new AbortController():null;
+     var tm=setTimeout(function(){ if(ctl) ctl.abort(); },20000);
+     return fetch(U+'?t='+Date.now(),{method:'POST',cache:'no-store',redirect:'follow',
+       headers:{'Content-Type':'text/plain;charset=utf-8'},
+       body:JSON.stringify({q:q,pageKey:K,studentId:GOLAM.studentId}),signal:ctl?ctl.signal:undefined})
+       .then(function(r){ return r.text(); })
+       .then(function(t){ clearTimeout(tm); return t; })
+       .catch(function(e){ clearTimeout(tm); throw e; });
+   }
+   return call().catch(function(){ return call(); }).then(function(raw){
+     var o=null; try{ o=JSON.parse(raw); }catch(e){}
+     if(!o) return {ok:false,reason:'network'};
+     if(o.ok===false&&o.error==='bad_token') return {ok:false,reason:'bad_token'};
+     if(o.ok===false) return {ok:false,reason:'server'};
+     return {ok:true,cached:false,reason:null,answer:String(o.answer||''),sources:o.sources||[]};
+   }).catch(function(){ return {ok:false,reason:'network'}; });
  };
 
  var OFFLINE='مساعد الجمل مش متاح دلوقتي، جرّب تاني بعد شوية.';
@@ -2043,10 +2055,13 @@ body.dark .qchoice{background:var(--card2)}
        b.textContent=(r&&r.reason==='quota')?'وصلنا الحد اليومي للجمل، جرّب تاني بكرة.':OFFLINE; return;
      }
      b.textContent=r.answer;
-     if(window.Elgaml&&r.sources&&r.sources.length){
-       var s=document.createElement('a'); s.className='src'; s.href='#'; s.textContent=Elgaml.formatSources(r.sources);
+     if(r.sources&&r.sources.length){
+       var parts=[]; r.sources.forEach(function(x){ if(parts.length>=2)return; var bk=String((x&&x.book)||'').trim(); var pg=(x&&(x.page!=null?x.page:x.p)); if(!bk||pg==null)return; parts.push(bk+' — ص '+pg); });
+       if(parts.length&&b.textContent.indexOf('المصدر:')<0){
+       var s=document.createElement('a'); s.className='src'; s.href='#'; s.textContent='المصدر: '+parts.join(' · ');
        s.addEventListener('click',function(ev){ ev.preventDefault(); document.querySelectorAll('.scr').forEach(function(x){x.classList.toggle('on',x.id==='s6')}); });
        b.appendChild(s);
+       }
      }
      var sc2=document.getElementById('s15').querySelector('.body')||body;
      sc2.scrollTop=sc2.scrollHeight;
