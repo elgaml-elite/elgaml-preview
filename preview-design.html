@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HoatUTHEYf0Pl9OLUAQtNlFNlBGhlwYxsvRACL7AqrI=' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-iKbSS47EO88JDy8766crtirvn7ENpNunxktqW6FrQkA=' 'sha256-62Bw0hynAGa+DqjDzQHkS2h9tqVQk80fbouNDYsk24o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s5psD9t1AfDDwHhnylSPPjraIWOOninfrfVtaipuGvo=' 'sha256-NY7+9VIgitETF2oX2v2VLkp2/KzZh5nQ4J9MJg3y6T8=' 'sha256-j2sLbnnonwX1RlHZla6uwXAEut7NF/vL91kMd+/fJVI=' 'sha256-iKbSS47EO88JDy8766crtirvn7ENpNunxktqW6FrQkA=' 'sha256-62Bw0hynAGa+DqjDzQHkS2h9tqVQk80fbouNDYsk24o=' 'sha256-lnc/x4BgvW/wixSosPjNtFWl8rK02GKQKqx66GIXWTk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ELGAML ELITE — معاينة التصميم الجديد</title>
 <style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('amiri400.woff2') format('woff2')}
@@ -432,6 +432,44 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
 .pflybody{opacity:0;transition:opacity .2s ease .08s}
 .pfly.done .pflybody{opacity:1}
 .pfly .pcover{width:100%;height:88px;border-radius:18px;background:var(--soft);color:var(--blue);display:grid;place-items:center;margin:10px 0 12px}
+
+/* ===== Flow theme (second theme, layered on the same screens) ===== */
+html[data-pal="gold"][data-mode="dark"] body.flowtheme{--bg1:#0b0806;--page-grad:radial-gradient(900px 620px at 88% -6%, rgba(201,162,39,.20), transparent 62%), radial-gradient(760px 560px at 4% 34%, rgba(122,20,42,.42), transparent 66%), radial-gradient(820px 620px at 12% 104%, rgba(201,162,39,.15), transparent 64%), #0b0806;--sc-grad:radial-gradient(520px 420px at 82% -8%, rgba(201,162,39,.26), transparent 66%), radial-gradient(430px 380px at 2% 30%, rgba(122,20,42,.44), transparent 68%), radial-gradient(520px 440px at 6% 104%, rgba(158,34,56,.36), transparent 62%), linear-gradient(180deg,#171009,#0d0906 55%,#140b0b);--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.04);--soft:rgba(255,255,255,.028);--line:rgba(255,255,255,.09);--ink:#ffffff;--tx2:#e4dbc9;--mut:#a89e8c;--blue:#c9a227;--blue2:#e2c15c;--blue-deep:#8f6f12;--blue-soft:rgba(201,162,39,.16);--gold:#e2c15c;--green:#3ecf8e;--ac-grad:linear-gradient(180deg,#d9b23a,#a9811a);}
+html[data-pal="gold"][data-mode="light"] body.flowtheme{--bg1:#f7f3ea;--page-grad:radial-gradient(900px 620px at 88% -6%, rgba(201,162,39,.28), transparent 62%), radial-gradient(760px 560px at 4% 34%, rgba(122,20,42,.10), transparent 66%), radial-gradient(820px 620px at 12% 104%, rgba(201,162,39,.18), transparent 64%), #f7f3ea;--sc-grad:radial-gradient(520px 420px at 82% -8%, rgba(201,162,39,.22), transparent 66%), radial-gradient(430px 380px at 2% 30%, rgba(122,20,42,.09), transparent 68%), radial-gradient(520px 440px at 6% 104%, rgba(201,162,39,.16), transparent 62%), linear-gradient(180deg,#fffdf7,#f8f2e6 55%,#fbf5ec);--card:#ffffff;--card2:rgba(255,255,255,.75);--soft:rgba(26,18,6,.035);--line:rgba(26,18,6,.10);--ink:#1d1608;--tx2:#3d3423;--mut:#7c715e;--blue:#a9811a;--blue2:#c9a227;--blue-deep:#7d5f10;--blue-soft:rgba(201,162,39,.20);--gold:#c9a227;--green:#0f9d63;--ac-grad:linear-gradient(180deg,#c9a227,#8f6f12);}
+html[data-pal="emerald"][data-mode="dark"] body.flowtheme{--bg1:#04100c;--page-grad:radial-gradient(900px 620px at 88% -6%, rgba(16,185,129,.24), transparent 62%), radial-gradient(760px 560px at 4% 34%, rgba(9,80,60,.45), transparent 66%), radial-gradient(820px 620px at 12% 104%, rgba(16,185,129,.18), transparent 64%), #04100c;--sc-grad:radial-gradient(520px 420px at 82% -8%, rgba(16,185,129,.30), transparent 66%), radial-gradient(430px 380px at 2% 30%, rgba(9,80,60,.45), transparent 68%), radial-gradient(520px 440px at 6% 104%, rgba(13,120,90,.36), transparent 62%), linear-gradient(180deg,#061410,#050d0b 55%,#04110e);--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.04);--soft:rgba(255,255,255,.028);--line:rgba(255,255,255,.09);--ink:#ffffff;--tx2:#cfe6dd;--mut:#8fa8a0;--blue:#12b981;--blue2:#4bd8a8;--blue-deep:#0a7d58;--blue-soft:rgba(18,185,129,.16);--gold:#4bd8a8;--green:#33d17f;--ac-grad:linear-gradient(180deg,#17c98c,#0a7d58);}
+html[data-pal="emerald"][data-mode="light"] body.flowtheme{--bg1:#eef7f3;--page-grad:radial-gradient(900px 620px at 88% -6%, rgba(16,185,129,.22), transparent 62%), radial-gradient(760px 560px at 4% 34%, rgba(9,80,60,.08), transparent 66%), radial-gradient(820px 620px at 12% 104%, rgba(16,185,129,.14), transparent 64%), #eef7f3;--sc-grad:radial-gradient(520px 420px at 82% -8%, rgba(16,185,129,.18), transparent 66%), radial-gradient(430px 380px at 2% 30%, rgba(9,80,60,.07), transparent 68%), radial-gradient(520px 440px at 6% 104%, rgba(16,185,129,.13), transparent 62%), linear-gradient(180deg,#ffffff,#f2faf6 55%,#eef8f4);--card:#ffffff;--card2:rgba(255,255,255,.75);--soft:rgba(4,40,30,.035);--line:rgba(4,40,30,.10);--ink:#08231b;--tx2:#1f4438;--mut:#5e7d72;--blue:#0a8f60;--blue2:#12b981;--blue-deep:#076a48;--blue-soft:rgba(16,185,129,.18);--gold:#12b981;--green:#0f9d63;--ac-grad:linear-gradient(180deg,#12b981,#076a48);}
+html[data-pal="royal"][data-mode="dark"] body.flowtheme{--bg1:#060a18;--page-grad:radial-gradient(900px 620px at 88% -6%, rgba(59,107,255,.34), transparent 62%), radial-gradient(760px 560px at 4% 34%, rgba(20,42,130,.45), transparent 66%), radial-gradient(820px 620px at 12% 104%, rgba(59,107,255,.22), transparent 64%), #060a18;--sc-grad:radial-gradient(520px 420px at 82% -8%, rgba(59,107,255,.42), transparent 66%), radial-gradient(430px 380px at 2% 30%, rgba(20,42,130,.48), transparent 68%), radial-gradient(520px 440px at 6% 104%, rgba(38,72,190,.40), transparent 62%), linear-gradient(180deg,#0a1024,#070b18 55%,#080c1c);--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.04);--soft:rgba(255,255,255,.028);--line:rgba(255,255,255,.09);--ink:#ffffff;--tx2:#d5dcef;--mut:#96a1bd;--blue:#3b6bff;--blue2:#7ba0ff;--blue-deep:#2348c9;--blue-soft:rgba(59,107,255,.16);--gold:#7ba0ff;--green:#33d17f;--ac-grad:linear-gradient(180deg,#4b82ff,#2a5be6);}
+html[data-pal="royal"][data-mode="light"] body.flowtheme{--bg1:#eef2fb;--page-grad:radial-gradient(900px 620px at 88% -6%, rgba(59,107,255,.22), transparent 62%), radial-gradient(760px 560px at 4% 34%, rgba(20,42,130,.08), transparent 66%), radial-gradient(820px 620px at 12% 104%, rgba(59,107,255,.14), transparent 64%), #eef2fb;--sc-grad:radial-gradient(520px 420px at 82% -8%, rgba(59,107,255,.18), transparent 66%), radial-gradient(430px 380px at 2% 30%, rgba(20,42,130,.07), transparent 68%), radial-gradient(520px 440px at 6% 104%, rgba(59,107,255,.12), transparent 62%), linear-gradient(180deg,#ffffff,#f4f7ff 55%,#eef3fc);--card:#ffffff;--card2:rgba(255,255,255,.75);--soft:rgba(6,18,48,.035);--line:rgba(6,18,48,.10);--ink:#0b1733;--tx2:#2b3a5c;--mut:#6a7897;--blue:#2348c9;--blue2:#3b6bff;--blue-deep:#1a37a0;--blue-soft:rgba(59,107,255,.18);--gold:#3b6bff;--green:#0f9d63;--ac-grad:linear-gradient(180deg,#3b6bff,#1a37a0);}
+body.flowtheme{--purple:var(--blue);font-family:'Alexandria','Amiri',serif;background:var(--bg1);background-image:var(--page-grad);background-attachment:fixed}
+body.flowtheme .scr{background-image:var(--sc-grad)}
+body.flowtheme .l2,body.flowtheme .lat,body.flowtheme .mono{font-family:'Figtree','Alexandria',sans-serif}
+body.flowtheme .card{background:var(--card);border-color:var(--line);box-shadow:0 16px 34px rgba(0,0,0,.35)}
+body.flowtheme .tabbar{background:var(--card);border-color:var(--line2,var(--line));box-shadow:0 -10px 30px rgba(0,0,0,.4)}
+body.flowtheme .btn{background:var(--ac-grad);box-shadow:0 10px 24px rgba(0,0,0,.35);color:#fff}
+body.flowtheme .btn.ghost{background:var(--card2);color:var(--ink);border-color:var(--line)}
+body.flowtheme .seg.on,body.flowtheme .tabi.on .bub,body.flowtheme .seg2 div.on{background:var(--blue);color:#fff}
+body.flowtheme .segs,body.flowtheme .seg2{background:var(--card2);border-color:var(--line)}
+body.flowtheme .item .ico,body.flowtheme .stat,body.flowtheme .resume .thumb{background:var(--card2);color:var(--blue)}
+body.flowtheme .badge{background:var(--blue-soft);color:var(--blue)}
+body.flowtheme .icob{background:var(--card);border-color:var(--line)}
+body.flowtheme .htitle .l2{color:var(--blue)}
+body.flowtheme .th{border-color:var(--line)}
+body.flowtheme .th.on{border-color:var(--blue)}
+body.flowtheme .hero .glow{background:radial-gradient(circle,var(--blue-soft),transparent 70%)}
+body.flowtheme .search{background:var(--card);border-color:var(--line);color:var(--mut)}
+body.flowtheme .chip{background:var(--card);border-color:var(--line)}
+body.flowtheme .chip.on{background:var(--blue);color:#fff}
+/* theme switch UI in settings */
+.thsw{display:flex;gap:8px}
+.thsw div{flex:1;text-align:center;padding:11px 0;border-radius:16px;font-size:14.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s}
+.thsw div.on{background:var(--blue);border-color:transparent;color:#fff}
+.pals{display:flex;gap:10px}
+.pal{flex:1;padding:12px 8px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;color:var(--ink)}
+.pal.on{border-color:var(--blue);box-shadow:0 10px 22px rgba(59,118,246,.18)}
+.pal i{width:34px;height:34px;border-radius:12px;display:block}
+#flowPalWrap{display:none}
+body.flowtheme #flowPalWrap{display:block}
+body.flowtheme #thSec,body.flowtheme #themesBox{display:none}
 </style><style>
 /* ===== new screens: timetables, GPA, weekly reports, topics, quizzes ===== */
 .tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 6px}
@@ -478,6 +516,7 @@ a.srcbtn{text-decoration:none;cursor:pointer;color:var(--blue);display:inline-fl
 .qwhy b{color:var(--blue)}
 body.dark .qchoice{background:var(--card2)}
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></symbol>
@@ -705,12 +744,24 @@ body.dark .qchoice{background:var(--card2)}
     <button class="btn ghost sm">تغيّر الصورة</button>
    </div>
   </div>
+  <div class="sec anim" style="--d:120"><span class="h2">الثيم</span><span class="lbl">الأساسي أو Flow</span></div>
+  <div class="thsw anim" id="thsw" style="--d:130;margin-bottom:6px">
+   <div class="on" data-th="base">الأساسي</div><div data-th="flow">Flow</div>
+  </div>
+  <div id="flowPalWrap">
+   <div class="sec"><span class="h2">الألوان</span><span class="lbl">٣ مجموعات</span></div>
+   <div class="pals" id="pals">
+    <div class="pal on" data-pal="gold"><i style="background:linear-gradient(140deg,#c9a227,#7a142a)"></i>ذهبي ونبيتي</div>
+    <div class="pal" data-pal="emerald"><i style="background:linear-gradient(140deg,#12b981,#0a7d58)"></i>أخضر زمردي</div>
+    <div class="pal" data-pal="royal"><i style="background:linear-gradient(140deg,#3b6bff,#2348c9)"></i>أزرق ملكي</div>
+   </div>
+  </div>
   <div class="sec anim" style="--d:150"><span class="h2">المظهر</span><span class="lbl">محفوظ تلقائيًا</span></div>
   <div class="seg2 anim" style="--d:180" data-seg>
    <div class="on">فاتح</div><div>داكن</div>
   </div>
-  <div class="sec anim" style="--d:230"><span class="h2">الثيمات</span><span class="lbl">التغيير فوري</span></div>
-  <div class="themes">
+  <div class="sec anim" id="thSec" style="--d:230"><span class="h2">الثيمات</span><span class="lbl">التغيير فوري</span></div>
+  <div class="themes" id="themesBox">
    <div class="th on anim" style="--d:260"><div class="ok"><svg class="i"><use href="#i-check"/></svg></div>
     <div class="dots"><i style="background:#0B1220"></i><i style="background:#8B5CF6"></i><i style="background:#3B76F6"></i></div><b>كحلي وأزرق متوهج</b></div>
    <div class="th anim" style="--d:290">
@@ -2720,5 +2771,68 @@ function toastFn(msg){
  document.getElementById('psback2').addEventListener('click',close);
  document.getElementById('psback').addEventListener('click',close);
  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-})();</script>
+})();
+ // ===== second theme (Flow) + palettes, synced outside the page =====
+ var rootEl=document.documentElement;
+ function readPref(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }
+ function writePref(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+ function applyTheme(th,pal,dark){
+  document.body.classList.toggle('flowtheme', th==='flow');
+  rootEl.setAttribute('data-pal', pal||'gold');
+  rootEl.setAttribute('data-mode', dark?'dark':'light');
+  document.body.classList.toggle('dark', !!dark);
+  var _flowOn=document.body.classList.contains('flowtheme');
+  [].slice.call(document.querySelectorAll('.scr:not(.room)')).forEach(function(s){ s.classList.toggle('dk', !!dark && !_flowOn); });
+  var sw=document.getElementById('thsw');
+  if(sw){ [].slice.call(sw.children).forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-th')===th); }); }
+  var ps=document.getElementById('pals');
+  if(ps){ [].slice.call(ps.children).forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-pal')===(pal||'gold')); }); }
+  var seg=document.querySelector('#s4 .seg2');
+  if(seg){ [].slice.call(seg.children).forEach(function(c){ c.classList.toggle('on', c.textContent.trim()===(dark?'داكن':'فاتح')); }); }
+ }
+ function stateFromStorage(){
+  return { th: readPref('elgamlTheme','base'), pal: readPref('elgamlPal','gold'), dark: readPref('elgPrevDark','0')==='1' };
+ }
+ try{ new MutationObserver(function(){
+   var dk=document.body.classList.contains('dark'), fl=document.body.classList.contains('flowtheme');
+   rootEl.setAttribute('data-mode', dk?'dark':'light');
+   [].slice.call(document.querySelectorAll('.scr:not(.room)')).forEach(function(s){ s.classList.toggle('dk', dk && !fl); });
+ }).observe(document.body,{attributes:true,attributeFilter:['class']}); }catch(e){}
+ var _td=window.toggleDark;
+ window.toggleDark=function(on){
+   if(typeof _td==='function'){ _td(on); }
+   rootEl.setAttribute('data-mode', on?'dark':'light');
+   var sg=document.querySelector('#s4 .seg2');
+   if(sg){ [].slice.call(sg.children).forEach(function(c){ c.classList.toggle('on', c.textContent.trim()===(on?'داكن':'فاتح')); }); }
+   writePref('elgPrevDark', on?'1':'0');
+ };
+ var _tdf=window.toggleDarkFn;
+ window.toggleDarkFn=function(on){
+   if(typeof _tdf==='function'){ _tdf(on); }
+   rootEl.setAttribute('data-mode', on?'dark':'light');
+   document.body.classList.toggle('dark', !!on);
+   var seg=document.querySelector('#s4 .seg2');
+   if(seg){ [].slice.call(seg.children).forEach(function(c){ c.classList.toggle('on', c.textContent.trim()===(on?'داكن':'فاتح')); }); }
+   writePref('elgPrevDark', on?'1':'0');
+ };
+ var st=stateFromStorage();
+ applyTheme(st.th, st.pal, st.dark);
+ var sw=document.getElementById('thsw');
+ if(sw){ [].slice.call(sw.children).forEach(function(c){
+   c.addEventListener('click',function(){
+     var th=c.getAttribute('data-th'); writePref('elgamlTheme',th);
+     var s2=stateFromStorage(); applyTheme(th,s2.pal,s2.dark);
+   });
+ }); }
+ var ps=document.getElementById('pals');
+ if(ps){ [].slice.call(ps.children).forEach(function(c){
+   c.addEventListener('click',function(){
+     var pal=c.getAttribute('data-pal'); writePref('elgamlPal',pal);
+     var s2=stateFromStorage(); applyTheme(s2.th,pal,s2.dark);
+   });
+ }); }
+ window.addEventListener('storage',function(e){
+   if(!e.key||e.key.indexOf('elgaml')===0||e.key==='elgPrevDark'){ var s2=stateFromStorage(); applyTheme(s2.th,s2.pal,s2.dark); }
+ });
+</script>
 </body></html>
